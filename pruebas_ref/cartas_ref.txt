@@ -1,0 +1,41 @@
+bomba_humo {"cidEnMano": true, "puesto": false, "enCem": true}
+vendemotos {"f": 3}
+espero {"mia": 2, "suya": 1}
+penultima_cementerio {"mano": 2, "cemDelta": -1, "total": 0}
+juicio_final {"puestos": 0, "bancas": 0, "dups": 0}
+fantasmikos {"tratos0": 1, "tratos1": 1, "per1": false, "per0": true}
+charry {"bloq": "Los Charry Blinders: tu criatura está inutilizada", "robada": 1, "libre": true, "tratosCaster": 2}
+recaida {"cidMuere": true}
+llamas {"turno": 1, "robo": 0, "robado": true}
+opio {"usable": false}
+liada {"nairViva": true}
+teletrans {"orden": [1, 0, 2, 3], "ang": [0.79, -0.79, 2.36, 3.93]}
+catapulta {"sentido": -1, "sig": 3}
+salamanca {"mano": 8, "limite": 99, "descarte": false}
+lunes_aguas {"p1": true, "p2": "Zurdo"}
+informe {"cidMuere": true, "nairViva": true}
+pacto {"nairViva": true, "pactos": [{"prot": 0, "contra": 1, "turnos": 2}]}
+necroporra {"gana": 1}
+iman {"vacaciones": {"pais": "Kazajistán", "capital": "Astaná"}, "turno": 2}
+irresponsabilidad {"inf": true, "usable": true}
+prestidigitador {"mismas": false}
+limosna_68 {"mia": 1, "suya": 2}
+a_sus_ordenes {"mia": 1}
+cambio_aires {"mio": true, "rivales": 0}
+covid {"m0": 0, "m1": 0}
+convenio {"mia": ["nair"], "suya": ["ignacio"]}
+pokeball_reintento {"capturada": true, "semilla": 500, "log": ["⚡ J1 (👩Lele) usa ⚪ Pokéball", "🎉 Pokéball: J1 (👩Lele) captura La locomotora de España de J2 (🧑Zurdo)", "🎲 J1 (👩 Lele) empieza", "🌙 Club de Campo — 4 jugadores. Ronda 1 es de tregua!"]}
+tinin {"exilio": ["Plaza"], "dups": 0}
+escudo_rebote {"mia": 0, "suya": 2}
+intercambio_total {"p0": "leg_cid", "p1": "nair", "orden": [1, 0, 2, 3]}
+tuna {"skips": {"1": 1}}
+alcoholemia {"mano0": ["personaje"]}
+traicion_trato {"t0": 1, "t1": 0}
+lunes_imprenta {"f0": 4, "f1": 2}
+movida {"defensor": 2, "nairViva": true, "ignacioMuere": true}
+obj_puma_tinta_prensa {"base": 7, "puma": 14, "tinta": 8, "prensa": 4}
+obj_cambio_elemento {"tipos": ["Oscuridad", "Legendaria"]}
+obj_doflamingo_agua {"maldito": 1, "hechizoBloqueado": true, "libre": true}
+obj_patata {"tiene": 1, "cidMuere": true, "patata": null, "dups": 0}
+obj_digineta_trueque {"f0": 10, "f1": 7, "objs0": ["obj_yunque", "obj_digineta"], "objs1": ["obj_mafia"]}
+obj_leche {"noAtaca": "Leche de Mípalo: tu criatura solo puede defenderse"}

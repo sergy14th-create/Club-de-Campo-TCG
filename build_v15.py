@@ -1,0 +1,128 @@
+"""Construye club_de_campo_v15.html (v14 + tapetes vivos: neón que gira y lava que chorrea, dibujado a mano alzada, 9 fundas nuevas y el logo Ferlaner en el escudo de inicio, el menú y el final).
+Base: a partir de la v5: habilidades del catálogo, combate nuevo, primera ronda
+sin ataques para nadie, efectos y cartas gastadas en el cementerio."""
+import pathlib, re, sys
+HERE = pathlib.Path(__file__).parent
+SRC = HERE / 'src'
+s = (HERE / 'v5.html').read_text(encoding='utf-8')
+
+def rep(old, new, cnt=1):
+    global s
+    n = s.count(old)
+    if n != cnt:
+        sys.exit(f'ANCLA x{n} (esperaba {cnt}): {old[:100]!r}')
+    s = s.replace(old, new)
+R = lambda n: (SRC / n).read_text(encoding='utf-8')
+
+# 1) Catálogo del Excel aplicado a las plantillas
+rep("let G={};", R('v6_datos.js') + "\nlet G={};")
+
+# 2) Primera ronda: se cuenta desde quien empieza (antes desde el asiento 0) + orden de asientos y sentido
+rep("deck, cementerio:[], phase:1, round:1, turn:startPid,",
+    "deck, cementerio:[], phase:1, round:1, turn:startPid, startPid:startPid, orden:Array.from({length:n},(_,i)=>i), sentido:1, _turnoN:0,")
+
+# 3) Asientos: la posición en la mesa sigue G.orden (Teletransportación, Jugar al intercambio)
+rep("    const za = ((i + .5) / n) * Math.PI * 2 - Math.PI / 2;\n    const zR = 3.6 * .6;",
+    "    const za = ((posAsiento(i) + .5) / n) * Math.PI * 2 - Math.PI / 2;\n    const zR = 3.6 * .6;")
+rep("  if (_FELT_CACHE[n]) return _FELT_CACHE[n];", "  const _fk = n + ':' + ((G && Array.isArray(G.orden) && G.orden.length === n) ? G.orden.join('.') : ''); if (_FELT_CACHE[_fk]) return _FELT_CACHE[_fk];")
+rep("  _FELT_CACHE[n] = t; return t;", "  _FELT_CACHE[_fk] = t; return t;")
+rep("x.strokeStyle = PC[i % 8] + 'aa';", "x.strokeStyle = PC[pidEnAsiento(i) % 8] + 'aa';")
+rep("x.fillStyle = PC[i % 8]; x.beginPath(); x.moveTo(dx, dy - s);", "x.fillStyle = PC[pidEnAsiento(i) % 8]; x.beginPath(); x.moveTo(dx, dy - s);")
+rep("Q, i === hideIdx ? Z : S);", "Q, pidEnAsiento(i) === hideIdx ? Z : S);")
+
+# 4) Segundo Personaje (Lunes de Aguas) en la Banca
+rep("[p.banca.personaje, p.banca.lugar, p.banca.elemento]", "[p.banca.personaje, p.banca.personaje2, p.banca.lugar, p.banca.elemento]", 2)
+
+# 5) Cementerio: la carta de arriba se ve gastada
+rep("    const m = mkCard(top, true, false);", "    const m = mkCardWorn(top);")
+
+# 6) Barra de acciones: la habilidad sale del motor nuevo (antes solo 5 criaturas tenían botón)
+old_hab = """  if (G.robado && cp.puesto?.hab && !G.discardMode && canUseHab(cp.puesto)) {
+    const mh = { pacense: `triggerPacense(${G.turn})`, columbus: `triggerColumbus(${G.turn})`, sddt: `triggerSDDT(${G.turn})`, dupla: `triggerDupla(${G.turn})`, barvel: `showBarvelModal(${G.turn})` };
+    const fn = mh[cp.puesto.hab.id];
+    if (fn) b += B('g', 'star', 'Habilidad', `${fn};markHabUsed(G.players[${G.turn}].puesto);render()`, false, esc(cp.puesto.hab.desc || 'Habilidad'));
+  }"""
+rep(old_hab, "  b += v6Acciones(cp);")
+rep("""    ${G.robado ? `<button class="btn warn" onclick="closePoster();showDescarte3Modal()">${ic('recycle')}Descartar 3 iguales y robar 1</button>` : ''}""",
+    """    ${G.robado ? `<button class="btn warn" onclick="closePoster();showDescarte3Modal()">${ic('recycle')}Descartar 3 iguales y robar 1</button>` : ''}
+    <button class="btn" onclick="verCementerio()">${ic('trash')}Ver el cementerio (${(G.cementerio || []).length})</button>""")
+
+# 7) Guardado: versión 2 (los objetos ya no se suman dentro de la fuerza de la criatura) y nada a medias
+rep("const SAVE_KEY = 'cdc_save', SAVE_VERSION = 1;", "const SAVE_KEY = 'cdc_save', SAVE_VERSION = 2;")
+rep("const SAVE_MIGRATIONS = {", """const SAVE_MIGRATIONS = {
+  // 1 → 2 (v6): los objetos dejaban su valor sumado en puesto.mod; ahora se calculan aparte
+  1: d => { (d.G.players || []).forEach(p => { if (p.puesto) { (p.objetos || []).forEach(o => { p.puesto.mod = (p.puesto.mod || 0) - (o.mod || 0); if (o.especial && o.especial.startsWith('cambio_tipo_')) { p.puesto._tipoForzado = o.especial.replace('cambio_tipo_', ''); if (p.puesto._tipoOriginal) p.puesto.tipo = p.puesto._tipoOriginal; } }); } }); if (d.G.startPid === undefined) d.G.startPid = 0; return d; },""")
+rep("  if (BATTLE.on || G.combatePendiente || G.attackMode || G.tratoMode || G.discardMode) return false;",
+    "  if (BATTLE.on || G.combatePendiente || G.combate || G._flujo || G.attackMode || G.tratoMode || G.discardMode) return false;")
+rep("(G.limbo || []).forEach(c => add(c, 'limbo'));",
+    "(G.limbo || []).forEach(c => add(c, 'limbo')); add(G.limboHechizo, 'resolviendo'); (G.exilio || []).forEach(c => add(c, 'fuera')); if (G.patata) add(G.patata.card, 'patata');")
+rep("(p.objetos || []).forEach(c => add(c, 'objetos' + i));",
+    "(p.objetos || []).forEach(c => add(c, 'objetos' + i)); (p.fusion || []).forEach(c => add(c, 'fusion' + i)); (p.malditos || []).forEach(c => add(c, 'maldicion' + i));")
+
+# 8) Sonidos nuevos (explosión, humo, luz sagrada, maldición)
+rep("    fanfare() {", """    boom(k = 1) { punch(-12, 0.2, 0.9); noise(0.9, 1200, 60, 0.5, 0.7 * k, 'lowpass'); tone(48, 0.9, 0.45 * k, 'sine', 0, { glide: 0.6 }); noise(0.25, 5000, 1500, 0.7, 0.18 * k, 'highpass'); },
+    hiss() { noise(1.2, 6000, 2500, 0.4, 0.09, 'highpass'); noise(0.9, 900, 300, 0.6, 0.06, 'lowpass', { delay: 0.1 }); },
+    holy() { const det = rnd(-20, 20); [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 1.6, 0.03, 'sine', i * 0.04, { det, att: 0.25 })); },
+    curse() { [392, 311.13, 233.08].forEach((f, i) => tone(f, 0.7, 0.05, 'sawtooth', i * 0.16, { glide: 0.94 })); noise(0.8, 300, 120, 1, 0.08, 'lowpass'); },
+    fanfare() {""")
+
+# 9) Módulos v6 (antes de los sistemas de la v5, para que el guardado envuelva las funciones nuevas)
+mods = ['v6_ui.js', 'v6_fx.js', 'v6_base.js', 'v6_habs.js', 'v6_combate.js', 'v6_cartas.js', 'v6_turnos.js', 'v6_worn.js', 'v7_desglose.js', 'v7_coleccion.js', 'v7_sobres.js', 'v7_menu.js', 'v8_sobres.js', 'v8_cuentas.js', 'v8_escenarios.js', 'v8_ia.js', 'v8_historia.js', 'v8_menu.js', '__v9_premios__', 'v9_menu.js', '__v10_premios__', 'v10_partida.js', 'v11_fiesta.js', 'v11_monedas.js', 'v12_ajustes.js', '__v13_jarras__', 'v13_vitrina.js', 'v14_tapetes.js', 'v14_coleccion.js', 'v14_inicio.js', 'v15_tapetes.js', 'v15_fundas.js', '__v15_logo__']
+import base64
+ESC_FOTOS = 'const ESC_FOTOS = {' + ','.join(f"{e}:'data:image/jpeg;base64," + base64.b64encode((HERE / 'assets9' / f'esc_{e}.jpg').read_bytes()).decode() + "'" for e in ['terraza','bar','montana','rural','cerveceria','playa']) + '};\n'
+_NOMBRE = {'Jose_Angel': 'Jose Angel', 'Roman': 'Román'}
+AV_FOTOS = 'const AV_FOTOS = {' + ','.join(f"'{_NOMBRE.get(f.stem, f.stem)}':'data:image/jpeg;base64," + base64.b64encode(f.read_bytes()).decode() + "'" for f in sorted((HERE / 'assets9' / 'caras').glob('*.jpg'))) + '};\n'
+_LOGOS = sorted((HERE / 'assets10' / 'logos').glob('*.png')) if (HERE / 'assets10' / 'logos').exists() else []
+FUNDA_LOGOS = 'const FUNDA_LOGOS = {' + ','.join(f"'{f.stem.replace(chr(39), '')}':'data:image/png;base64," + base64.b64encode(f.read_bytes()).decode() + "'" for f in _LOGOS) + '};\n'
+import json as _json
+_A13 = HERE / 'assets13' / 'out'
+IMG13 = 'const IMG13 = {' + ','.join(f"'{f.stem}':'data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode() + "'" for f in sorted(_A13.glob('*.webp'))) + '};\n'
+PERFIL13 = 'const PERFIL13 = ' + (_A13 / 'perfiles.json').read_text() + ';\n'
+_A15 = HERE / 'assets15'
+LOGO15 = "const FER15 = 'data:image/webp;base64," + base64.b64encode((_A15 / 'ferlaner_256.webp').read_bytes()).decode() + "';\nconst EMBLEMA15 = " + _json.dumps((_A15 / 'emblema.svg').read_text(encoding='utf-8')) + ';\n'
+R9 = lambda m: (LOGO15 + R('v15_logo.js')) if m == '__v15_logo__' else (ESC_FOTOS + AV_FOTOS + R('v9_premios.js')) if m == '__v9_premios__' else (FUNDA_LOGOS + R('v10_premios.js')) if m == '__v10_premios__' else (IMG13 + PERFIL13 + R('v13_jarras.js')) if m == '__v13_jarras__' else R(m)
+rep("// ══════════════ v5: GUARDADO, AJUSTES", '\n'.join(R9(m) for m in mods) + "\n// ══════════════ v5: GUARDADO, AJUSTES")
+k = s.find('</style>'); s = s[:k] + R('v6.css') + R('v7.css') + R('v8_sobres.css') + R('v8.css') + R('v9.css') + R('v10.css') + R('v11.css') + R('v12.css') + R('v13.css') + R('v14.css') + R('v15.css') + s[k:]
+s = re.sub(r'<title>[^<]*</title>', '<title>Club de Campo · v15</title>', s, count=1)
+k = s.find('</title>') + len('</title>'); s = s[:k] + '<link rel="icon" type="image/png" href="data:image/png;base64,' + base64.b64encode((_A15 / 'ferlaner_64.png').read_bytes()).decode() + '"><link rel="apple-touch-icon" href="data:image/png;base64,' + base64.b64encode((_A15 / 'ferlaner_180.png').read_bytes()).decode() + '">' + s[k:]
+# 10) v7: el juego arranca en el menú principal; al salir de una partida se vuelve al menú
+rep("    setTimeout(() => showSetup(), 120);", "    setTimeout(() => CUENTA8.arranque(), 120);")
+rep("shadowsDirty=true;showSetup();}", "shadowsDirty=true;M7.abrir();}")
+# la fuerza de tu criatura en la barra de abajo es la real (con habilidades y objetos)
+rep("${ic('swords')}${(cp.puesto.fuerza || 0) + (cp.puesto.mod || 0)}</span>", "${ic('swords')}${fzEf(G.turn)}</span>")
+rep("""    <button class="btn" onclick="verCementerio()">${ic('trash')}Ver el cementerio (${(G.cementerio || []).length})</button>""",
+    """    <button class="btn" onclick="verCementerio()">${ic('trash')}Ver el cementerio (${(G.cementerio || []).length})</button>
+    <button class="btn" onclick="closePoster();M7.salir()">${ic('play')}Volver al menú principal<small style="display:block;font-size:12px;opacity:.8">La partida se guarda y puedes continuarla</small></button>""")
+# ══ v8 ══
+# 11) Música: la pieza larga sustituye a la vuelta de 4 compases (dentro del cierre de sfx)
+a = s.index("  // cadencia andaluza (Lam – Sol – Fa – Mi), arpegio en corcheas a 72 ppm\n  const PROG = [")
+b = s.index("  // ── Ambiente nocturno: grillos y murmullo lejano de la terraza ──")
+s = s[:a] + R('v8_musica.inc.js') + s[b:]
+# 12) Ambientes por escenario: murmullo con su propio nivel, grillos y chimenea según el escenario
+rep("    s.connect(lp); lp.connect(bp); bp.connect(g); g.connect(duckAmb); s.start(t); lfo.start(t);",
+    "    murG = ctx.createGain(); murG.gain.value = AMB.murmullo ?? 1;\n    s.connect(lp); lp.connect(bp); bp.connect(g); g.connect(murG); murG.connect(duckAmb); s.start(t); lfo.start(t);")
+rep("    schedTimer = setInterval(schedule, 110);", "    schedTimer = setInterval(schedule, 110);\n    ponerAmbiente({});")
+rep("pulses = 3 + (Math.random() < 0.4 ? 1 : 0), amp = 0.036 * rnd(0.6, 1);", "pulses = 3 + (Math.random() < 0.4 ? 1 : 0), amp = 0.036 * rnd(0.6, 1) * Math.min(1, AMB.grillos);")
+rep("    if (SETTINGS.vol.ambiente > 0.001) for (const c of CRK) while",
+    """    if (SETTINGS.vol.ambiente > 0.001 && AMB.fuego > 0.01) { if (AMB.fuegoNext < now) AMB.fuegoNext = now + 0.05; while (AMB.fuegoNext < ahead) { if (Math.random() < 0.85) chasquido(Math.max(AMB.fuegoNext, now + 0.01)); AMB.fuegoNext += rnd(0.04, 0.7) / AMB.fuego; } }
+    if (SETTINGS.vol.ambiente > 0.001 && AMB.grillos > 0.01) for (const c of CRK) while""")
+rep("    if (SETTINGS.vol.ambiente > 0.001 && AMB.grillos > 0.01) for (const c of CRK) while (c.next < ahead) { chirp(c, Math.max(c.next, now + 0.01)); c.next += rnd(0.55, 1.8) + (Math.random() < 0.12 ? rnd(2, 5) : 0); }",
+    "    if (SETTINGS.vol.ambiente > 0.001 && AMB.grillos > 0.01) for (const c of CRK) while (c.next < ahead) { chirp(c, Math.max(c.next, now + 0.01)); c.next += rnd(0.55, 1.8) + (Math.random() < 0.12 ? rnd(2, 5) : 0); }\n    else for (const c of CRK) while (c.next < ahead) c.next += rnd(0.55, 1.8);")
+rep("    hiss() {", """    ambiente(cfg) { ponerAmbiente(cfg || {}); },
+    get _mus() { return (typeof DEBUG !== 'undefined' && DEBUG) ? MUS : null; },
+    rasgar(k = 1) { noise(0.06 + 0.14 * k, 6200, 2800, 0.7, 0.04 + 0.08 * k, 'highpass', { bus: bus.interfaz }); if (k > 0.8) { noise(0.32, 3400, 900, 0.6, 0.12, 'bandpass', { bus: bus.interfaz, delay: 0.02 }); noise(0.18, 8000, 4000, 0.5, 0.05, 'highpass', { bus: bus.interfaz, delay: 0.05 }); } },
+    hiss() {""")
+# 13) Contra la IA, la mano que se ve siempre es la tuya
+rep("  const own = G.turn;", "  const own = (G.modo === 'ia' && G.humano >= 0) ? G.humano : G.turn;")
+# ══ v9 ══
+# 14) Tapete: colores del premio elegido (y el tapete entra en la clave de la caché)
+rep("    g.addColorStop(0, '#24578c'); g.addColorStop(0.75, '#1b4675'); g.addColorStop(1, '#123257');",
+    "    const _tc = typeof tapeteColores === 'function' ? tapeteColores() : ['#24578c', '#1b4675', '#123257']; g.addColorStop(0, _tc[0]); g.addColorStop(0.75, _tc[1]); g.addColorStop(1, _tc[2]);")
+rep("  const _fk = n + ':' + ((G && Array.isArray(G.orden) && G.orden.length === n) ? G.orden.join('.') : '');",
+    "  const _fk = n + ':' + ((G && Array.isArray(G.orden) && G.orden.length === n) ? G.orden.join('.') : '') + ':' + (typeof tapeteActual === 'function' ? tapeteActual() : '');")
+# v14: emblema del Club en la pantalla de inicio, y la pantalla dura lo justo para verlo
+rep('<div id="loader"><div class="ld-kick">', '<div id="loader"><div class="ld-emblema">' + (HERE / 'assets15' / 'emblema.svg').read_text(encoding='utf-8') + '</div><div class="ld-kick">')
+rep("    if (ld) { ld.classList.add('hide'); setTimeout(() => ld.remove(), 700); }\n    setTimeout(() => CUENTA8.arranque(), 120);", "    splash14(ld, () => CUENTA8.arranque());")
+out = HERE / 'club_de_campo_v15.html'
+out.write_text(s, encoding='utf-8')
+print('OK', out, round(len(s) / 1e6, 2), 'MB')

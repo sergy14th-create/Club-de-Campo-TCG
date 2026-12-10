@@ -1,0 +1,14 @@
+/* ══ v15 · logo Ferlaner en el escudo de inicio, en el menú y al final de la partida ══ */
+#loader .ld-ferlaner{transform-origin:120px 138px;animation:ld15Moneda 1.3s .55s cubic-bezier(.2,1,.3,1) both,ld15Gira 6s 2.6s ease-in-out infinite;}
+@keyframes ld15Moneda{0%{opacity:0;transform:scale(.2);}30%{opacity:1;transform:scale(1.12,.06);}50%{transform:scale(1.06);}68%{transform:scale(.06,1);}85%{transform:scale(1.03);}100%{transform:none;}}
+@keyframes ld15Gira{0%,82%,100%{transform:none;}88%{transform:scaleX(.06);}94%{transform:scaleX(1) scale(1.04);}}
+.m15-emblema{width:clamp(96px,24vw,150px);margin:0 auto 2px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(240,200,110,.22));animation:m15In .8s cubic-bezier(.2,1.3,.4,1) both;}
+.m15-emblema svg{display:block;width:100%;height:auto;}
+.m15-emblema .ld-ferlaner{transform-origin:120px 138px;animation:ld15Gira 7s 1.2s ease-in-out infinite;}
+.m15-emblema .ld-estrella{transform-origin:120px 34px;animation:ld14Estrella 2.4s .8s ease-in-out infinite;}
+@keyframes m15In{0%{opacity:0;transform:scale(.6) translateY(10px);}100%{opacity:1;transform:none;}}
+@media (max-height:640px){.m15-emblema{width:clamp(70px,16vh,110px);}}
+.m15-sello{width:84px;height:84px;margin:-6px auto 6px;}
+.m15-sello img{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 3px #d9ac4e,0 0 0 5px #5a3a0c,0 8px 22px rgba(0,0,0,.5);animation:m15Sello 2.2s cubic-bezier(.2,.9,.3,1) both,m15SelloBrillo 5s 2.4s ease-in-out infinite;}
+@keyframes m15Sello{0%{transform:translateY(-60px) scale(.6,.6);opacity:0;}25%{opacity:1;transform:translateY(0) scaleX(1);}37%{transform:scaleX(.08);}50%{transform:scaleX(1);}62%{transform:scaleX(.08);}75%{transform:scaleX(1);}100%{transform:none;}}
+@keyframes m15SelloBrillo{0%,80%,100%{transform:none;}88%{transform:scaleX(.08);}94%{transform:scaleX(1.04);}}

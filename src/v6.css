@@ -1,0 +1,57 @@
+
+/* ── v6: ventanas de habilidades, retos y tiradas ── */
+.ui-emoji{font-size:46px;line-height:1;margin:2px 0 4px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18));}
+.ui-txt{font-size:16.5px!important;color:var(--tinta)!important;max-width:440px;margin:0 auto 12px!important;}
+.ui-sub{font-family:var(--f-ui);font-size:18px;color:var(--almagre)!important;margin:-4px 0 8px!important;}
+.ui-who{font-family:var(--f-ui);font-size:1.12em;letter-spacing:.02em;color:var(--tinta);border-bottom:3px solid var(--pc);padding:0 2px;}
+.ui-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 12px;}
+.ui-grid.cols .btn{min-width:52px;}
+.ui-grid .btn{white-space:normal;max-width:100%;}
+.btn.ui-pl{--e1:#3a2a1c;--e2:#1e130b;flex-direction:column;gap:2px;min-width:110px;border-top:4px solid var(--pc);}
+.btn.ui-pl small{font-family:var(--f-text);font-style:italic;font-size:13px;opacity:.85;}
+.btn.ui-num{min-width:52px;}
+.ui-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:6px 0 12px;max-height:56vh;overflow-y:auto;padding:4px;}
+.ui-card{display:flex;flex-direction:column;align-items:center;gap:4px;width:104px;border:none;background:none;cursor:pointer;padding:0;font-family:var(--f-text);color:var(--tinta);}
+.ui-card .ui-face{display:block;width:100px;aspect-ratio:512/716;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1.5px var(--tinta),0 4px 10px rgba(0,0,0,.35);transition:transform .15s;background:#2a1a10;}
+.ui-card .ui-face canvas{width:100%;height:100%;display:block;}
+.ui-card small{font-size:12.5px;line-height:1.15;text-align:center;}
+.ui-card.pick:hover .ui-face,.ui-card.pick:focus-visible .ui-face{transform:translateY(-4px) rotate(-1.5deg);box-shadow:0 0 0 2.5px var(--almagre),0 8px 16px rgba(0,0,0,.4);}
+.ui-card .ui-back{display:block;width:100px;aspect-ratio:512/716;border-radius:6px;background:repeating-linear-gradient(45deg,#23558A 0 8px,#1c4472 8px 16px);box-shadow:0 0 0 1.5px var(--tinta),0 4px 10px rgba(0,0,0,.35);}
+.ui-cards.cem{max-height:60vh;}
+.ui-card.worn .ui-face{transform:rotate(calc((var(--r,0) - .5) * 4deg));}
+.ui-timer{--s:10s;width:74px;height:74px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:conic-gradient(var(--almagre) 0 var(--p,100%),rgba(27,20,16,.12) 0);animation:uiTimer var(--s) linear forwards;}
+.ui-timer::after{content:'';position:absolute;inset:7px;border-radius:50%;background:#efe0b8;}
+.ui-timer span{position:relative;z-index:1;font-family:var(--f-display);font-size:28px;color:var(--tinta);}
+@property --p{syntax:'<percentage>';inherits:false;initial-value:100%;}
+@keyframes uiTimer{to{--p:0%;}}
+/* tiradas */
+.tir-row{display:flex;justify-content:center;gap:18px;margin:14px 0 8px;min-height:100px;align-items:center;}
+.tir-coin{width:86px;height:86px;perspective:700px;}
+.tc-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:tirCoin 1.5s cubic-bezier(.2,.7,.25,1) var(--d,0s) both;}
+.tc-in.cara{--end:1800deg}.tc-in.cruz{--end:1980deg}
+.tc-in b{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;backface-visibility:hidden;font-family:var(--f-ui);font-weight:400;font-size:19px;letter-spacing:.06em;color:#3a2508;
+  background:radial-gradient(circle at 35% 30%,#fff2c0,#d9a845 55%,#8a6420);box-shadow:inset 0 0 0 5px rgba(110,74,22,.55),inset 0 0 0 9px rgba(255,236,170,.5),0 6px 12px rgba(0,0,0,.35);}
+.tc-in b.b{transform:rotateY(180deg);background:radial-gradient(circle at 35% 30%,#f2e6d0,#b9a88a 55%,#6a5a40);}
+@keyframes tirCoin{0%{transform:translateY(0) rotateY(0)}45%{transform:translateY(-70px) rotateY(calc(var(--end)*.55))}100%{transform:translateY(0) rotateY(var(--end))}}
+.tir-die{width:78px;height:78px;border-radius:16px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#fffaf0,#e9dcc0);
+  box-shadow:inset 0 -5px 0 rgba(0,0,0,.12),0 0 0 2px var(--tinta),0 8px 14px rgba(0,0,0,.35);animation:tirDie 1.3s cubic-bezier(.3,.8,.3,1) var(--d,0s) both;}
+.tir-die span{font-size:58px;line-height:1;color:var(--tinta);}
+.tir-die em{position:absolute;right:-10px;bottom:-12px;font-style:normal;font-family:var(--f-display);font-size:24px;color:#fff6e0;background:var(--almagre);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.3);animation:tirPop .3s ease-out calc(var(--d,0s) + 1.15s) both;}
+.tir-die.esp span{font-family:var(--f-display);font-size:60px;color:var(--almagre);}
+@keyframes tirDie{0%{transform:translate(-120px,-60px) rotate(-540deg) scale(.6);opacity:0}60%{transform:translate(10px,6px) rotate(20deg) scale(1.05);opacity:1}80%{transform:translate(-3px,0) rotate(-6deg)}100%{transform:none}}
+@keyframes tirPop{from{transform:scale(0)}to{transform:scale(1)}}
+.tir-nota{font-family:var(--f-ui);font-size:22px!important;color:var(--almagre)!important;letter-spacing:.02em;min-height:1.2em;animation:tirPop .3s ease-out 1.2s both;}
+/* combate */
+.duel .cb-mod{font-family:var(--f-ui);font-size:15px;color:#2c6327;letter-spacing:.02em;margin-top:2px;}
+.duel .cb-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:6px;}
+.btn.hb{font-size:15px;min-height:34px;padding:6px 10px 5px;}
+.btn.hb small{font-size:12px;opacity:.8;}
+.btn.sm{font-size:14px;min-height:32px;padding:5px 9px 4px;margin:2px;}
+.cb-inst{margin:4px 0 10px;}
+.cb-inst p{font-family:var(--f-ui);font-size:16px;color:var(--tinta2)!important;margin-bottom:4px!important;letter-spacing:.04em;text-transform:uppercase;}
+.duel .hab b{font-family:var(--f-ui);font-weight:400;letter-spacing:.03em;}
+/* panel de rivales */
+.rb-est{display:flex;gap:3px;font-size:13px;margin-top:3px;flex-wrap:wrap;}
+.rb-inst{pointer-events:auto;position:absolute;top:4px;right:4px;font-family:var(--f-ui);font-size:14px;border:none;border-radius:10px;padding:2px 7px;cursor:pointer;color:#24160a;background:linear-gradient(180deg,#f3d68c,#b8862e);box-shadow:0 2px 0 rgba(0,0,0,.35);}
+.rb{position:relative;}

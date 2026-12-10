@@ -1,0 +1,27 @@
+/* ══════════════ v11 ══════════════ */
+/* Ver una celebración desde Premios: el menú se aparta para verla sobre la mesa */
+#menu7{transition:opacity .35s ease;}
+#menu7.m11-aparta{opacity:0!important;pointer-events:none!important;}
+/* «¡SALUD!» del brindis: letras de oro con volumen */
+.m11-rotulo{position:fixed;left:0;right:0;top:16%;z-index:9500;display:flex;justify-content:center;gap:.02em;pointer-events:none;perspective:700px;
+  font-family:'CdC Fat',Georgia,serif;font-size:min(17vw,128px);line-height:1;letter-spacing:.02em;}
+.m11-rotulo span{display:inline-block;color:#ffe9a8;transform-origin:50% 90%;
+  background:linear-gradient(180deg,#fff8d8 0%,#ffe08a 38%,#d49a2c 62%,#8a5a14 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 #6a4210) drop-shadow(0 2px 0 #6a4210) drop-shadow(0 3px 0 #5a3608) drop-shadow(0 4px 0 #4a2c06) drop-shadow(0 10px 14px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(255,200,90,.45));
+  animation:m11Letra .7s cubic-bezier(.2,1.6,.4,1) calc(var(--i)*.06s) both;}
+.m11-rotulo.fuera span{animation:m11Sale .45s ease-in calc(var(--i)*.03s) forwards;}
+@keyframes m11Letra{0%{opacity:0;transform:translateY(60px) rotateX(-80deg) scale(.4);}60%{opacity:1;}100%{opacity:1;transform:none;}}
+@keyframes m11Sale{to{opacity:0;transform:translateY(-40px) scale(1.25) rotateX(40deg);}}
+/* Fogonazo del último petardo de la traca */
+.m11-destello{position:fixed;inset:0;z-index:9400;pointer-events:none;background:radial-gradient(circle at 50% 55%,rgba(255,255,240,.95),rgba(255,220,150,.55) 40%,rgba(255,160,60,0) 75%);animation:m11Destello .7s ease-out forwards;}
+@keyframes m11Destello{0%{opacity:1;}100%{opacity:0;}}
+/* Fundas: se enseñan las dos (azul para normales, roja para Personaje) */
+.m9-grid.funda .m9-prev img{width:100%;max-width:158px;aspect-ratio:240/224;border-radius:0;box-shadow:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));}
+.m10-pfunda{width:170px;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4));}
+/* Fichas: la vista previa ya trae su forma (irregular en las antiguas) */
+.m9-grid.ficha .m9-prev img{border-radius:0;}
+/* Monedas de cara o cruz con grosor */
+.tc-in.m11-grueso b.f{transform:translateZ(4px);}
+.tc-in.m11-grueso b.b{transform:rotateY(180deg) translateZ(4px);}
+.tc-in.m11-grueso i.m11-canto{position:absolute;inset:2px;border-radius:50%;transform:translateZ(var(--z));background:radial-gradient(circle,#8a5a14 0 60%,#e0b050 85%,#6a4210 100%);}
+.m10-mon img{background:none!important;}

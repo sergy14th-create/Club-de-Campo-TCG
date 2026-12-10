@@ -1,0 +1,25 @@
+/* ══════════════ v13 · vitrina 3D de premios ══════════════ */
+#m13-vista{position:fixed;inset:0;z-index:9600;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;animation:m13In .35s ease-out both;}
+#m13-vista.m13-vitrina{background:radial-gradient(ellipse at 50% 38%,#4a3320 0%,#24170d 48%,#0b0705 100%);}
+#m13-vista.m13-mesa{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%);}
+#m13-vista:active{cursor:grabbing;}
+@keyframes m13In{from{opacity:0}to{opacity:1}}
+.m13-lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.m13-arriba{position:absolute;top:max(12px,env(safe-area-inset-top));left:14px;display:flex;align-items:center;gap:10px;color:#f3e2bc;font-family:'CdC Gothic',Georgia,serif;font-size:18px;text-shadow:0 2px 6px rgba(0,0,0,.6);}
+.m13-x{width:42px;height:42px;border-radius:50%;border:1px solid rgba(240,212,138,.5);background:rgba(20,12,6,.6);color:#f3e2bc;font-size:26px;line-height:1;cursor:pointer;}
+.m13-pista{position:absolute;top:max(18px,env(safe-area-inset-top));right:16px;font-size:13px;color:rgba(243,226,188,.7);pointer-events:none;}
+.m13-panel{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 24px));box-sizing:border-box;padding:14px 18px 16px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(246,234,206,.96),rgba(226,204,160,.96));color:#2a1806;box-shadow:0 12px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.7);text-align:center;cursor:default;}
+.m13-panel .m13-tipo{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;}
+.m13-panel b{display:block;font-family:'CdC Fat',Georgia,serif;font-size:26px;line-height:1.1;margin:2px 0 4px;}
+.m13-panel span{display:block;font-size:14px;opacity:.8;}
+.m13-panel p{margin:8px 0 0;font-size:14px;}
+.m13-bloq{color:#8a1a12;font-weight:600;}
+.m13-ok{color:#2a6a2a;font-weight:600;}
+.m13-bots{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
+.m13-b{min-width:130px;}
+body.m13-enmesa #hud,body.m13-enmesa #menu7{visibility:hidden!important;}
+/* botón en cada premio */
+.m9-prev{position:relative;}
+.m13-ver{position:absolute;left:6px;bottom:6px;z-index:2;font-style:normal;font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:999px;background:rgba(20,12,6,.72);color:#f3e2bc;border:1px solid rgba(240,212,138,.55);cursor:pointer;backdrop-filter:blur(2px);}
+.m13-ver:hover{background:rgba(60,36,12,.9);}

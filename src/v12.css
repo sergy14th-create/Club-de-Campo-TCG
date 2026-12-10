@@ -1,0 +1,11 @@
+/* ══════════════ v12 ══════════════ */
+/* Brindis: viñeta de cine mientras dura */
+.m12-vineta{position:fixed;inset:0;z-index:9300;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 42%,rgba(10,4,0,.62) 100%);animation:m12Vin .5s ease-out both;}
+.m12-vineta.fuera{animation:m12VinF .7s ease-in forwards;}
+@keyframes m12Vin{from{opacity:0}to{opacity:1}}
+@keyframes m12VinF{from{opacity:1}to{opacity:0}}
+/* Títulos: masculino o femenino */
+.m12-forma{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 0 12px;}
+.m12-forma span{font-size:13px;opacity:.75;margin-right:2px;}
+.m12-forma button{font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid rgba(120,84,30,.45);background:rgba(255,248,230,.55);color:#4a2e10;cursor:pointer;}
+.m12-forma button.on{background:#e8c46a;border-color:#a87a24;color:#2a1804;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);}
