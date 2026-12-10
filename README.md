@@ -1,0 +1,50 @@
+# Club de Campo · Gran partida de naipes
+
+Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
+
+**Versión actual:** v15 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+
+## Jugar
+Abre en el navegador del móvil o del ordenador:
+
+**https://sergy14th-create.github.io/Club-de-Campo-TCG/**
+
+La primera vez tarda un poco: el juego entero son unos 27 MB. Después se guarda y abre rápido, incluso sin conexión.
+
+### Ponerlo como una app
+- **iPhone (Safari):** botón Compartir → «Añadir a pantalla de inicio».
+- **Android (Chrome):** menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio».
+
+Se abre a pantalla completa, con el icono de Ferlaner München.
+
+### Tu partida y tu colección
+Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
+
+## Qué hay en el repositorio
+| Ruta | Qué es |
+|---|---|
+| `index.html` | El juego (es lo que se abre en la web) |
+| `cartas.js` | Las imágenes de las cartas, aparte para que ningún archivo pase de 25 MB |
+| `manifest.webmanifest`, `sw.js`, `iconos/` | Para instalarlo en el móvil y jugar sin conexión |
+| `robots.txt` | Para que no aparezca en los buscadores |
+| `CHANGELOG.md`, `historial/` | Qué trae cada versión |
+| `codigo/` | Todo lo necesario para volver a construir el juego |
+
+## Construir una versión nueva
+Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
+
+```bash
+python3 build_v15.py                      # crea codigo/club_de_campo_v15.html
+node tools/syn.js club_de_campo_v15.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v15.html      # crea ../index.html y ../cartas.js, listos para la web
+```
+
+Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
+
+### Estructura de `codigo/`
+- **`v5.html`**: la base, con las cartas y sus imágenes.
+- **`src/`**: un módulo por cada mejora (v6 a v15), con su CSS.
+- **`assets9/`, `assets13/`, `assets15/`**: caras, escenarios, botellas y logo.
+- **`build_v15.py`**: junta la base y los módulos en un único HTML.
+- **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis).
+- **`t15_*.py` y `t15r_*.py`**: pruebas visuales y de regresión. Las referencias de habilidades y cartas están en `pruebas_ref/`.
