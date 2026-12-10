@@ -1,0 +1,5 @@
+codigo/club_de_campo_v*.html
+codigo/v*_capturas/
+__pycache__/
+*.pyc
+node_modules/

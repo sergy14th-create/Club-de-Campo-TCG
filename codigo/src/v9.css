@@ -1,0 +1,46 @@
+/* ══════════════ v9 · SALIR, PREMIOS Y ESCENARIOS CON CANDADO ══════════════ */
+#m9home{pointer-events:auto;width:36px;height:36px;border-radius:50%;border:none;cursor:pointer;color:#2a1a08;display:grid;place-items:center;flex:none;margin-left:6px;
+  background:radial-gradient(circle at 35% 30%,#fbe7a8,#c99a3e 55%,#8a6420);box-shadow:0 0 0 1px #4a3010,inset 0 -2px 3px rgba(0,0,0,.35),0 3px 6px rgba(0,0,0,.5);}
+#m9home .ic{width:19px;height:19px;}
+#m9home:focus-visible{outline:2px solid var(--laton-hi);outline-offset:3px;}
+@media (max-width:600px){ #m9home{width:32px;height:32px;margin-left:4px;} #m9home .ic{width:16px;height:16px;} }
+.m9-gear{width:40px;height:40px;margin-left:8px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#24160a;
+  background:radial-gradient(circle at 35% 30%,#fbe7a8,#c99a3e 55%,#8a6420);box-shadow:0 2px 0 #6e4a16,0 6px 16px rgba(0,0,0,.45);}
+.m9-gear .ic{width:20px;height:20px;}
+.m7-head{gap:6px;} .m7-head .m7-pts{margin-left:auto;}
+.m9-avmini{width:24px;height:24px;border-radius:50%;margin-right:6px;vertical-align:middle;box-shadow:0 0 0 1.5px var(--laton-hi);}
+.m9-cambiar{margin-top:8px;}
+/* escenarios con candado */
+.m8-esc.bloq{opacity:.55;filter:grayscale(.6);border-style:dashed;}
+.m8-esc.bloq span{font-size:18px;}
+.m9-escs .m8-esc{background:rgba(255,250,235,.6);}
+/* tienda de premios */
+.m9-tabs button small{font-family:var(--f-text);font-size:12px;opacity:.7;margin-left:3px;}
+.m9-intro{color:var(--marfil2)!important;}
+.m9-h3{font-family:var(--f-ui);font-weight:400;font-size:22px;color:var(--laton-hi);margin:14px 0 8px;}
+.m9-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
+.m9-grid.avatar{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));}
+.m9-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 8px 9px;border:0;border-radius:6px;cursor:pointer;text-align:center;
+  color:var(--tinta);font-family:var(--f-text);background:var(--grain),radial-gradient(ellipse at 50% 30%,#f3e5c0,#dcc38c);background-size:180px,auto;box-shadow:0 6px 16px rgba(0,0,0,.4);transition:transform .15s;}
+.m9-item:hover{transform:translateY(-2px);}
+.m9-item.uso{box-shadow:0 0 0 3px var(--laton-hi),0 0 22px rgba(240,212,138,.45);}
+.m9-item.bloq{background:var(--grain),linear-gradient(#cdbf9c,#b6a47c);background-size:180px,auto;}
+.m9-item.bloq .m9-prev img{filter:grayscale(.75) brightness(.75);}
+.m9-prev{position:relative;width:100%;display:flex;justify-content:center;}
+.m9-prev img{display:block;width:100%;aspect-ratio:240/160;object-fit:cover;border-radius:4px;background:#2a1f16;}
+.m9-grid.escenario .m9-prev img{aspect-ratio:408/168;}
+.m9-grid.avatar .m9-prev img{width:86px;height:86px;aspect-ratio:1;border-radius:50%;background:#2a1f16;}
+.m9-grid.jarra .m9-prev img{background:radial-gradient(ellipse at 50% 70%,#6a4a30,#2a1a10);}
+.m9-item b{font-family:var(--f-ui);font-weight:400;font-size:19px;line-height:1.05;margin-top:3px;}
+.m9-grid.avatar .m9-item b{font-size:16px;}
+.m9-item small{font-size:12px;color:var(--tinta2);line-height:1.2;}
+.m9-uso{font-family:var(--f-ui);font-size:14px;color:#24160a;background:var(--laton-hi);padding:1px 9px 0;border-radius:9px;margin-top:2px;}
+.m9-usar{font-family:var(--f-ui);font-size:14px;color:var(--cardenillo);margin-top:2px;}
+.m9-cond{font-size:11.5px;line-height:1.25;color:var(--tinta2);}
+.m9-precio{font-family:var(--f-ui);font-size:15px;color:#7a4f0e;}
+.m9-nuevo{position:absolute;top:-6px;right:-4px;font-style:normal;font-family:var(--f-ui);font-size:13px;letter-spacing:.04em;color:#fff;background:var(--almagre);padding:1px 7px 0;border-radius:8px;
+  box-shadow:0 2px 0 #6e1a14;animation:m7Late 1.6s ease-in-out infinite;}
+.m9-cprev{display:block;width:min(340px,100%);margin:6px auto 10px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.4);}
+.m9-cav{display:block;width:110px;height:110px;margin:6px auto 10px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.4);}
+@media (max-width:520px){ .m9-grid{grid-template-columns:repeat(2,1fr);gap:9px;} .m9-grid.avatar{grid-template-columns:repeat(3,1fr);} .m9-grid.avatar .m9-prev img{width:72px;height:72px;}
+  .m9-tabs button{font-size:16px;padding:8px 4px 6px;} .m9-tabs button small{display:block;margin:0;} }
