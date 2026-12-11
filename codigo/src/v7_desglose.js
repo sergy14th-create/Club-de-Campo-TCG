@@ -26,8 +26,8 @@ function desglose(pid, rival = null, ctx = null, side = null) {
   for (const m of (c._mods || [])) { if (!m.v) continue; resto -= m.v; paso(m.n, m.d, _fmtN(m.v), 'hech', x => x + m.v); }
   if (Math.abs(resto) > 1e-9) { const r = resto; paso('Otros efectos', '', _fmtN(r), 'otro', x => x + r); }
   for (const o of objetosVivos(pid)) {
-    const v = o._valor !== undefined ? o._valor : (o.mod || 0);
-    if (v) paso(o.name, o._valor !== undefined ? 'según los tatuajes' : 'objeto', _fmtN(v), 'obj', x => x + v);
+    const v = valorObjeto(o, pid);
+    if (v) paso(o.name, o.especial === 'tinta_dinamico' ? 'tiene tatuajes' : 'objeto', _fmtN(v), 'obj', x => x + v);
   }
   if (c.combateMod) { const v = c.combateMod; paso('Combate', '', _fmtN(v), 'otro', x => x + v); }
   if (H && H.pasiva) { const v = H.pasiva(c, pid, rival, ctx) || 0; if (v) paso(c.name, H.pasivaTxt ? H.pasivaTxt(c, pid, rival, v) : 'habilidad', _fmtN(v), 'hab', x => x + v); }

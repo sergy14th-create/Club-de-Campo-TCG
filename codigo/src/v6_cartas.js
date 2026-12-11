@@ -572,7 +572,7 @@ async function equiparObjetoV6(uid) {
     const t = await ui.jugador({ kick: `${card.name}${card.mod ? ` · ${card.mod > 0 ? '+' : ''}${card.mod}` : ''}`, titulo: '¿A qué criatura se lo equipas?', emoji: card.emoji || '🎒', texto: esc(card.desc || ''), opciones: ops, cancelar: true }); if (t === null) return;
     if (t !== pid && await reaccion({ actor: pid, objetivo: t, tipo: 'hechizo', nombre: card.name }) === 'anulado') { sacarDeMano(pid, uid); aCementerio(card); G.objEquipThisTurn = true; return; }
     sacarDeMano(pid, uid); const o = { ...card, equipadoEn: t, equipadoPor: pid };
-    if (e === 'tinta_dinamico') { const n = await ui.numero({ kick: 'Adictos a la tinta', titulo: `¿Cuántos tatuajes tiene ${shortName(t)}?`, emoji: '🖋️', min: 0, max: 20 }); o._valor = -Math.floor(n / 2); }
+    if (e === 'tinta_dinamico') addLog(`💉 Adictos a la tinta: ${typeof tatuado23 === 'function' && tatuado23(t) ? `${nomPer23(t)} tiene tatuajes → −2` : `${typeof nomPer23 === 'function' ? nomPer23(t) : shortName(t)} no tiene tatuajes → no resta nada`}`, 'hab');
     if (e === 'mult_div2') { o._factor = factorPuma(t); const per = (G.players[t].banca.personaje || G.personajesAsign[t] || {}).name || shortName(t); addLog(`🚬 ¿Quién puma? El fuma: ${per} ${o._factor > 1 ? 'es de los del puma → ×2' : 'no es de los del puma → ÷2'} al poder de su criatura`, 'hab'); }
     (G.players[t].objetos = G.players[t].objetos || []).push(o); _aplicarObjeto(t, o); G.objEquipThisTurn = true;
     FX6.objeto(t, o); addLog(`🎒 ${pName(pid)} equipa ${o.emoji || ''} ${o.name} a ${(G.players[t].puesto || {}).name || 'su criatura'} (${pName(t)}) → ${fzEf(t)}`, 'hab');

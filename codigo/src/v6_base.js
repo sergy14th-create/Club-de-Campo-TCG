@@ -75,7 +75,9 @@ function retirarCriatura(pid, destino) {   // destino: 'mano' (del dueño) o pid
 
 // ── Fuerza efectiva ──
 function objetosVivos(pid) { return (G.players[pid].objetos || []).filter(o => !o._digAnulado || tienePersonaje(pid, 'Roman')); }
-function sumaObjetos(pid) { let s = 0; for (const o of objetosVivos(pid)) s += (o._valor !== undefined ? o._valor : (o.mod || 0)); return s; }
+// Adictos a la tinta (v23): −2 si el Personaje de quien la lleva tiene algún tatuaje (se mira siempre el de ahora)
+function valorObjeto(o, pid) { if (o.especial === 'tinta_dinamico' && typeof tatuado23 === 'function') return tatuado23(pid) ? -2 : 0; return o._valor !== undefined ? o._valor : (o.mod || 0); }
+function sumaObjetos(pid) { let s = 0; for (const o of objetosVivos(pid)) s += valorObjeto(o, pid); return s; }
 // ¿Quién puma? El fuma (v22): ×2 si el Personaje de quien la lleva es uno de estos; si no, ÷2 (se mira siempre el Personaje de ahora)
 const PUMA_SI = ['Roman', 'Laura', 'Virginia', 'Naiara', 'Elvira', 'Jose Angel', 'Lele'];
 function factorPuma(pid) { return tienePersonaje(pid, ...PUMA_SI) ? 2 : 0.5; }

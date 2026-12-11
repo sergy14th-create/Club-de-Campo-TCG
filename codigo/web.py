@@ -3,10 +3,10 @@ Añade lo necesario para el móvil: manifest (instalar en la pantalla de inicio)
 modo sin conexión (sw.js) y que no salga en los buscadores. El juego en sí no cambia.
 También saca las imágenes de las cartas (CARD_IMAGES, unos 24 MB) a ../cartas.js, que se carga justo antes
 del juego: así ningún archivo pasa de 25 MB y se pueden subir arrastrándolos en github.com.
-Uso:  python3 web.py club_de_campo_v22.html"""
+Uso:  python3 web.py club_de_campo_v23.html"""
 import sys, re, pathlib
 HERE = pathlib.Path(__file__).parent
-src = HERE / (sys.argv[1] if len(sys.argv) > 1 else 'club_de_campo_v22.html')
+src = HERE / (sys.argv[1] if len(sys.argv) > 1 else 'club_de_campo_v23.html')
 s = src.read_text(encoding='utf-8')
 s, n = re.subn(r'<link rel="apple-touch-icon" href="data:[^"]*">', '', s, count=1)
 extra = ('<meta name="robots" content="noindex,nofollow">'

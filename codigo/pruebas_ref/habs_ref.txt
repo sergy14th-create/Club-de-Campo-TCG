@@ -7,20 +7,20 @@ patron_inmune {"patronVivo": true, "atk": true}
 hibrido_ghost {"vsLuz": 2, "vsOscuridad": 4, "base": 3}
 beto_empate {"defensorMuere": true, "betoVivo": true}
 quebrant_x2 {"fuerza": 4}
-vidente_5 {"fuerza": 5}
+vidente_5 {"fuerza": 2}
 sabor_vida {"piti_en_mano": true, "defiende": "valle_gogh"}
-malote_directo {"padreEnMano": true, "fichaRobada": 1}
+malote_directo {"padreEnMano": false, "fichaRobada": 0}
 chica_fuego {"fuerza": 4, "mano": 0}
 fanso {"fansoVivo": true}
 mesuten {"vivo": true}
-mig_mola {"fuerzaAtacante": 6}
+mig_mola {"fuerzaAtacante": 7}
 regidor {"restaDefensor": 1}
 ahijado_chiste {"ahijado": 1, "muere": true}
 policia_anula {"conHab": 4, "trasPolicia": 2}
 va_a_ser_que_no_ataque {"defensorVivo": true, "turnoPasa": true, "cartaGastada": true}
 toreando {"vivo": true}
 mutxamel_empate {"defMuere": true}
-osmane {"fijo": 3, "usada": true}
+osmane {"fijo": 4, "usada": true}
 guti_hulk {"nairMuere": true, "cidVivo": true}
 dupla_escudo {"protegido": true, "combate": false}
 ferfeccion {"cidDurante": 1, "cidTrasAtacar": 7}
@@ -28,11 +28,11 @@ sddt_turno_extra {"extra": true, "luego": 1}
 pluton {"recupera": 1}
 cid {"conquistado": true, "rivalSin": true}
 mario_atom {"robo": 2}
-zurdo {"mod": 2, "escudo": 0}
+zurdo {"mod": 1, "escudo": 0}
 payo {"robadas": 3, "f0": 5, "f": 2}
-supernenas {"X": 6}
+supernenas {"X": 9}
 dona_najera_entrada {"oscuraMuere": true, "fuegoVive": true, "najeraUsada": true}
-barvel {"mod": 1}
+barvel {"mod": 2}
 betotub {"roba": 2}
 majquitos {"sobrevivePrimera": true, "muereSegunda": true}
 hombre_bursatil {"seQuedaObjeto": true}
@@ -40,5 +40,5 @@ desokup {"lugarFuera": true}
 pasivas {"lela": 5, "plazaX2": 4, "plazaX3": 6, "javF2": 3, "javF3": 4, "pacense": 3, "padre": 10, "columbus": 4, "perlitaVsLeg": 7}
 viryenia_trato {"cuenta": 1, "f": 3, "tratos": 1}
 neo_descartes {"cuenta": 2, "f": 3}
-santos {"santoVivo": false}
+santos {"santoVivo": true}
 dofla_desvia {"defensores": "1,2,2,2,2,2,2,1,1,1,2,1,2,2"}

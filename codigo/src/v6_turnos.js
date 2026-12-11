@@ -120,7 +120,8 @@ closeTrato = async function (ok) {
   G._flujo = false;
   if (premio[a]) G.players[a].tratos++; if (premio[b]) G.players[b].tratos++;
   G.tratoHecho = true; G.players[a].ultimoTratoWith = b;
-  [a, b].forEach(i => { const c = G.players[i].puesto; if (c && habId(c) === 'viryenia' && !c._charry) { c._cuentaTratos = (c._cuentaTratos || 0) + 1; addLog(`🕌 Viryeñía nabad +1 por el trato`, 'hab'); } });
+  // tratos cerrados por cada jugador en toda la partida (Viryeñía nabad los suma todos, v23)
+  [a, b].forEach(i => { G.players[i]._tratosHechos = (G.players[i]._tratosHechos || 0) + 1; const c = G.players[i].puesto; if (c && habId(c) === 'viryenia' && !c._charry) { c._cuentaTratos = (c._cuentaTratos || 0) + 1; addLog(`🕌 Viryeñía nabad: ${pName(i)} lleva ${G.players[i]._tratosHechos} trato(s) en la partida`, 'hab'); } });
   addLog(`🍺 Trato: ${pName(a)} y ${pName(b)}`, 'trato');
   render();
 };
@@ -145,7 +146,7 @@ async function librarseRecaida() {
 async function pasarPatata() {
   const P = G.patata; if (!P || P.pid !== G.turn) return;
   const t = await ui.jugador({ kick: 'Patata caliente', titulo: '¿A quién se la rulas?', emoji: '🥔', texto: 'No puedes devolvérsela a quien te la pasó.', opciones: rivalesDe(P.pid).filter(i => i !== P.de), cancelar: true }); if (t === null) return;
-  G.patata = { card: P.card, pid: t, de: P.pid }; FX6.fuego(FX6.asiento(t)); addLog(`🥔 ${pName(P.pid)} le rula la patata caliente a ${pName(t)}`, 'hab'); render();
+  G.patata = { card: P.card, pid: t, de: P.pid, rest: P.rest }; FX6.fuego(FX6.asiento(t)); addLog(`🥔 ${pName(P.pid)} le rula la patata caliente a ${pName(t)}`, 'hab'); render();
 }
 async function pasaLaPolicia() {
   const P = G.patata; if (!P) return;
@@ -192,7 +193,6 @@ function v6Acciones(cp) {
   if (c && c._charry !== undefined) b += B('w', '', '🎩 Librarse (2 tratos)', 'librarseCharry()', (cp.tratos || 0) < 2, 'Los Charry Blinders: paga 2 fichas de trato para librarte');
   if (c && c._recaida) b += B('w', '', '🔥 Librarse de Recaída', 'librarseRecaida()', false, 'Sacrifica un Personaje, Lugar o Elemento');
   if (G.patata && G.patata.pid === pid) b += B('w', '', '🥔 Rular la patata', 'pasarPatata()');
-  if (G.patata) b += B('d', '', '🚓 ¡Pasa la policía!', 'pasaLaPolicia()', false, 'Si pasa un coche de policía, la patata caliente explota');
   return b;
 }
 

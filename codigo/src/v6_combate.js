@@ -173,7 +173,7 @@ function _botonesHab(ctx, side) {
   }
   // debilidad del rival: El Ahijado
   const r = G.players[side === 'a' ? ctx.def : ctx.atk].puesto;
-  if (r && habId(r) === 'ahijado' && !ctx.chiste && !ev.noHab[_otro(side)]) h += `<button class="btn hb" onclick="chisteAhijado('${side}')">🤡 Contar un chiste malo</button>`;
+  if (r && habId(r) === 'ahijado' && !(HABS.ahijado && HABS.ahijado.porChat) && !ctx.chiste && !ev.noHab[_otro(side)]) h += `<button class="btn hb" onclick="chisteAhijado('${side}')">🤡 Contar un chiste malo</button>`;
   return h;
 }
 const _INST_COMBATE = ['cancel_hab', 'capture_normal', 'capture_all', 'capture_ferlaner', 'cancel_play'];
@@ -274,6 +274,7 @@ async function instEnCombate(pid, uid) {
 window.instEnCombate = instEnCombate;
 
 // ── ¡Al combate! ──
+async function decideInforme(yo, riv) { return ui.siNo({ kick: 'Informe de vida laboral', titulo: `¿Tiene ${shortName(yo)} más años cotizados que ${shortName(riv)}?`, emoji: '💼' }); }
 confirmarCombate = async function () {
   const ctx = G.combate; if (!ctx) { closePoster(); render(); return; }
   closePoster(); G._flujo = true;
@@ -282,7 +283,7 @@ confirmarCombate = async function () {
   if (inf) {
     G._informes = G._informes.filter(x => x !== inf);
     const yo = inf.pid, riv = yo === ctx.atk ? ctx.def : ctx.atk;
-    const si = await ui.siNo({ kick: 'Informe de vida laboral', titulo: `¿Tiene ${shortName(yo)} más años cotizados que ${shortName(riv)}?`, emoji: '💼' });
+    const si = await decideInforme(yo, riv);
     if (si) ctx.efectos.push({ side: yo === ctx.atk ? 'a' : 'b', fuente: 'hech', kind: 'ganador', v: yo === ctx.atk ? 'a' : 'b', nombre: 'Informe de vida laboral' });
   }
   const { res, ev } = await resultadoFinal(ctx);
