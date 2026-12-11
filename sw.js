@@ -1,7 +1,7 @@
 // Club de Campo · para jugar sin conexión.
 // Con conexión, siempre se pide la versión más nueva (si no ha cambiado, el servidor solo dice «igual» y no se descarga otra vez).
 // Sin conexión, se abre la última que se guardó.
-const CACHE = 'club-de-campo-v8';
+const CACHE = 'club-de-campo-v9';
 const BASICOS = ['./', 'index.html', 'cartas.js', 'manifest.webmanifest', 'iconos/icono-180.png', 'iconos/icono-192.png', 'iconos/icono-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASICOS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

@@ -33,7 +33,7 @@ alcoholemia {"mano0": ["personaje"]}
 traicion_trato {"t0": 1, "t1": 0}
 lunes_imprenta {"f0": 4, "f1": 2}
 movida {"defensor": 2, "nairViva": true, "ignacioMuere": true}
-obj_puma_tinta_prensa {"base": 7, "puma": 14, "tinta": 8, "prensa": 4}
+obj_puma_tinta_prensa {"base": 7, "puma": 3, "tinta": 2, "prensa": 1}
 obj_cambio_elemento {"tipos": ["Oscuridad", "Legendaria"]}
 obj_doflamingo_agua {"maldito": 1, "hechizoBloqueado": true, "libre": true}
 obj_patata {"tiene": 1, "cidMuere": true, "patata": null, "dups": 0}

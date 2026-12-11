@@ -1,36 +1,33 @@
-# Club de Campo · v21 · Bar Lucky y Plaza Mayor sin dobleces, más nítidos, y código para el modo prueba
+# Club de Campo · v22 · Santo Ramón ya sabe quién es mayor, el puma depende del Personaje, y la carta de Cambio de Fase sale al centro
 
-**Juego:** `index.html` + `cartas.js` (en la web) · `codigo/club_de_campo_v21.html` al construirlo
-**Base:** v20
+**Juego:** `index.html` + `cartas.js` (en la web) · `codigo/club_de_campo_v22.html` al construirlo
+**Base:** v21
 
-## 1. Las paredes ya no se doblan sobre el suelo
-Antes las paredes iban todas a la misma distancia (o con una fórmula aproximada para la calle). Donde la pared de verdad estaba más cerca, su parte de abajo se tumbaba sobre el suelo: las esquinas, los portales y los soportales se veían doblados.
-- **Bar Lucky:** para cada dirección se ha medido en la foto dónde toca el suelo con la pared. Cada fachada va justo a esa distancia: la del Lucky Luke, la del portal de la izquierda, las de enfrente y la calle larga a lo lejos.
-- **Plaza Mayor:** es un cuadrado de verdad. Los cuatro lados son planos y los soportales quedan rectos, con las columnas de pie.
-- **Casa rural:** igual que en la v20, que estaba bien.
+## 1. Santo Ramón del Vaticano: la edad la decide el juego
+- Antes, cuando Santo Ramón necesitaba saber quién era mayor, el juego preguntaba a la mesa. Ahora lo decide solo y lo deja escrito en el registro, por ejemplo: «🎂 Mario tiene más edad que Nacho». También sale un aviso en pantalla.
+- **Solo se guarda el orden de edad, no las fechas de cumpleaños** (el repositorio es público). De mayor a menor: Plaza, Alex, Román, Beto, Celes, Virginia, Sergy, Elvira, Jose Angel, More, Guille y Lele, Mario, Kike, Lidia, Laura, Fer, Naiara, Zurdo, Nacho.
+- **Guille y Lele** nacieron el mismo mes (08-1997) y no hay día, así que están empatados. Si se enfrentan ellos dos, o un Personaje que no está en la lista, el juego vuelve a preguntar a la mesa como antes.
 
-## 2. Mucha más nitidez
-- Las fotos nuevas que mandaste (la casa rural ahora con la chimenea encendida) pasan de 1408×704 a **4096×2048** con superresolución EDSR ×4. Antes se agrandaban solo al doble.
-- Filtrado anisótropo más alto: el suelo de lejos se ve más definido.
-- Miniaturas nuevas en Premios.
+## 2. «¿Quién puma? El fuma» según el Personaje
+- La carta ya no pregunta nada al equiparla.
+- **×2** al poder de la criatura si el Personaje de quien la lleva es **Román, Laura, Virginia, Naiara, Elvira, Jose Angel o Lele**.
+- **÷2** con cualquier otro Personaje.
+- Se mira el Personaje que tiene el jugador en cada momento: si lo cambia, el efecto cambia con él.
+- El registro dice qué ha pasado, por ejemplo: «🚬 ¿Quién puma? El fuma: Zurdo no es de los del puma → ÷2 al poder de su criatura».
+- La descripción de la carta y el desglose de poder del combate ya lo reflejan.
 
-## 3. Código para entrar en el modo prueba
-- Para entrar en el **modo prueba** hay que poner el código, tanto desde el botón 🧪 del inicio como desde Multijugador → Un solo dispositivo.
-- Con el modo prueba quedan protegidas sus herramientas, como «+1.000 🏅».
-- Seguir una partida de prueba guardada también lo pide. Las partidas contra la IA y el modo historia no.
-- Si te equivocas, avisa y no entra. Puesto bien, vale mientras la app siga abierta.
-- **El código no está escrito en el juego:** solo se guarda su huella (SHA-256 encadenado 30.000 veces). Mirando el código fuente no se puede leer, y probar códigos a lo bruto sale carísimo. La prueba automática lo recibe en la variable `CDC_CODIGO_PRUEBA`, así que tampoco está en el repositorio.
-
-## Para rehacer los escenarios
-- Las fotos originales están en `codigo/assets21/fuentes`.
-- `python3 tools/pano21.py lucky` (o `plaza`, `rural`) borra el primer plano, aplica la superresolución y la guarda en `assets21`.
-- La superresolución necesita el modelo `EDSR_x4.pb` (github.com/Saafke/EDSR_Tensorflow) en `tools/modelos/`. Tarda unos 8 minutos por foto.
-- Las líneas del suelo de cada escenario están en `src/v21_escenarios.js` (`PANO21`).
+## 3. Al pasar a la Fase 2 o 3, la carta sale del mazo al centro
+- Cuando alguien roba la carta de **Cambio de Fase**, la carta sale volando del mazo boca abajo. Se pone delante de todos en medio de la mesa y se da la vuelta: así se ve que ha salido del mazo.
+- Después aparece el cartel de la fase nueva, con la imagen de la carta encima.
+- Con «Reducir movimiento» activado no hay vuelo, solo el cartel con la carta.
 
 ## Pruebas hechas
-- **Escenarios:** los tres en la vitrina «Ver en 3D», en partida y en el plano general, sin errores. Fachadas y soportales de pie, sin dobleces.
-- **Código:** con uno malo no entra; con el bueno, sí, también con espacios. La segunda vez en la misma sesión entra directo. Desde Multijugador también lo pide.
+- **Edad:** Lele sale mayor que Zurdo, con su línea en el registro, y están todos los nombres de la lista.
+  - En la prueba de Santo Ramón (Mario contra Nacho), Mario es mayor, así que Santo Ramón va al cementerio. Antes la prueba contestaba la pregunta a mano; la referencia se ha actualizado.
+- **Puma:** ×2 con Lele, ÷2 con Zurdo, sin pregunta.
+  - En la prueba combinada puma + tinta + prensa, el jugador lleva a Zurdo y la criatura pasa de 7 a 3 (antes 14, porque la prueba contestaba «Sí»). La referencia se ha actualizado.
+- **Cambio de Fase:** la carta 3D sale, se ve de cara («CAMBIO DE FASE») en ordenador y móvil, el cartel lleva la carta y la partida pasa a la Fase 2.
 - **Regresiones:**
-  - Habilidades y cartas: idénticas a la referencia.
-  - Bot: mismo resultado que la v20.
+  - Habilidades y cartas: idénticas a la referencia, salvo los dos casos de arriba.
+  - Bot: mismo resultado que la v21.
   - Partida contra la IA y modo historia: sin errores.

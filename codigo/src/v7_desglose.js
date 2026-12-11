@@ -32,7 +32,7 @@ function desglose(pid, rival = null, ctx = null, side = null) {
   if (c.combateMod) { const v = c.combateMod; paso('Combate', '', _fmtN(v), 'otro', x => x + v); }
   if (H && H.pasiva) { const v = H.pasiva(c, pid, rival, ctx) || 0; if (v) paso(c.name, H.pasivaTxt ? H.pasivaTxt(c, pid, rival, v) : 'habilidad', _fmtN(v), 'hab', x => x + v); }
   for (const o of objetosVivos(pid)) {
-    const k = o.especial === 'div2' ? 0.5 : o.especial === 'mult_div2' ? (o._factor || 1) : 1;
+    const k = o.especial === 'div2' ? 0.5 : o.especial === 'mult_div2' ? factorPuma(pid) : 1;
     if (k !== 1) paso(o.name, 'objeto', k < 1 ? '÷' + Math.round(1 / k) : '×' + k, 'obj', x => x * k);
   }
   // efectos del combate en el mismo orden en que se aplican: primero los «=», luego los «×» y al final los «+»
