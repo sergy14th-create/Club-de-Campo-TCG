@@ -1,53 +1,33 @@
-# Club de Campo · v19 · Escenarios con foto de 360°, guiño político y el tapete de España
+# Club de Campo · v20 · Escenarios de 360° sin costuras y el escudo de España oficial
 
-**Juego:** `index.html` + `cartas.js` (en la web) · `codigo/club_de_campo_v19.html` al construirlo
-**Base:** v18
+**Juego:** `index.html` + `cartas.js` (en la web) · `codigo/club_de_campo_v20.html` al construirlo
+**Base:** v19
 
-## 1. Escenarios con foto de 360°
-Con las fotos de cuatro lados (frente, derecha, detrás e izquierda) se monta una vista de 360° alrededor de la mesa.
+## 1. Bar Lucky, Plaza Mayor y casa rural: una sola foto de 360°
+Las cuatro fotos sueltas de la v19 no casaban en las esquinas. Ahora cada escenario usa una sola foto de 360°×180° (las que mandaste), sin uniones: todo encaja y parece que estás sentado allí.
+- **Tu mirada, a la altura de la foto:** el horizonte de la foto va a la altura de los ojos sentado a la mesa.
+- **El suelo de la foto, plano bajo la mesa.**
+- **Las paredes, cada una a su distancia:**
+  - en la calle Varillas, las fachadas cerca y la calle larga a lo lejos;
+  - en la Plaza Mayor, los soportales al fondo;
+  - en la casa rural, las paredes cerca y la bóveda del techo a su altura.
+- **Lo principal, detrás de la mesa** mirando desde tu sitio: la fachada del Lucky Luke, el Ayuntamiento y la chimenea.
+- **Fuera la mesa de la foto:** la mesa, los bancos y las sillas que salían en primer plano se borran, para que no aparezcan tumbados en el suelo. Bajo la mesa siguen la tarima (Lucky) y la alfombra con baldosas (casa rural). En la plaza ya llega el suelo de la foto, con la sombra de la mesa y las sillas encima.
+- **Más nitidez:** las fotos se duplican de tamaño con superresolución (2816×1408).
+- **Miniaturas nuevas** en Premios.
 
-| Escenario | Qué se ve | Bajo la mesa | Cómo se consigue |
-|---|---|---|---|
-| 🍻 **Bar Lucky** (nuevo) | La puerta de la cervecería Lucky Luke, en la calle Varillas | Una tarima de terraza de madera | Capítulo 7 o 700 🏅 |
-| 🏛️ **Plaza Mayor de Salamanca** (nuevo) | El Ayuntamiento y los cuatro lados de la plaza | Losas de granito | Capítulo 8 o 800 🏅 |
-| 🏡 **Casa rural** (cambia) | El salón con bóvedas de ladrillo, vigas, chimenea, sofás y futbolín | Baldosas de barro y una alfombra | Como antes: capítulo 4 o 400 🏅 |
-
-- **Lo que la foto tiene de suelo se ve como suelo de verdad**, plano bajo la mesa. Las fachadas y paredes quedan alrededor, cada una a su distancia: en la calle Varillas, las fachadas cerca y la calle larga a lo lejos.
-- **La foto principal queda detrás de la mesa**, mirando desde tu sitio: la fachada del Lucky, el Ayuntamiento y la chimenea.
-- **Luz de cada sitio:** de día en la calle y en la plaza, cálida en la casa rural. La mesa y las sillas hacen sombra sobre el suelo de la foto.
-- **Sonido:** gente en la calle y en la plaza; en la casa rural, la chimenea más bajita.
-- **Al empezar la partida**, el plano general enseña el escenario entero.
-- **Menús:** aparecen en Premios (con su foto y «Ver en 3D»), en la partida rápida y en Multijugador.
-- **En el móvil** la foto se carga a la mitad de tamaño para no gastar memoria.
-
-## 2. Guiño político: tapetes y fundas del PP, el PSOE y Vox
-Los tres van igual: mismo tamaño de logo, mismo precio y mismo requisito.
-
-| | Tapete | Funda |
-|---|---|---|
-| **PP** | Paño azul con la gaviota en azul claro | Azul con el logo; la de Personaje, blanca con el logo azul |
-| **PSOE** | Paño rojo con el logo en blanco | Roja con el logo; la de Personaje, blanca con el logo rojo |
-| **Vox** | Paño verde con el logo en blanco | Verde con el logo; la de Personaje, blanca con el logo verde |
-
-- **Tapetes:** juega 12 partidas o 400 🏅 cada uno. El logo va impreso en el centro, un poco hacia ti, y se lee al derecho desde tu sitio.
-- **Fundas:** abre 15 sobres o 300 🏅 cada una.
-
-## 3. Tapete de España
-La rojigualda como paño de mesa:
-- Franjas roja, amarilla y roja, con la trama del tejido, doble pespunte en las costuras y pliegues suaves.
-- El escudo bordado hacia el asta: columnas con PLVS VLTRA, corona, Castilla, León, Aragón, Navarra, Granada y el escusón de Borbón.
-- Las franjas se ven horizontales desde tu sitio.
-- Se consigue ganando 15 partidas contra la IA o por 600 🏅.
+## 2. Tapete de España con el escudo oficial
+El escudo del tapete es ahora el que mandaste, tal cual, bordado sobre la franja amarilla con su sombra y la trama del paño encima.
 
 ## Para rehacer los escenarios
-- Las fotos originales están en `codigo/assets19/fuentes`.
-- `codigo/tools/pano19.py` las une en la franja de 360° (`assets19/*_pano.webp`).
-- Las cuatro fotos no casan del todo en las esquinas, porque no se hicieron desde el mismo punto exacto. En esas uniones se funden unos grados y algo puede salir dos veces (por ejemplo, la chimenea de la casa rural en el borde de la vista).
+- Las fotos de 360° originales están en `codigo/assets20/fuentes`.
+- `python3 tools/pano20.py lucky` (o `plaza`, `rural`) borra el primer plano, la agranda y la guarda en `assets20`.
+- La superresolución necesita el modelo `FSRCNN_x2.pb` en `tools/modelos/`. Sin él, la agranda con un escalado normal.
 
 ## Pruebas hechas
-- **Los tres escenarios:** en partida y en el plano general, en ordenador y móvil, sin errores. También en la vitrina «Ver en 3D» y en los menús. Comprar el Bar Lucky lo desbloquea.
-- **Tapetes y fundas:** texturas, vistas previas, en la mesa (logo y bandera al derecho desde tu sitio) y en la vitrina.
+- **Los tres escenarios:** en partida, en el plano general y en «Ver en 3D», en ordenador y móvil, sin errores.
+- **Tapete de España:** textura, en la mesa y en la vitrina, con el escudo nuevo.
 - **Regresiones:**
   - Habilidades y cartas: idénticas a la referencia.
-  - Bot: mismo resultado que la v18.
+  - Bot: mismo resultado que la v19.
   - Partida contra la IA y modo historia: sin errores.
