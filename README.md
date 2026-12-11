@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v18 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v19 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -37,17 +37,17 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v18.py                      # crea codigo/club_de_campo_v18.html
-node tools/syn.js club_de_campo_v18.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v18.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v19.py                      # crea codigo/club_de_campo_v19.html
+node tools/syn.js club_de_campo_v19.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v19.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
 
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
-- **`src/`**: un módulo por cada mejora (v6 a v18), con su CSS.
-- **`assets9/`, `assets13/`, `assets15/`**: caras, escenarios, botellas y logo.
-- **`build_v18.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
-- **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis).
-- **`t17_*.py` y `t17r_*.py`**: pruebas visuales y de regresión (las `t15_*`/`t16_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.
+- **`src/`**: un módulo por cada mejora (v6 a v19), con su CSS.
+- **`assets9/`, `assets13/`, `assets15/`, `assets19/`**: caras, escenarios, botellas, logo, fotos de 360° (con sus originales en `assets19/fuentes`) y logos de los tapetes y fundas.
+- **`build_v19.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano19.py`, que une las 4 fotos de un escenario en su vista de 360°).
+- **`t19_*.py` y `t19r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t18_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.

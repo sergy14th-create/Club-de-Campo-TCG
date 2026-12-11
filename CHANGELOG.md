@@ -1,75 +1,53 @@
-# Club de Campo · v18 · Rivales que se dejan ver, abandonar partida, ClubCamperas y fichas nuevas
+# Club de Campo · v19 · Escenarios con foto de 360°, guiño político y el tapete de España
 
-**Juego:** `index.html` + `cartas.js` (en la web) · `codigo/club_de_campo_v18.html` al construirlo
-**Base:** v17
+**Juego:** `index.html` + `cartas.js` (en la web) · `codigo/club_de_campo_v19.html` al construirlo
+**Base:** v18
 
-## 1. El turno de los rivales, a un ritmo que se puede seguir
-Antes la IA hacía cada jugada en cuanto acababa la anterior (unas dos o tres por segundo) y no daba tiempo a ver nada.
-- **Pausa entre jugada y jugada:** algo más de un segundo. Al empezar el turno de cada rival hay una pausa un poco más larga para ver de quién es.
-- **Un letrero cuenta lo que hace**, paso a paso: «🤖 Turno de Alex» y debajo sus últimas jugadas (baja una carta, roba, lanza un hechizo, ataca, a quién elige…). En el ordenador sale arriba a la derecha; en el móvil, abajo, encima de la barra de acciones.
-- **Se puede ajustar** en Ajustes → Partida → **Turno de los rivales**:
+## 1. Escenarios con foto de 360°
+Con las fotos de cuatro lados (frente, derecha, detrás e izquierda) se monta una vista de 360° alrededor de la mesa.
 
-| Pausado | Normal | Rápido |
-|---|---|---|
-| ~1,9 s entre jugadas | ~1,15 s (de serie) | ~0,5 s |
-
-## 2. Abandonar la partida
-El botón de salir (🏠, y «Salir de la partida» en el menú ⋯) ahora ofrece tres cosas, en todos los modos: historia, contra la IA y modo prueba.
-- **Seguir jugando.**
-- **Guardar y salir al menú:** como hasta ahora, la sigues luego con «Continuar».
-- **🏳️ Abandonar la partida:** pide confirmación y la borra. No cuenta para nada: ni victoria, ni derrota, ni ClubCamperas. En el modo historia el capítulo queda sin superar y se puede volver a jugar.
-
-Si en ese momento la IA está a mitad de jugada o hay un combate, espera a que acabe (como mucho unos segundos) para no dejar nada a medias.
-
-## 3. Santo Ramón del Vaticano y las fechas de nacimiento
-La carta pregunta si el Personaje del rival tiene más edad que el tuyo. El juego ya está preparado para decidirlo solo con la fecha de nacimiento de cada Personaje: pone en el registro «🎂 Zurdo (09/01/1988) tiene más edad que Román (03/05/1990)» y sigue.
-- **Las fechas aún no están puestas** (no llegaron en el mensaje). Mientras falte la de alguno de los dos, se sigue preguntando a la mesa como antes.
-- Se rellenan en `codigo/src/v18_partida.js`, en la tabla `NACIMIENTOS18` (formato `'Román': 'AAAA-MM-DD'`).
-
-## 4. La moneda se llama ClubCamperas
-Lo que se gasta en sobres, premios e intercambios ya no son «puntos»: son **ClubCamperas** 🏅.
-- Lo pone junto a tu saldo (en pantallas anchas), en el regalo de bienvenida, en los retos, en los requisitos («Gana 1500 ClubCamperas en total»), en los intercambios, en Google y en Ajustes.
-- Los **puntos de la partida** (Ferlaner ×3, Trato ×1, Afinidad +5) siguen siendo puntos.
-
-## 5. El doblón de oro brilla mucho más
-- Oro más vivo, con reflejos y destellos pintados en la cara.
-- En 3D: más reflejo, luz propia que late despacio y el canto con brillo dorado.
-- **Destellos** que saltan sobre tus montones de fichas en la mesa (en calidad «Ahorro» no salen).
-
-## 6. Tres fichas Ferlaner nuevas
-| Ficha | Cómo es | Cómo se consigue | Precio |
+| Escenario | Qué se ve | Bajo la mesa | Cómo se consigue |
 |---|---|---|---|
-| 💎 **Diamante** | Talla brillante de doce caras, casi blanca, con destellos azulados | Consigue 150 cartas distintas | 1500 🏅 |
-| 🍬 **Chicle** | Chicle de fresa, blandito y con brillo de goma, con su pompa | Haz 3 intercambios de cartas | 350 🏅 |
-| ⚫ **Carbón** | Carbón de Reyes, negro y basto, con brasas que laten en las grietas | Pierde 5 partidas contra la IA | 250 🏅 |
+| 🍻 **Bar Lucky** (nuevo) | La puerta de la cervecería Lucky Luke, en la calle Varillas | Una tarima de terraza de madera | Capítulo 7 o 700 🏅 |
+| 🏛️ **Plaza Mayor de Salamanca** (nuevo) | El Ayuntamiento y los cuatro lados de la plaza | Losas de granito | Capítulo 8 o 800 🏅 |
+| 🏡 **Casa rural** (cambia) | El salón con bóvedas de ladrillo, vigas, chimenea, sofás y futbolín | Baldosas de barro y una alfombra | Como antes: capítulo 4 o 400 🏅 |
 
-Cada una tiene su forma en 3D (el diamante facetado, el chicle abombado, el carbón irregular) y se ven en la vitrina de Premios.
+- **Lo que la foto tiene de suelo se ve como suelo de verdad**, plano bajo la mesa. Las fachadas y paredes quedan alrededor, cada una a su distancia: en la calle Varillas, las fachadas cerca y la calle larga a lo lejos.
+- **La foto principal queda detrás de la mesa**, mirando desde tu sitio: la fachada del Lucky, el Ayuntamiento y la chimenea.
+- **Luz de cada sitio:** de día en la calle y en la plaza, cálida en la casa rural. La mesa y las sillas hacen sombra sobre el suelo de la foto.
+- **Sonido:** gente en la calle y en la plaza; en la casa rural, la chimenea más bajita.
+- **Al empezar la partida**, el plano general enseña el escenario entero.
+- **Menús:** aparecen en Premios (con su foto y «Ver en 3D»), en la partida rápida y en Multijugador.
+- **En el móvil** la foto se carga a la mitad de tamaño para no gastar memoria.
 
-## 7. Premios: un solo requisito, y más variados
-- **Cada premio se consigue de una sola forma** (o comprándolo). Los escenarios ya solo piden su capítulo: «En la playa», el capítulo 6; «Dentro del bar», el 2; y así.
-- **Requisitos nuevos**, además de capítulos, cartas, victorias, tratos, combates y sobres:
+## 2. Guiño político: tapetes y fundas del PP, el PSOE y Vox
+Los tres van igual: mismo tamaño de logo, mismo precio y mismo requisito.
 
-| Premio | Antes | Ahora |
+| | Tapete | Funda |
 |---|---|---|
-| Jarra Estrella Galicia | Capítulo 3 | Juega 3 partidas multijugador en un solo dispositivo |
-| Tapete Mantel de picnic | Juega 5 partidas | Juega 5 partidas multijugador en un solo dispositivo |
-| Funda scout | Capítulo 3 | Completa el tutorial «Cómo se juega» (los 13 temas) |
-| Frases Emojis del Club | Capítulo 3 | Completa 3 temas del tutorial |
-| Funda pop de los 80 | Cierra 15 tratos | Haz 5 intercambios de cartas |
-| Ficha de chicle (nueva) | — | Haz 3 intercambios de cartas |
-| Ficha de carbón (nueva) | — | Pierde 5 partidas contra la IA |
-| Ficha de diamante (nueva) | — | Consigue 150 cartas distintas |
+| **PP** | Paño azul con la gaviota en azul claro | Azul con el logo; la de Personaje, blanca con el logo azul |
+| **PSOE** | Paño rojo con el logo en blanco | Roja con el logo; la de Personaje, blanca con el logo rojo |
+| **Vox** | Paño verde con el logo en blanco | Verde con el logo; la de Personaje, blanca con el logo verde |
 
-- **Lo que ya tenías se queda.** Si conseguiste algo con el requisito de antes (por ejemplo, la playa con 120 cartas), lo sigues teniendo y en Premios sale tachado ese requisito.
-- Al aprobar un tema del tutorial, si con eso cae algún premio, te avisa ahí mismo.
+- **Tapetes:** juega 12 partidas o 400 🏅 cada uno. El logo va impreso en el centro, un poco hacia ti, y se lee al derecho desde tu sitio.
+- **Fundas:** abre 15 sobres o 300 🏅 cada una.
+
+## 3. Tapete de España
+La rojigualda como paño de mesa:
+- Franjas roja, amarilla y roja, con la trama del tejido, doble pespunte en las costuras y pliegues suaves.
+- El escudo bordado hacia el asta: columnas con PLVS VLTRA, corona, Castilla, León, Aragón, Navarra, Granada y el escusón de Borbón.
+- Las franjas se ven horizontales desde tu sitio.
+- Se consigue ganando 15 partidas contra la IA o por 600 🏅.
+
+## Para rehacer los escenarios
+- Las fotos originales están en `codigo/assets19/fuentes`.
+- `codigo/tools/pano19.py` las une en la franja de 360° (`assets19/*_pano.webp`).
+- Las cuatro fotos no casan del todo en las esquinas, porque no se hicieron desde el mismo punto exacto. En esas uniones se funden unos grados y algo puede salir dos veces (por ejemplo, la chimenea de la casa rural en el borde de la vista).
 
 ## Pruebas hechas
-- **Ritmo de la IA:** partida entera con la IA en los tres asientos. Entre jugadas pasan ~1,15 s (antes ~0,4 s). El letrero sale con los pasos, en ordenador y en móvil. Los tres ajustes se guardan.
-- **Abandonar:** contra la IA y en modo prueba. Vuelve al menú, sin partida guardada, sin sumar partidas ni ClubCamperas.
-- **Edades:** con dos fechas puestas decide solo y lo apunta; sin fechas pregunta como antes.
-- **Premios:** todos con un solo requisito. Una cuenta antigua (125 cartas, capítulos 1 a 3, 16 tratos) conserva la playa, la Estrella Galicia, la funda scout y la pop de los 80 y enseña por qué. Una cuenta nueva no hereda nada. Cada requisito nuevo (multijugador, tutorial, intercambios, derrotas) desbloquea su premio.
-- **Fichas:** las cuatro en vista previa, en la vitrina 3D y sobre la mesa; al volver a la clásica, todo queda como antes.
+- **Los tres escenarios:** en partida y en el plano general, en ordenador y móvil, sin errores. También en la vitrina «Ver en 3D» y en los menús. Comprar el Bar Lucky lo desbloquea.
+- **Tapetes y fundas:** texturas, vistas previas, en la mesa (logo y bandera al derecho desde tu sitio) y en la vitrina.
 - **Regresiones:**
   - Habilidades y cartas: idénticas a la referencia.
-  - Bot: mismo resultado que la v17.
+  - Bot: mismo resultado que la v18.
   - Partida contra la IA y modo historia: sin errores.
