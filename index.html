@@ -15123,7 +15123,7 @@ window.showSettings = showSettings;
 //   cuenta: si la cuenta es nueva, tal cual; si ya existía en este dispositivo, te pregunta si lo juntas.
 // · No se toca la partida que tengas a medias: sigue guardada y puedes continuarla con tu cuenta.
 
-const GOOGLE_CLIENT_ID17 = '__GOOGLE_CLIENT_ID17__';
+const GOOGLE_CLIENT_ID17 = '995927938138-0sh5jm5hjto9gdvcfv6f8tpu2jv69733.apps.googleusercontent.com';
 googleClientId = function () { const v = (localStorage.getItem('cdc_google_client_id') || '').trim(); return v || (/^__/.test(GOOGLE_CLIENT_ID17) ? '' : GOOGLE_CLIENT_ID17) || GOOGLE_CLIENT_ID || ''; };
 window.googleClientId = googleClientId;
 
@@ -16742,6 +16742,17 @@ showFaseAnnounce = (o => function (phase, pid) {
   }, reducido ? 0 : _ritmo(1150));
 })(showFaseAnnounce);
 window.showFaseAnnounce = showFaseAnnounce;
+
+// ══════════════ v22 · ENTRAR CON GOOGLE DE SERIE ══════════════
+// · Si el juego trae su ID de cliente de Google (codigo/google_client_id.txt), se usa siempre ese:
+//   nadie tiene que pegar nada, y un ID viejo o mal pegado en este dispositivo ya no estorba.
+// · Por eso desaparece el apartado «Configurar el acceso con Google». Sin ID de serie, todo sigue como antes.
+const GOOGLE_DE_SERIE22 = !/^__/.test(GOOGLE_CLIENT_ID17) && /\.apps\.googleusercontent\.com$/.test(GOOGLE_CLIENT_ID17);
+if (GOOGLE_DE_SERIE22) {
+  googleClientId = function () { return GOOGLE_CLIENT_ID17; };
+  window.googleClientId = googleClientId;
+  M7.ajusteGoogle = function () { return ''; };
+}
 
 // ══════════════ v5: GUARDADO, AJUSTES, TECLADO, SEGUNDO PLANO ══════════════
 const DEBUG = new URLSearchParams(location.search).get('debug') === '1';

@@ -18,7 +18,7 @@ La primera vez tarda un poco: el juego entero son unos 27 MB. Después se guarda
 Se abre a pantalla completa, con el icono de Ferlaner München.
 
 ### Entrar con Google
-Para que el botón «Continuar con Google» funcione para todos, el juego necesita un ID de cliente OAuth de Google (tipo «Aplicación web») con `https://sergy14th-create.github.io` como origen autorizado. Ponlo en `codigo/google_client_id.txt` y vuelve a construir: queda de serie en el juego.
+El botón «Continuar con Google» funciona para todos sin configurar nada: el ID de cliente OAuth del juego (tipo «Aplicación web», con `https://sergy14th-create.github.io` como origen autorizado) está en `codigo/google_client_id.txt` y la construcción lo deja de serie. Para cambiarlo, edita ese archivo y vuelve a construir.
 
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.

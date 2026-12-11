@@ -1,4 +1,4 @@
-# Club de Campo · v22 · Santo Ramón ya sabe quién es mayor, el puma depende del Personaje, y la carta de Cambio de Fase sale al centro
+# Club de Campo · v22 · Santo Ramón ya sabe quién es mayor, el puma depende del Personaje, la carta de Cambio de Fase sale al centro y se entra con Google sin configurar nada
 
 **Juego:** `index.html` + `cartas.js` (en la web) · `codigo/club_de_campo_v22.html` al construirlo
 **Base:** v21
@@ -21,11 +21,17 @@
 - Después aparece el cartel de la fase nueva, con la imagen de la carta encima.
 - Con «Reducir movimiento» activado no hay vuelo, solo el cartel con la carta.
 
+## 4. Entrar con Google de serie
+- El juego ya trae su ID de cliente de Google: el botón «Continuar con Google» funciona para todos sin pegar nada.
+- Desaparece el apartado «Configurar el acceso con Google». Si alguien había pegado un ID a mano en su móvil, se ignora y se usa el del juego.
+- Si alguien no puede entrar y Google le dice que la app no está verificada o que el acceso está bloqueado, se arregla en Google Cloud. En la pantalla de consentimiento hay que pasar la app a «En producción», o añadir a esa persona como usuario de prueba.
+
 ## Pruebas hechas
 - **Edad:** Lele sale mayor que Zurdo, con su línea en el registro, y están todos los nombres de la lista.
   - En la prueba de Santo Ramón (Mario contra Nacho), Mario es mayor, así que Santo Ramón va al cementerio. Antes la prueba contestaba la pregunta a mano; la referencia se ha actualizado.
 - **Puma:** ×2 con Lele, ÷2 con Zurdo, sin pregunta.
   - En la prueba combinada puma + tinta + prensa, el jugador lleva a Zurdo y la criatura pasa de 7 a 3 (antes 14, porque la prueba contestaba «Sí»). La referencia se ha actualizado.
+- **Google:** con la web servida, el botón de Google se inicializa con el ID del juego, aunque haya un ID viejo guardado en el dispositivo, y ya no sale el apartado de configurar (`t22_google.py`).
 - **Cambio de Fase:** la carta 3D sale, se ve de cara («CAMBIO DE FASE») en ordenador y móvil, el cartel lleva la carta y la partida pasa a la Fase 2.
 - **Regresiones:**
   - Habilidades y cartas: idénticas a la referencia, salvo los dos casos de arriba.
