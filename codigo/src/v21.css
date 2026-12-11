@@ -1,0 +1,9 @@
+
+/* ══════════ v21 ══════════ */
+/* ── Código del modo prueba ── */
+.m21-cod{display:flex;justify-content:center;margin:6px 0 2px;}
+.m21-cod input{width:min(260px,80%);font:600 22px/1.2 var(--f-ui);letter-spacing:.12em;text-align:center;padding:10px 12px;border-radius:6px;border:2px solid rgba(110,74,22,.45);background:#fffaf0;color:var(--tinta);}
+.m21-cod input:focus{outline:none;border-color:var(--laton);box-shadow:0 0 0 3px rgba(201,154,62,.25);}
+.m21-cod input.mal{animation:m21tiembla .35s;border-color:var(--almagre);}
+.m21-err{min-height:1.3em;color:var(--almagre);font-weight:600;margin:4px 0 8px;}
+@keyframes m21tiembla{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
