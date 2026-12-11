@@ -1,0 +1,41 @@
+
+/* ══════════ v18 ══════════ */
+/* ── Letrero del turno de los rivales ── */
+#ia18{position:fixed;top:68px;right:12px;width:min(300px,34vw);z-index:40;pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity .25s ease,transform .25s ease;
+  border-radius:4px;background:linear-gradient(180deg,rgba(34,20,11,.94),rgba(18,10,6,.94));box-shadow:0 0 0 1px rgba(201,154,62,.45),0 10px 26px rgba(0,0,0,.5);overflow:hidden;}
+#ia18.on{opacity:1;transform:none;}
+#ia18 .ia18-cab{display:flex;align-items:center;gap:8px;padding:7px 11px 6px;background:linear-gradient(180deg,rgba(201,154,62,.22),rgba(201,154,62,.06));border-bottom:1px solid rgba(201,154,62,.3);
+  font-family:var(--f-ui);font-size:19px;letter-spacing:.03em;color:var(--marfil);}
+#ia18 .ia18-cab i{width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 8px currentColor;flex:none;}
+#ia18 .ia18-cab b{font-weight:400;color:var(--laton-hi);}
+#ia18 .ia18-cab small{margin-left:auto;font-family:var(--f-text);font-size:12px;font-style:italic;color:var(--marfil2);}
+#ia18 ol{list-style:none;margin:0;padding:6px 11px 8px;counter-reset:p;}
+#ia18 li{position:relative;padding:3px 0 3px 22px;font-family:var(--f-text);font-size:14px;line-height:1.35;color:rgba(203,189,159,.62);border-bottom:1px solid rgba(201,154,62,.08);}
+#ia18 li:last-child{border:none;}
+#ia18 li::before{content:'›';position:absolute;left:6px;top:2px;color:rgba(201,154,62,.55);font-weight:700;}
+#ia18 li.ult{color:var(--marfil);font-size:15px;}
+#ia18 li.ult::before{content:'▸';color:var(--laton-hi);}
+#ia18 li.entra{animation:ia18entra .45s cubic-bezier(.2,.9,.3,1.2);}
+#ia18 li.piensa{font-style:italic;color:var(--marfil2);}
+#ia18 li.piensa::after{content:'';display:inline-block;width:14px;animation:ia18puntos 1.2s steps(4) infinite;overflow:hidden;vertical-align:bottom;}
+@keyframes ia18entra{0%{opacity:0;transform:translateX(16px);background:rgba(240,212,138,.18);}60%{background:rgba(240,212,138,.12);}100%{opacity:1;transform:none;background:transparent;}}
+@keyframes ia18puntos{0%{width:0}100%{width:14px}}
+@media (max-aspect-ratio: 5/6), (max-width: 620px){
+  #ia18{top:auto;right:auto;left:50%;bottom:calc(var(--abh) + 80px);width:min(92vw,380px);transform:translate(-50%,8px);}
+  #ia18.on{transform:translate(-50%,0);}
+  #ia18 ol li:not(:nth-last-child(-n+3)){display:none;}
+}
+@media (max-height: 520px) and (min-aspect-ratio: 5/6){ #ia18{top:52px;width:min(260px,32vw);} #ia18 li{font-size:13px;} }
+
+/* ── Abandonar la partida ── */
+.m18-salir{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px;}
+.m18-aband{margin-top:14px;padding-top:12px;border-top:1px solid rgba(201,154,62,.25);}
+.m18-aband .btn{display:inline-flex;flex-direction:column;align-items:center;gap:2px;white-space:normal;max-width:100%;line-height:1.15;}
+.m18-aband .btn small{display:block;font-size:12px;opacity:.85;font-family:var(--f-text);letter-spacing:0;text-transform:none;}
+
+/* ── La moneda del Club: ClubCamperas ── */
+.m7-pts .m18-cc{font-family:var(--f-ui);font-size:.72em;letter-spacing:.04em;opacity:.85;margin-left:2px;}
+@media (max-width: 520px){ .m7-pts .m18-cc{display:none;} }
+
+/* ── Fechas de nacimiento (Santo Ramón) ── */
+.m18-edad{font-family:var(--f-text);}

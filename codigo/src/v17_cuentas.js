@@ -1,7 +1,7 @@
 // ══════════════ v17 · ENTRAR CON GOOGLE SIN PERDER LO QUE LLEVAS ══════════════
 // · El juego trae de serie su ID de cliente de Google (lo pone la construcción desde codigo/google_client_id.txt);
 //   se puede seguir cambiando en «Configurar el acceso con Google».
-// · Si entras con Google cuando ibas como invitado, tu colección, tus puntos, tus premios y tu progreso pasan a tu
+// · Si entras con Google cuando ibas como invitado, tu colección, tus ClubCamperas, tus premios y tu progreso pasan a tu
 //   cuenta: si la cuenta es nueva, tal cual; si ya existía en este dispositivo, te pregunta si lo juntas.
 // · No se toca la partida que tengas a medias: sigue guardada y puedes continuarla con tu cuenta.
 
@@ -55,8 +55,8 @@ _respuestaGoogle = function (token) {
     if (!trae) return _entra17(ya.id);
     const nom = esc(ya.nombre || ya.usuario);
     openPoster(`<div class="pk">Entrar con Google</div><h2>¡Hola de nuevo, ${nom}!</h2>
-      <p>Como invitado llevas cartas, puntos o progreso. ¿Lo juntamos con tu cuenta?</p>
-      <p class="pnote">Se suman las cartas y los puntos, y se junta todo lo que hayas conseguido. Lo de invitado deja de estar aparte.</p>
+      <p>Como invitado llevas cartas, ClubCamperas o progreso. ¿Lo juntamos con tu cuenta?</p>
+      <p class="pnote">Se suman las cartas y las ClubCamperas, y se junta todo lo que hayas conseguido. Lo de invitado deja de estar aparte.</p>
       <button class="btn g big" onclick="closePoster();_pasarInvitado17('${ya.id}',true);_entra17('${ya.id}','Hecho: lo de invitado ya está en tu cuenta')">Sí, juntarlo</button>
       <button class="btn" onclick="closePoster();_entra17('${ya.id}')">No, entrar sin juntarlo</button>`);
     return;
@@ -74,7 +74,7 @@ window._respuestaGoogle = _respuestaGoogle;
 M7.p_cuenta = (o => function () {
   const h = o.apply(this, arguments);
   if (cuentaActual()) return h;
-  return h + `<div class="m7-sec"><h2>Entrar con Google</h2><p class="m7-p">Entra con tu cuenta de Google y <b>te quedas con todo lo que llevas</b>: cartas, puntos, premios y la partida que tengas a medias.</p>
+  return h + `<div class="m7-sec"><h2>Entrar con Google</h2><p class="m7-p">Entra con tu cuenta de Google y <b>te quedas con todo lo que llevas</b>: cartas, ClubCamperas, premios y la partida que tengas a medias.</p>
     <div id="m8google" class="m8-google"></div>${this.ajusteGoogle()}</div>`;
 })(M7.p_cuenta);
 M7.p_acceso = (o => function () {

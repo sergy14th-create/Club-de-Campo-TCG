@@ -16,7 +16,7 @@ const _cuantas = {
 const C9 = {
   cap: id => [`Supera el capítulo ${_capNum(id)} del modo historia`, () => _capHecho(id)],
   cartas: n => [`Consigue ${n} cartas distintas`, () => _cuantas.cartas() >= n, () => [_cuantas.cartas(), n]],
-  ganados: n => [`Gana ${n.toLocaleString('es-ES')} 🏅 en total`, () => _cuantas.ganados() >= n, () => [_cuantas.ganados(), n]],
+  ganados: n => [`Gana ${n.toLocaleString('es-ES')} ClubCamperas en total`, () => _cuantas.ganados() >= n, () => [_cuantas.ganados(), n]],
   ia: n => [`Gana ${n} partida${n > 1 ? 's' : ''} contra la IA`, () => _cuantas.ia() >= n, () => [_cuantas.ia(), n]],
   legend: n => [`Reúne ${n} legendarias`, () => _cuantas.legend() >= n, () => [_cuantas.legend(), n]],
   jose: () => ['Reúne a los 5 Jose', () => _cuantas.jose() >= 5, () => [_cuantas.jose(), 5]],

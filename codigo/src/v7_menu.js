@@ -29,7 +29,7 @@ const M7 = {
     if (p === 'coleccion' || p === 'mazo') this.miniaturas();
   },
   aviso(msg) { const t = document.createElement('div'); t.className = 'm7-toast info'; t.innerHTML = `<span>${esc(msg)}</span>`; document.body.appendChild(t); setTimeout(() => t.classList.add('fuera'), 1800); setTimeout(() => t.remove(), 2400); },
-  pill() { return `<span class="m7-pts" title="Puntos Club: se gastan en sobres">🏅 <b>${(COL.puntos || 0).toLocaleString('es-ES')}</b></span>`; },
+  pill() { return `<span class="m7-pts" title="ClubCamperas: la moneda del Club. Se gastan en sobres, premios e intercambios">🏅 <b>${(COL.puntos || 0).toLocaleString('es-ES')}</b><small class="m18-cc">ClubCamperas</small></span>`; },
   puntos(p, motivo) {
     const t = document.createElement('div'); t.className = 'm7-toast' + (p < 0 ? ' neg' : '');
     t.innerHTML = `<b>${p > 0 ? '+' : ''}${p} 🏅</b>${motivo ? `<span>${esc(motivo)}</span>` : ''}`;
@@ -41,8 +41,8 @@ const M7 = {
     if (COL.bienvenida || !this.abierto() || document.getElementById('overlay').style.display === 'flex') return;
     openPoster(`<div class="pk">Esta noche, en la terraza</div><h2>¡Bienvenido al Club!</h2>
       <div class="m7-regalo">${sobreHTML(false, true)}${sobreHTML(false, true)}${sobreHTML(true, true)}</div>
-      <p>Para empezar tu colección te regalamos <b>${BIENVENIDA} 🏅</b>: da para <b>${BIENVENIDA / PRECIO_SOBRE} sobres</b> de 5 cartas.</p>
-      <p class="pnote">Cada día hay una recompensa nueva y los retos dan más puntos. Las legendarias salen muy de vez en cuando.</p>
+      <p>Para empezar tu colección te regalamos <b>${BIENVENIDA} ClubCamperas 🏅</b>, la moneda del Club: da para <b>${BIENVENIDA / PRECIO_SOBRE} sobres</b> de 5 cartas.</p>
+      <p class="pnote">Cada día hay una recompensa nueva y los retos dan más ClubCamperas. Las legendarias salen muy de vez en cuando.</p>
       <button class="btn g big" onclick="M7.cogerBienvenida()">¡A por ellos!</button>`);
   },
   cogerBienvenida() { COL.bienvenida = true; closePoster(); colSumar(BIENVENIDA, 'Regalo de bienvenida'); this.ir('sobres'); },
@@ -85,7 +85,7 @@ const M7 = {
     ];
     return `<div class="m7-sec">
       <h2>Modo historia</h2>
-      <p class="m7-p">Capítulos con rivales de la IA, cada uno con su mazo y sus reglas. Al completar cada capítulo ganas puntos.</p>
+      <p class="m7-p">Capítulos con rivales de la IA, cada uno con su mazo y sus reglas. Al completar cada capítulo ganas ClubCamperas.</p>
       <div class="m7-caps">${caps.map((c, i) => `<div class="m7-cap off"><span class="n">${i + 1}</span><div><b>${c[0]}</b><small>${c[1]}</small></div><span class="r">+${c[2]} 🏅</span><span class="lock">🔒 Próximamente</span></div>`).join('')}</div>
     </div>
     <div class="m7-sec">
@@ -99,7 +99,7 @@ const M7 = {
       <button class="btn g big" disabled>Jugar · Próximamente</button>
       <p class="m7-nota">Victoria +100 🏅 · Derrota +20 🏅</p>
     </div>
-    <div class="m7-sec"><h2>Retos</h2><p class="m7-p">Objetivos con premio en puntos: abrir sobres, completar la colección, ganar partidas…</p>
+    <div class="m7-sec"><h2>Retos</h2><p class="m7-p">Objetivos con premio en ClubCamperas: abrir sobres, completar la colección, ganar partidas…</p>
       <button class="btn" onclick="M7.ir('retos')">Ver los retos</button></div>`;
   },
 
@@ -140,7 +140,7 @@ const M7 = {
       <div class="m7-escaparate" onclick="${puede ? 'M7.abrirSobre()' : ''}">${sobreHTML(false)}</div>
       <div class="m7-precio">${PRECIO_SOBRE} 🏅 · 5 cartas al azar de las ${POOL.length} del juego</div>
       <button class="btn g big" ${puede ? '' : 'disabled'} onclick="M7.abrirSobre()">${puede ? 'Abrir un sobre' : `Te faltan ${PRECIO_SOBRE - p} 🏅`}</button>
-      ${!puede ? `<p class="m7-nota">Consigue puntos con la <a href="#" onclick="M7.ir('retos');return false">recompensa diaria y los retos</a>.</p>` : ''}
+      ${!puede ? `<p class="m7-nota">Consigue ClubCamperas con la <a href="#" onclick="M7.ir('retos');return false">recompensa diaria y los retos</a>.</p>` : ''}
     </div>
     <div class="m7-sec"><h2>Qué puede salir</h2>
       <table class="m7-tabla"><tr><th>Rareza</th><th>Cartas</th><th>Cartas 1–3</th><th>Carta 4</th><th>Carta 5</th></tr>
@@ -254,11 +254,11 @@ const M7 = {
       <button class="btn g big" onclick="M7.cerrar();showSetup()">Empezar una partida de prueba</button></div>
     <div class="m7-sec"><h2>Herramientas de prueba</h2>
       <p class="m7-p">Para probar los sobres y los mazos sin esperar.</p>
-      <button class="btn" onclick="colSumar(1000,'Puntos de prueba')">+1.000 🏅</button>
-      <button class="btn danger" onclick="M7.borrarTodo()">Borrar colección y puntos</button></div>`;
+      <button class="btn" onclick="colSumar(1000,'ClubCamperas de prueba')">+1.000 🏅</button>
+      <button class="btn danger" onclick="M7.borrarTodo()">Borrar colección y ClubCamperas</button></div>`;
   },
   borrarTodo() {
-    if (!confirm('Se borran tus cartas, mazos, puntos y retos de este dispositivo. ¿Seguro?')) return;
+    if (!confirm('Se borran tus cartas, mazos, ClubCamperas y retos de este dispositivo. ¿Seguro?')) return;
     localStorage.removeItem(COL_KEY);
     Object.keys(COL).forEach(k => delete COL[k]); Object.assign(COL, _colBase());
     colGuardar(); this.abrir();

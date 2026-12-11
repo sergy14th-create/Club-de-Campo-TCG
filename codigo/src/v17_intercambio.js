@@ -39,7 +39,7 @@ function _usoEnMazos17(id, col = COL) { const n = (col.cartas[id] || 0) - 1; ret
 function proponer17(da, pide) {
   if (!da || !(COL.cartas[da] > 0)) throw new Error('No tienes esa carta.');
   if (da === pide) throw new Error('No tiene sentido cambiar una carta por ella misma.');
-  const fee = _tasa17(pide); if ((COL.puntos || 0) < fee) throw new Error(`Te faltan puntos: necesitas ${fee} 🏅.`);
+  const fee = _tasa17(pide); if ((COL.puntos || 0) < fee) throw new Error(`Te faltan ClubCamperas: necesitas ${fee} 🏅.`);
   const T = _tq17(), id = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const o = { v: 1, k: 'o', id, de: { n: nombreJugador(), c: T.yo }, da, pide: pide || null, t: Date.now() };
   COL.cartas[da]--; COL.puntos -= fee;
@@ -57,7 +57,7 @@ function aceptar17(o) {
   if (o.de && o.de.c === T.yo) throw new Error('Esta propuesta es tuya: mándasela a tu colega.');
   if (T.usados.includes(o.id)) throw new Error('Este intercambio ya lo aceptaste.');
   if (o.pide && !(COL.cartas[o.pide] > 0)) throw new Error(`No tienes ${_nomCarta17(o.pide)}, que es lo que te pide.`);
-  const fee = _tasa17(o.da); if ((COL.puntos || 0) < fee) throw new Error(`Te faltan puntos: este intercambio te cuesta ${fee} 🏅.`);
+  const fee = _tasa17(o.da); if ((COL.puntos || 0) < fee) throw new Error(`Te faltan ClubCamperas: este intercambio te cuesta ${fee} 🏅.`);
   if (o.pide) COL.cartas[o.pide]--;
   COL.cartas[o.da] = (COL.cartas[o.da] || 0) + 1; COL.puntos -= fee;
   T.usados.push(o.id); T.usados = T.usados.slice(-300);
@@ -87,8 +87,8 @@ async function local17(otraId, da, pide, pass) {
   const O = _colDe17(otraId), feeYo = _tasa17(pide), feeOtra = _tasa17(da);
   if (da && !(COL.cartas[da] > 0)) throw new Error('Ya no tienes esa carta.');
   if (pide && !(O.cartas[pide] > 0)) throw new Error(`${otra.nombre} ya no tiene esa carta.`);
-  if ((COL.puntos || 0) < feeYo) throw new Error(`Te faltan puntos: necesitas ${feeYo} 🏅.`);
-  if ((O.puntos || 0) < feeOtra) throw new Error(`A ${otra.nombre} le faltan puntos: necesita ${feeOtra} 🏅.`);
+  if ((COL.puntos || 0) < feeYo) throw new Error(`Te faltan ClubCamperas: necesitas ${feeYo} 🏅.`);
+  if ((O.puntos || 0) < feeOtra) throw new Error(`A ${otra.nombre} le faltan ClubCamperas: necesita ${feeOtra} 🏅.`);
   if (da) { COL.cartas[da]--; O.cartas[da] = (O.cartas[da] || 0) + 1; }
   if (pide) { O.cartas[pide]--; COL.cartas[pide] = (COL.cartas[pide] || 0) + 1; }
   COL.puntos -= feeYo; O.puntos -= feeOtra;
@@ -147,7 +147,7 @@ INT17.aceptar = function () {
   catch (e) { INT17.err = e.message; }
   M7.pinta(); M7.el().scrollTop = 0;
 };
-INT17.anular = function (id) { if (!confirm('Se anula la propuesta y te devuelve la carta y los puntos. Si tu colega ya la aceptó, se quedaría sin su carta: avísale. ¿Anular?')) return; anular17(id); M7.pinta(); M7.aviso('Propuesta anulada'); };
+INT17.anular = function (id) { if (!confirm('Se anula la propuesta y te devuelve la carta y las ClubCamperas. Si tu colega ya la aceptó, se quedaría sin su carta: avísale. ¿Anular?')) return; anular17(id); M7.pinta(); M7.aviso('Propuesta anulada'); };
 
 const _tarifas17 = () => `<div class="m17-tarifas">${['C', 'U', 'R', 'L', 'S'].map(k => `<span style="--rc:${RAREZAS[k].col}"><i>${RAREZAS[k].s}</i>${RAREZAS[k].n}<b>${TARIFA17[k]} 🏅</b></span>`).join('')}</div>`;
 const _cartaMini17 = (id, pie) => id ? `<figure class="m17-c"><img data-mini="${id}" alt=""><figcaption><b>${esc(_tpl17(id).name)}</b><small style="color:${RAREZAS[_rar17(id)].col}">${RAREZAS[_rar17(id)].s} ${RAREZAS[_rar17(id)].n}</small>${pie ? `<em>${pie}</em>` : ''}</figcaption></figure>` : `<figure class="m17-c nada"><span>🎁</span><figcaption><b>Nada</b><small>Es un regalo</small></figcaption></figure>`;
