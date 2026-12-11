@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v16 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v17 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -16,6 +16,9 @@ La primera vez tarda un poco: el juego entero son unos 27 MB. Después se guarda
 - **Android (Chrome):** menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio».
 
 Se abre a pantalla completa, con el icono de Ferlaner München.
+
+### Entrar con Google
+Para que el botón «Continuar con Google» funcione para todos, el juego necesita un ID de cliente OAuth de Google (tipo «Aplicación web») con `https://sergy14th-create.github.io` como origen autorizado. Ponlo en `codigo/google_client_id.txt` y vuelve a construir: queda de serie en el juego.
 
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
@@ -34,17 +37,17 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v16.py                      # crea codigo/club_de_campo_v16.html
-node tools/syn.js club_de_campo_v16.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v16.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v17.py                      # crea codigo/club_de_campo_v17.html
+node tools/syn.js club_de_campo_v17.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v17.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
 
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
-- **`src/`**: un módulo por cada mejora (v6 a v16), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v17), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`**: caras, escenarios, botellas y logo.
-- **`build_v16.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v17.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis).
-- **`t16_*.py` y `t16r_*.py`**: pruebas visuales y de regresión (las `t15_*` son las de la versión anterior). Las referencias de habilidades y cartas están en `pruebas_ref/`.
+- **`t17_*.py` y `t17r_*.py`**: pruebas visuales y de regresión (las `t15_*`/`t16_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.

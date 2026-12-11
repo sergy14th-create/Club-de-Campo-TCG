@@ -1,55 +1,73 @@
-# Club de Campo · v16 · La carta del rival a la vista, sobres sin mancha y tutorial
+# Club de Campo · v17 · Intercambios, premios con su porqué, Google sin perder nada, la capital a mano y ¡VICTORIA!
 
-**Juego:** `index.html` + `cartas.js` (en la web) · `codigo/club_de_campo_v16.html` al construirlo
-**Base:** v15
+**Juego:** `index.html` + `cartas.js` (en la web) · `codigo/club_de_campo_v17.html` al construirlo
+**Base:** v16
 
-## 1. Ves la carta que te lanzan
-La ventana «Turno de respuesta» («Zurdo te lanza un hechizo… ¿Respondes?») ya no enseña solo el nombre. Ahora muestra **la carta del rival**, y si la tocas la ves en grande para leer su efecto antes de decidir si la anulas, la esquivas o la devuelves.
-- **Si te atacan:** sale la criatura que te ataca.
-- **Si te lanzan un hechizo o una instantánea, o usan una habilidad contra ti:** sale esa carta.
-- **Si no tienes nada con qué responder:** no sale ninguna ventana, igual que antes.
+## 1. Intercambio de cartas entre jugadores
+Hay una pestaña nueva en Colección y mazos: **🤝 Intercambios**. También se llega desde cualquier carta tuya, con el botón «🤝 Intercambiar».
 
-## 2. Sobres que se abren sin mancha negra
-Al rasgar el sobre aparecía una «boca» negra difuminada justo en el corte, que tapaba el dorso de las cartas al salir. Ahora:
-- El sobre se corta por una **línea dentada**, como los de verdad, y el trozo que sale volando encaja con ese corte.
-- En el borde se ve el **labio plateado** del envoltorio (dorado en los sobres dorados).
-- Debajo queda una **sombra muy suave**, no una mancha, y las cartas asoman limpias.
+**Cuánto cuesta.** Cada uno paga según lo rara que sea la carta que **recibe**:
 
-## 3. Tutorial: cómo se juega, paso a paso
-Sale del manual «Club de Campo · El juego» y está contado como se juega en la app. Son **13 temas y 39 pasos**, cada uno con dibujos hechos con las cartas de verdad:
-1. De qué va y cómo se gana
-2. Las cartas
-3. Tu sitio en la mesa
-4. Las tres fases de la noche: una mesa en la que tocas Fase 1, 2 o 3 y ves a quién puedes atacar
-5. Tu turno, paso a paso (Preparar, Robar, Trato, Hechizo, Atacar)
-6. Tratos y prueba de confianza
-7. Hechizos
-8. Instantáneas y respuestas
-9. Objetos
-10. El combate: con la **Rueda de los 5 tipos**; tocas un tipo y ves a quién gana y contra quién pierde
-11. Personaje, Lugar y Elemento
-12. Cartas especiales (Jose Escalera Real, Carta Corrupta, Fin de partida)
-13. Fin de la partida y recuento
+| Común | Poco común | Rara | Legendaria | Superlegendaria |
+|---|---|---|---|---|
+| 20 🏅 | 50 🏅 | 120 🏅 | 300 🏅 | 750 🏅 |
 
-Cómo funciona:
-- **Una pregunta al final de cada tema** para comprobar que lo has pillado. Si aciertas, el tema queda marcado ✓.
-- **Para moverte:** botones Anterior/Siguiente, deslizar el dedo en el móvil, flechas del teclado o el índice «☰ Temas». Toca cualquier carta para verla en grande.
-- **Te recuerda por dónde ibas.**
-- **Dónde está:**
-  - en el menú principal, arriba del todo («📖 Cómo se juega», con tu progreso);
-  - en Ajustes, para abrirlo también en mitad de una partida.
+**Con un código, entre dos móviles:**
+1. Eliges qué carta das (de las tuyas) y qué quieres a cambio. Puede ser cualquier carta del juego, o nada si es un regalo.
+2. Te sale un código, listo para mandar por WhatsApp con el botón Compartir o Copiar. Tu carta y lo que te cuesta quedan reservados.
+3. Tu colega lo pega en «📥 Tengo un código», ve las dos cartas y lo que le cuesta, y acepta. Le sale otro código de vuelta.
+4. Pegas ese código de vuelta y te llega su carta.
+
+Más cosas:
+- Las propuestas pendientes salen en la pestaña. Se pueden volver a mandar o **anular**; al anular te devuelve la carta y los puntos.
+- **Para que no haya trampas:**
+  - un código no se puede aceptar dos veces;
+  - nadie puede aceptar su propia propuesta;
+  - un código mal copiado o tocado a mano se rechaza;
+  - si te piden una carta que no tienes, no puedes aceptar.
+- **Te avisa** si la carta que das es tu única copia o si un mazo tuyo se quedaría sin ella.
+
+**En el mismo móvil:** con otra cuenta guardada en el mismo dispositivo, los dos delante. Se hace en el acto. Para confirmarlo, el otro pone su contraseña, o marca que está de acuerdo si su cuenta no tiene contraseña.
+
+## 2. Premios conseguidos: el requisito, tachado
+Las fundas y los demás premios que ya tienes enseñan ahora **por qué los tienes**:
+- el requisito que cumpliste, tachado con un ✓ (por ejemplo, «✓ ~~Abre 5 sobres~~»);
+- o «🏅 Comprado por 600 🏅» si lo compraste.
+
+## 3. Entrar con Google sin perder lo que llevas
+- **Si ibas como invitado y entras con Google por primera vez:** tus cartas, puntos, premios, mazos y progreso pasan tal cual a tu cuenta nueva.
+- **Si esa cuenta de Google ya estaba en el dispositivo:** te pregunta si quieres juntar lo de invitado con tu cuenta (se suman cartas y puntos y se une todo lo conseguido) o entrar sin juntarlo.
+- **La partida que tengas a medias** sigue guardada: entras y la continúas.
+- **Mi cuenta (invitado)** tiene ahora su sección «Entrar con Google».
+- **El ID de cliente de Google** se puede dejar puesto de serie para todos: si existe el archivo `codigo/google_client_id.txt`, la construcción lo mete en el juego.
+
+## 4. «¡Y no te olvides del imán!»: la capital, a mano
+Cuando te toca volver de vacaciones, **escribes la capital** y el juego la corrige.
+- Tienes **10 segundos**, con su cuenta atrás. Si se acaba el tiempo o está mal escrita, es fallo: pierdes el turno y lo intentas en el siguiente, como siempre.
+- **Qué se cuenta como bien:** da igual las mayúsculas y las tildes, y valen las otras formas de escribirlas (Reykjavík, Hanoi, Ljubljana, Abuja, Valletta, Ulaanbaatar…).
+- **La IA** sigue a su suerte.
+
+## 5. ¡VICTORIA! en grande
+Cuando ganas una partida, además del confeti aparece **«¡VICTORIA!»** a toda pantalla, con letras doradas que caen una a una, y debajo cuántos puntos has hecho. El cartel final también lo lleva arriba. En partidas de varios en el mismo móvil pone quién ha ganado.
+
+## 6. El Elemento de Naiara
+Ya se llama **Patito Soviético** 🦆, como en su carta y en el manual. Antes ponía «Arma blanca».
 
 ## Pruebas hechas
-- **Ventana de respuesta**
-  - Con un hechizo y con un ataque: aparece la carta y se amplía al tocarla.
-  - «No responder» sigue funcionando igual.
-  - Sin cartas de respuesta, no sale ventana.
-- **Sobres:** normal y dorado, antes y después, en el momento en que asoman las cartas.
-- **Tutorial**
-  - Recorrido completo de los 13 temas contestando todas las preguntas, sin errores.
-  - Capturas en ordenador y en móvil.
-  - Botón en el menú y en Ajustes.
-- **Regresiones**
+- **Intercambio con código entre dos navegadores distintos** (como dos móviles):
+  - se reservan la carta y los puntos, y los dos se cobran bien;
+  - se cierra con el código de vuelta;
+  - el mismo código no se puede aceptar dos veces, ni el tuyo propio;
+  - anular devuelve la carta y los puntos.
+- **Intercambio en el mismo móvil:** contraseña mala rechazada; con la buena, cartas y puntos correctos en las dos cuentas.
+- **Premios:** requisito tachado y «Comprado por…».
+- **Google** (con una cuenta de prueba):
+  - entrar desde invitado conserva todo;
+  - volver a entrar pregunta y junta bien;
+  - no se queda una copia aparte de invitado.
+- **La capital:** acierto, error, tiempo agotado y otras formas de escribirla.
+- **¡VICTORIA!:** en pantalla y en el cartel final.
+- **Regresiones:**
   - Habilidades y cartas: idénticas a la referencia.
-  - Bot: el mismo resultado que en la v15.
+  - Bot: dos partidas seguidas dan el mismo resultado. Cambia respecto a la v16 solo por el nuevo nombre del Elemento de Naiara; sin ese cambio sale idéntico.
   - Partida contra la IA y modo historia: sin errores.
