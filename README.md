@@ -21,7 +21,23 @@ Se abre a pantalla completa, con el icono de Ferlaner München.
 El botón «Continuar con Google» funciona para todos sin configurar nada: el ID de cliente OAuth del juego (tipo «Aplicación web», con `https://sergy14th-create.github.io` como origen autorizado) está en `codigo/google_client_id.txt` y la construcción lo deja de serie. Para cambiarlo, edita ese archivo y vuelve a construir.
 
 ### Quién está en línea (Firebase)
-El contador «🟢 N en línea» del menú usa Firebase (Realtime Database e inicio de sesión anónimo). Pon la configuración web del proyecto (el objeto `firebaseConfig`, en JSON) en `codigo/firebase_config.json` y vuelve a construir. Las reglas de la base de datos solo dejan a cada usuario escribir su propia entrada en `presencia/`. Sin ese archivo, el contador no aparece.
+El contador «🟢 N en línea» del menú usa Firebase (Realtime Database e inicio de sesión anónimo). Pon la configuración web del proyecto (el objeto `firebaseConfig`, en JSON) en `codigo/firebase_config.json` y vuelve a construir. Las reglas de la base de datos solo dejan a cada usuario escribir su propia entrada en `presencia/`. Sin ese archivo, el contador no aparece. Ya está puesta la del proyecto **club-de-campo-1e175** (región europe-west1). Reglas que deben estar publicadas en Realtime Database → Reglas:
+
+```json
+{
+  "rules": {
+    "presencia": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['n','t']) && newData.child('n').isString() && newData.child('n').val().length <= 40"
+      }
+    }
+  }
+}
+```
+
+Y en Authentication: inicio de sesión **Anónimo** habilitado.
 
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.

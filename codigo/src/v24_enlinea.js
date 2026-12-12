@@ -9,6 +9,16 @@ const SDK24 = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const EL24 = { listo: false, iniciando: false, conectado: false, uid: null, db: null, ref: null, lista: [], error: null, desfase: 0, ultimo: '' };
 const cfg24 = () => window.__firebaseCfg24 || FIREBASE24;
 function _script24(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = res; s.onerror = () => rej(new Error('no se ha podido cargar Firebase')); document.head.appendChild(s); }); }
+// Errores de Firebase dichos en cristiano (y qué paso de la consola falta)
+function errorLegible24(e) {
+  const t = String((e && (e.code || e.message)) || e || '').toLowerCase();
+  if (/admin-restricted|operation-not-allowed/.test(t)) return 'falta activar el inicio de sesión «Anónimo» en Firebase → Authentication';
+  if (/permission|denied/.test(t)) return 'faltan las reglas de «presencia» en Firebase → Realtime Database → Reglas';
+  if (/api-key|invalid-api|api key/.test(t)) return 'la clave de Firebase no es válida';
+  if (/network|no se ha podido cargar|failed to fetch|unavailable/.test(t)) return 'no hay conexión a internet o no carga Firebase';
+  return (e && (e.code || e.message)) || String(e);
+}
+window.errorLegible24 = errorLegible24;
 function estado24() { return G && G.players && G.players.length && !G.finished ? (G.modo === 'ia' ? 'jugando contra la IA' : 'jugando una partida') : 'en el menú'; }
 function datos24() {
   let ti = ''; try { ti = tituloActual(); } catch (e) { }
@@ -27,7 +37,7 @@ async function iniciarEnLinea24() {
     db.ref('.info/serverTimeOffset').on('value', s => { EL24.desfase = s.val() || 0; });
     db.ref('.info/connected').on('value', s => {
       EL24.conectado = s.val() === true;
-      if (EL24.conectado) EL24.ref.onDisconnect().remove().then(() => { EL24.ultimo = JSON.stringify([nombreJugador(), estado24()]); return EL24.ref.set(datos24()); }).catch(e => { EL24.error = e.message; pintaEnLinea24(); });
+      if (EL24.conectado) EL24.ref.onDisconnect().remove().then(() => { EL24.ultimo = JSON.stringify([nombreJugador(), estado24()]); return EL24.ref.set(datos24()); }).catch(e => { EL24.error = errorLegible24(e); pintaEnLinea24(); });
       pintaEnLinea24();
     });
     db.ref('presencia').on('value', s => {
@@ -35,12 +45,12 @@ async function iniciarEnLinea24() {
       EL24.lista = Object.entries(v).map(([id, x]) => ({ id, ...x })).filter(x => !x.t || ahora - x.t < 12 * 60000)
         .sort((a, b) => (b.id === EL24.uid) - (a.id === EL24.uid) || String(a.n).localeCompare(String(b.n), 'es'));
       pintaEnLinea24();
-    }, e => { EL24.error = e.message; pintaEnLinea24(); });
+    }, e => { EL24.error = errorLegible24(e); pintaEnLinea24(); });
     EL24.listo = true;
     // cada 4 minutos se dice «sigo aquí»; cada 15 s se actualiza el nombre o lo que se está haciendo si ha cambiado
     setInterval(() => { if (EL24.conectado) EL24.ref.update({ t: firebase.database.ServerValue.TIMESTAMP }).catch(() => { }); }, 4 * 60000);
     setInterval(() => { if (!EL24.conectado) return; const k = JSON.stringify([nombreJugador(), estado24()]); if (k !== EL24.ultimo) { EL24.ultimo = k; EL24.ref.set(datos24()).catch(() => { }); } }, 15000);
-  } catch (e) { EL24.error = (e && (e.code || e.message)) || String(e); console.warn('En línea:', e); }
+  } catch (e) { EL24.error = errorLegible24(e); console.warn('En línea:', e); }
   finally { EL24.iniciando = false; pintaEnLinea24(); }
 }
 window.EL24 = EL24; window.iniciarEnLinea24 = iniciarEnLinea24;
@@ -48,8 +58,9 @@ window.EL24 = EL24; window.iniciarEnLinea24 = iniciarEnLinea24;
 // ── En el menú principal: «🟢 N en línea» ──
 function chipEnLinea24() {
   if (!cfg24()) return '';
-  const txt = EL24.conectado ? `<b>${EL24.lista.length}</b> en línea` : EL24.error ? 'Sin conexión' : 'Conectando…';
-  return `<button class="m24-el${EL24.conectado ? ' on' : ''}" onclick="event.stopPropagation();panelEnLinea24()" title="Usuarios conectados ahora mismo"><i></i><span>${txt}</span></button>`;
+  const ok = EL24.conectado && !EL24.error;
+  const txt = ok ? `<b>${EL24.lista.length}</b> en línea` : EL24.error ? 'Sin conexión' : 'Conectando…';
+  return `<button class="m24-el${ok ? ' on' : ''}" onclick="event.stopPropagation();panelEnLinea24()" title="Usuarios conectados ahora mismo"><i></i><span>${txt}</span></button>`;
 }
 function pintaEnLinea24() {
   document.querySelectorAll('.m24-el').forEach(b => { b.outerHTML = chipEnLinea24(); });
@@ -70,11 +81,12 @@ function panelEnLinea24(refresco) {
     return `<li class="${yo ? 'yo' : ''}"><span class="el24-av">${ini(x.n)}</span><div><b>${esc(x.n || 'Invitado')}${yo ? ' <small>(tú)</small>' : ''}</b><small>${x.ti ? esc(x.ti) + ' · ' : ''}${esc(x.e || '')}</small></div>
       ${yo ? '' : `<span class="el24-acc"><button onclick="solicitud24('intercambio','${esc(x.id)}')">🔁 Intercambio</button><button onclick="solicitud24('partida','${esc(x.id)}')">⚔️ Partida</button></span>`}</li>`;
   };
-  const cuerpo = !EL24.conectado ? `<p class="el24-nota">${EL24.error ? `No se ha podido conectar (${esc(EL24.error)}).` : 'Conectando…'}</p>`
+  const cuerpo = EL24.error ? `<p class="el24-nota">No se ha podido conectar: ${esc(EL24.error)}.</p>`
+    : !EL24.conectado ? '<p class="el24-nota">Conectando…</p>'
     : `<ul>${EL24.lista.map(fila).join('')}</ul>`;
   el.innerHTML = `<div class="el24-caja"><button class="el24-x" onclick="document.getElementById('el24').remove()" aria-label="Cerrar">✕</button>
-    <h3><i class="el24-dot"></i>${EL24.conectado ? `${EL24.lista.length} ${EL24.lista.length === 1 ? 'persona' : 'personas'} en línea` : 'En línea'}</h3>${cuerpo}
-    <p class="el24-nota">Toca a alguien para enviarle una solicitud de intercambio o de partida. Se podrán aceptar en cuanto llegue el multijugador en línea.</p></div>`;
+    <h3><i class="el24-dot${EL24.conectado && !EL24.error ? '' : ' off'}"></i>${EL24.conectado && !EL24.error ? `${EL24.lista.length} ${EL24.lista.length === 1 ? 'persona' : 'personas'} en línea` : 'En línea'}</h3>${cuerpo}
+    ${EL24.conectado && !EL24.error ? '<p class="el24-nota">Toca a alguien para enviarle una solicitud de intercambio o de partida. Se podrán aceptar en cuanto llegue el multijugador en línea.</p>' : ''}</div>`;
 }
 window.panelEnLinea24 = panelEnLinea24;
 function solicitud24(tipo, id) {

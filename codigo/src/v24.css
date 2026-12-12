@@ -74,3 +74,6 @@
 .m9-item.bloq small,.m9-item.bloq span{color:#bdb6a8 !important;}
 .m9-item.bloq:hover{filter:grayscale(.6);}
 .m8-esc.bloq{opacity:1;filter:grayscale(1) brightness(.5);}
+
+/* v24.1 · sin conexión: punto gris */
+#el24 .el24-dot.off { background: #8a8a8a; box-shadow: none; animation: none; }
