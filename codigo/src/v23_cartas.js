@@ -73,11 +73,17 @@ HABS.loca_gatos.usar = async function (c, pid, ctx, side) {
   if (!m.length) {   // aún no están los nombres: lo decide la mesa
     sabe = await ui.reto({ titulo: '¿Cómo se llaman?', emoji: '🐈', texto: `${_who(ctx.atk)} tiene que decir el nombre (o los nombres) de las mascotas de ${esc(quien)}.`, opciones: [{ label: 'Los sabe', value: 1 }, { label: 'No los sabe', value: 0, cls: 'danger' }] });
   } else if (RT23.auto()) sabe = gRnd() < 0.5;
-  else if (!RT23.persona(ctx.atk)) { sabe = Math.random() < 0.4; await _aviso23({ kick: 'La loca de los gatos', titulo: `${shortName(ctx.atk)} dice…`, emoji: '🐈', texto: `«${esc(sabe ? m.join(' y ') : _al23(['Toby', 'Luna', 'Coco', 'Simba', 'Kira']))}»` }); }
+  else if (!RT23.persona(ctx.atk)) {
+    // la IA a veces se los sabe; si no, se deja uno o se inventa el nombre
+    sabe = Math.random() < 0.4;
+    const otros = ['Luna', 'Coco', 'Simba', 'Kira', 'Lola', 'Thor', 'Nala', 'Bruno'].filter(x => !m.includes(x));
+    const dice = sabe ? listaY23(m) : m.length > 1 ? listaY23(m.filter((_, i) => i !== Math.floor(Math.random() * m.length))) + '… y no me acuerdo de más' : _al23(otros);
+    await _aviso23({ kick: 'La loca de los gatos', titulo: `${shortName(ctx.atk)} dice…`, emoji: '🐈', texto: `«${esc(dice)}»<br><small>${sabe ? '✅ ¡Se los sabe!' : `❌ ${m.length > 1 ? 'Se llaman' : 'Se llama'} ${esc(listaY23(m))}.`}</small>` });
+  }
   else {
     const r = await conDueno(ctx.atk, () => pregunta23(ctx.atk, '¿Cómo se llaman?', `Escribe el nombre (o los nombres) de las mascotas de ${esc(quien)}.`, 'Nombres de las mascotas'));
-    const n = _canon23(r || ''); sabe = m.every(x => n.includes(_canon23(x)) || _lev23(n, _canon23(x)) <= 1);
-    await _aviso23({ kick: 'La loca de los gatos', titulo: sabe ? '¡Los sabe!' : 'No los sabe', emoji: sabe ? '✅' : '❌', texto: `Se llaman ${esc(m.join(' y '))}.` });
+    sabe = sabeMascotas23(r || '', m);
+    await _aviso23({ kick: 'La loca de los gatos', titulo: sabe ? '¡Los sabe!' : 'No los sabe', emoji: sabe ? '✅' : '❌', texto: `${m.length > 1 ? 'Se llaman' : 'Se llama'} ${esc(listaY23(m))}.` });
   }
   if (!sabe) { _ef(ctx, side, 'noPierde', true, 'La loca de los gatos', 'no se sabe los nombres'); FX6.escudo(FX6.puesto(pid)); }
   return true;

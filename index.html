@@ -16990,8 +16990,9 @@ const TRABAJO23 = _tabla23({ Alex: 1, Mario: 1, Roman: 1, Virginia: 1,
   Laura: 4, Lidia: 4, More: 4, Elvira: 4 });
 // Con tatuaje (Adictos a la tinta)
 const TATUADOS23 = new Set(['Naiara', 'Virginia', 'Zurdo', 'Celes', 'Laura', 'Jose Angel', 'Mario', 'Lele', 'Lidia'].map(_N23));
-// Con mascota (La loca de los gatos). Los nombres los dará el usuario: mientras estén vacíos, la mesa decide.
-const MASCOTAS23 = _tabla23({ Naiara: [], Virginia: [], Laura: [], 'Jose Angel': [], Elvira: [], Mario: [], Lidia: [] });
+// Con mascota (La loca de los gatos). Nombres dados por el usuario (v24.2). Una lista vacía: la mesa decide.
+const MASCOTAS23 = _tabla23({ Naiara: ['Maya', 'Toby', 'Peligro'], Virginia: ['Rulo'], Laura: ['Plutón', 'Cookie', 'Wilson', 'Daryl'],
+  'Jose Angel': ['Bibi'], Elvira: [], Mario: ['Toby', 'Jack'], Lidia: ['Niké', 'Tuno'] });
 // Chicas (los Personajes con icono 👩)
 const CHICAS23 = new Set(['Naiara', 'Virginia', 'Laura', 'Elvira', 'Lele', 'More', 'Lidia'].map(_N23));
 const idiomasDe23 = pid => { const k = perDe23(pid); return k in IDIOMAS23 ? IDIOMAS23[k] : null; };
@@ -16999,7 +17000,14 @@ const trabajoDe23 = pid => { const k = perDe23(pid); return k in TRABAJO23 ? TRA
 const tatuado23 = pid => TATUADOS23.has(perDe23(pid));
 const mascotasDe23 = pid => MASCOTAS23[perDe23(pid)] || null;   // null: no tiene mascota
 const esChica23 = pid => CHICAS23.has(perDe23(pid));
-Object.assign(window, { idiomasDe23, trabajoDe23, tatuado23, mascotasDe23, esChica23 });
+// «A, B y C»
+const listaY23 = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
+// ¿Ha dicho todos los nombres? Da igual el orden, las tildes, las mayúsculas y las comas; se perdona una letra.
+function sabeMascotas23(resp, nombres) {
+  const pal = _nrm(resp).split(/[^a-z0-9]+/).filter(Boolean), todo = _canon23(resp);
+  return nombres.every(x => { const c = _canon23(x); return pal.some(w => w === c || (c.length >= 4 && w.length >= 3 && _lev23(w, c) <= 1)) || (c.length >= 6 && todo.includes(c)); });
+}
+Object.assign(window, { idiomasDe23, trabajoDe23, tatuado23, mascotasDe23, esChica23, listaY23, sabeMascotas23 });
 
 // ── Recuadro «jugada análoga»: lo que en persona se comprobaría en la mesa y aquí se hace de otra forma ──
 function analogo23(txt) { return `<div class="an23"><b>🔁 Jugada análoga</b><span>${txt}</span></div>`; }
@@ -17944,11 +17952,17 @@ HABS.loca_gatos.usar = async function (c, pid, ctx, side) {
   if (!m.length) {   // aún no están los nombres: lo decide la mesa
     sabe = await ui.reto({ titulo: '¿Cómo se llaman?', emoji: '🐈', texto: `${_who(ctx.atk)} tiene que decir el nombre (o los nombres) de las mascotas de ${esc(quien)}.`, opciones: [{ label: 'Los sabe', value: 1 }, { label: 'No los sabe', value: 0, cls: 'danger' }] });
   } else if (RT23.auto()) sabe = gRnd() < 0.5;
-  else if (!RT23.persona(ctx.atk)) { sabe = Math.random() < 0.4; await _aviso23({ kick: 'La loca de los gatos', titulo: `${shortName(ctx.atk)} dice…`, emoji: '🐈', texto: `«${esc(sabe ? m.join(' y ') : _al23(['Toby', 'Luna', 'Coco', 'Simba', 'Kira']))}»` }); }
+  else if (!RT23.persona(ctx.atk)) {
+    // la IA a veces se los sabe; si no, se deja uno o se inventa el nombre
+    sabe = Math.random() < 0.4;
+    const otros = ['Luna', 'Coco', 'Simba', 'Kira', 'Lola', 'Thor', 'Nala', 'Bruno'].filter(x => !m.includes(x));
+    const dice = sabe ? listaY23(m) : m.length > 1 ? listaY23(m.filter((_, i) => i !== Math.floor(Math.random() * m.length))) + '… y no me acuerdo de más' : _al23(otros);
+    await _aviso23({ kick: 'La loca de los gatos', titulo: `${shortName(ctx.atk)} dice…`, emoji: '🐈', texto: `«${esc(dice)}»<br><small>${sabe ? '✅ ¡Se los sabe!' : `❌ ${m.length > 1 ? 'Se llaman' : 'Se llama'} ${esc(listaY23(m))}.`}</small>` });
+  }
   else {
     const r = await conDueno(ctx.atk, () => pregunta23(ctx.atk, '¿Cómo se llaman?', `Escribe el nombre (o los nombres) de las mascotas de ${esc(quien)}.`, 'Nombres de las mascotas'));
-    const n = _canon23(r || ''); sabe = m.every(x => n.includes(_canon23(x)) || _lev23(n, _canon23(x)) <= 1);
-    await _aviso23({ kick: 'La loca de los gatos', titulo: sabe ? '¡Los sabe!' : 'No los sabe', emoji: sabe ? '✅' : '❌', texto: `Se llaman ${esc(m.join(' y '))}.` });
+    sabe = sabeMascotas23(r || '', m);
+    await _aviso23({ kick: 'La loca de los gatos', titulo: sabe ? '¡Los sabe!' : 'No los sabe', emoji: sabe ? '✅' : '❌', texto: `${m.length > 1 ? 'Se llaman' : 'Se llama'} ${esc(listaY23(m))}.` });
   }
   if (!sabe) { _ef(ctx, side, 'noPierde', true, 'La loca de los gatos', 'no se sabe los nombres'); FX6.escudo(FX6.puesto(pid)); }
   return true;
@@ -18516,8 +18530,9 @@ async function iniciarEnLinea24() {
 window.EL24 = EL24; window.iniciarEnLinea24 = iniciarEnLinea24;
 
 // ── En el menú principal: «🟢 N en línea» ──
+const sinWeb24 = () => !window.firebase && !/^https?:$/.test(location.protocol);   // abierto como archivo: no puede conectar
 function chipEnLinea24() {
-  if (!cfg24()) return '';
+  if (!cfg24() || sinWeb24()) return '';
   const ok = EL24.conectado && !EL24.error;
   const txt = ok ? `<b>${EL24.lista.length}</b> en línea` : EL24.error ? 'Sin conexión' : 'Conectando…';
   return `<button class="m24-el${ok ? ' on' : ''}" onclick="event.stopPropagation();panelEnLinea24()" title="Usuarios conectados ahora mismo"><i></i><span>${txt}</span></button>`;
@@ -18528,7 +18543,7 @@ function pintaEnLinea24() {
 }
 M7.p_inicio = (o => function () {
   const h = o.apply(this, arguments);
-  if (!cfg24()) return h;
+  if (!cfg24() || sinWeb24()) return h;
   setTimeout(iniciarEnLinea24, 50);
   return h.replace('<div class="m7-head">', `<div class="m7-head">${chipEnLinea24()}`);
 })(M7.p_inicio);

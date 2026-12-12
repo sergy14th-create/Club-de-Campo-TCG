@@ -22,8 +22,9 @@ const TRABAJO23 = _tabla23({ Alex: 1, Mario: 1, Roman: 1, Virginia: 1,
   Laura: 4, Lidia: 4, More: 4, Elvira: 4 });
 // Con tatuaje (Adictos a la tinta)
 const TATUADOS23 = new Set(['Naiara', 'Virginia', 'Zurdo', 'Celes', 'Laura', 'Jose Angel', 'Mario', 'Lele', 'Lidia'].map(_N23));
-// Con mascota (La loca de los gatos). Los nombres los dará el usuario: mientras estén vacíos, la mesa decide.
-const MASCOTAS23 = _tabla23({ Naiara: [], Virginia: [], Laura: [], 'Jose Angel': [], Elvira: [], Mario: [], Lidia: [] });
+// Con mascota (La loca de los gatos). Nombres dados por el usuario (v24.2). Una lista vacía: la mesa decide.
+const MASCOTAS23 = _tabla23({ Naiara: ['Maya', 'Toby', 'Peligro'], Virginia: ['Rulo'], Laura: ['Plutón', 'Cookie', 'Wilson', 'Daryl'],
+  'Jose Angel': ['Bibi'], Elvira: [], Mario: ['Toby', 'Jack'], Lidia: ['Niké', 'Tuno'] });
 // Chicas (los Personajes con icono 👩)
 const CHICAS23 = new Set(['Naiara', 'Virginia', 'Laura', 'Elvira', 'Lele', 'More', 'Lidia'].map(_N23));
 const idiomasDe23 = pid => { const k = perDe23(pid); return k in IDIOMAS23 ? IDIOMAS23[k] : null; };
@@ -31,7 +32,14 @@ const trabajoDe23 = pid => { const k = perDe23(pid); return k in TRABAJO23 ? TRA
 const tatuado23 = pid => TATUADOS23.has(perDe23(pid));
 const mascotasDe23 = pid => MASCOTAS23[perDe23(pid)] || null;   // null: no tiene mascota
 const esChica23 = pid => CHICAS23.has(perDe23(pid));
-Object.assign(window, { idiomasDe23, trabajoDe23, tatuado23, mascotasDe23, esChica23 });
+// «A, B y C»
+const listaY23 = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
+// ¿Ha dicho todos los nombres? Da igual el orden, las tildes, las mayúsculas y las comas; se perdona una letra.
+function sabeMascotas23(resp, nombres) {
+  const pal = _nrm(resp).split(/[^a-z0-9]+/).filter(Boolean), todo = _canon23(resp);
+  return nombres.every(x => { const c = _canon23(x); return pal.some(w => w === c || (c.length >= 4 && w.length >= 3 && _lev23(w, c) <= 1)) || (c.length >= 6 && todo.includes(c)); });
+}
+Object.assign(window, { idiomasDe23, trabajoDe23, tatuado23, mascotasDe23, esChica23, listaY23, sabeMascotas23 });
 
 // ── Recuadro «jugada análoga»: lo que en persona se comprobaría en la mesa y aquí se hace de otra forma ──
 function analogo23(txt) { return `<div class="an23"><b>🔁 Jugada análoga</b><span>${txt}</span></div>`; }

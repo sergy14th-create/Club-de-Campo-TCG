@@ -56,8 +56,9 @@ async function iniciarEnLinea24() {
 window.EL24 = EL24; window.iniciarEnLinea24 = iniciarEnLinea24;
 
 // ── En el menú principal: «🟢 N en línea» ──
+const sinWeb24 = () => !window.firebase && !/^https?:$/.test(location.protocol);   // abierto como archivo: no puede conectar
 function chipEnLinea24() {
-  if (!cfg24()) return '';
+  if (!cfg24() || sinWeb24()) return '';
   const ok = EL24.conectado && !EL24.error;
   const txt = ok ? `<b>${EL24.lista.length}</b> en línea` : EL24.error ? 'Sin conexión' : 'Conectando…';
   return `<button class="m24-el${ok ? ' on' : ''}" onclick="event.stopPropagation();panelEnLinea24()" title="Usuarios conectados ahora mismo"><i></i><span>${txt}</span></button>`;
@@ -68,7 +69,7 @@ function pintaEnLinea24() {
 }
 M7.p_inicio = (o => function () {
   const h = o.apply(this, arguments);
-  if (!cfg24()) return h;
+  if (!cfg24() || sinWeb24()) return h;
   setTimeout(iniciarEnLinea24, 50);
   return h.replace('<div class="m7-head">', `<div class="m7-head">${chipEnLinea24()}`);
 })(M7.p_inicio);
