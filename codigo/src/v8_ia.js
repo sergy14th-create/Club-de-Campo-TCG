@@ -266,7 +266,7 @@ endGame = (o => function () {
   if (!modoIA()) return o.apply(this, arguments);
   if (G._premiosIA) return;   // la partida ya se cerró (p. ej. se acaba el mazo dos veces seguidas)
   G._premiosIA = true;
-  const scores = G.players.map((p, i) => ({ ...calcPts(p, i), i, corrupta: hasCorrupta(i) })).sort((a, b) => b.total - a.total);
+  const scores = G.players.map((p, i) => ({ ...calcPts(p, i), i, corrupta: hasCorrupta(i) })).sort(ordenFinal);
   const win = scores.find(s => !s.corrupta) || scores[0], gana = win.i === G.humano, cap = G.capitulo ? HISTORIA.porId(G.capitulo) : null;
   const r = o.apply(this, arguments);
   COL.stats.prueba = Math.max(0, (COL.stats.prueba || 0) - 1);   // no es una partida de prueba

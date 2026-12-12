@@ -233,7 +233,7 @@ C9.conPers = (n, k) => [`Gana ${k} partida${k > 1 ? 's' : ''} contra la IA jugan
 endGame = (o => function () {
   try {
     if (modoIA() && !G._premiosIA && G.iaOpts && G.iaOpts.yo) {
-      const sc = G.players.map((p, i) => ({ ...calcPts(p, i), i, corrupta: hasCorrupta(i) })).sort((a, b) => b.total - a.total);
+      const sc = G.players.map((p, i) => ({ ...calcPts(p, i), i, corrupta: hasCorrupta(i) })).sort(ordenFinal);
       const w = sc.find(s => !s.corrupta) || sc[0];
       if (w && w.i === G.humano) { const c = _conPers(); c[G.iaOpts.yo] = (c[G.iaOpts.yo] || 0) + 1; }
     }

@@ -74,7 +74,7 @@ window._vuelveDeVacaciones = _vuelveDeVacaciones;
 
 // ── ¡VICTORIA! en grande cuando ganas ──
 function _ganador17() {
-  const sc = G.players.map((p, i) => ({ ...calcPts(p, i), i, corrupta: hasCorrupta(i) })).sort((a, b) => b.total - a.total);
+  const sc = G.players.map((p, i) => ({ ...calcPts(p, i), i, corrupta: hasCorrupta(i) })).sort(ordenFinal);
   return sc.find(s => !s.corrupta) || sc[0];
 }
 function _textoVictoria17(w) {

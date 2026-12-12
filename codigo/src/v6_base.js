@@ -75,6 +75,8 @@ function retirarCriatura(pid, destino) {   // destino: 'mano' (del dueño) o pid
 
 // ── Fuerza efectiva ──
 function objetosVivos(pid) { return (G.players[pid].objetos || []).filter(o => !o._digAnulado || tienePersonaje(pid, 'Roman')); }
+// Orden del recuento final: primero quien ha llegado a la meta de fichas Ferlaner (v24), después por puntos
+function ordenFinal(a, b) { const g = G && G._gana10; if (g !== undefined && g !== null) { if (a.i === g && b.i !== g) return -1; if (b.i === g && a.i !== g) return 1; } return b.total - a.total; }
 // Adictos a la tinta (v23): −2 si el Personaje de quien la lleva tiene algún tatuaje (se mira siempre el de ahora)
 function valorObjeto(o, pid) { if (o.especial === 'tinta_dinamico' && typeof tatuado23 === 'function') return tatuado23(pid) ? -2 : 0; return o._valor !== undefined ? o._valor : (o.mod || 0); }
 function sumaObjetos(pid) { let s = 0; for (const o of objetosVivos(pid)) s += valorObjeto(o, pid); return s; }

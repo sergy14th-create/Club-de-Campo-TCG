@@ -134,7 +134,7 @@ endGame = (o => function () {
   let celebra = false;
   try {
     if (G && G.players && !G._celebrado) {
-      const sc = G.players.map((p, i) => ({ ...calcPts(p, i), i, corrupta: hasCorrupta(i) })).sort((a, b) => b.total - a.total), win = sc.find(s => !s.corrupta) || sc[0];
+      const sc = G.players.map((p, i) => ({ ...calcPts(p, i), i, corrupta: hasCorrupta(i) })).sort(ordenFinal), win = sc.find(s => !s.corrupta) || sc[0];
       celebra = G.modo === 'ia' ? win.i === G.humano : true; G._celebrado = true;
     }
   } catch (e) { }

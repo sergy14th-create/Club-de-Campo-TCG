@@ -1,0 +1,76 @@
+/* ══════════════ v24 · META DE 10 FERLANER, FICHA DE CARTA, REGISTRO, EN LÍNEA Y PREMIOS BLOQUEADOS ══════════════ */
+/* aviso grande: «¡A X le falta 1 ficha Ferlaner para ganar!» */
+.av24{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%) scale(1);z-index:640;pointer-events:none;display:flex;align-items:center;gap:12px;
+  width:max-content;max-width:min(92vw,560px);padding:12px 20px 11px;border-radius:10px;color:var(--tinta);font-family:var(--f-ui);font-size:clamp(19px,4.4vw,28px);line-height:1.15;letter-spacing:.02em;
+  background:var(--grain),radial-gradient(ellipse at 50% 30%,#fff3d0,#e2c88a);background-size:180px,auto;border:4px solid var(--pc);box-shadow:0 0 0 3px #24160a,0 0 40px var(--pc),0 18px 40px rgba(0,0,0,.6);
+  animation:av24In .45s cubic-bezier(.2,1.4,.4,1);}
+.av24 b{color:var(--almagre);}
+.av24-e{font-size:1.5em;animation:av24Lat .6s infinite alternate;}
+.av24.fuera{transition:opacity .5s,transform .5s;opacity:0;transform:translate(-50%,-70%) scale(.9);}
+@keyframes av24In{from{opacity:0;transform:translate(-50%,-50%) scale(1.6) rotate(-3deg);}to{opacity:1;transform:translate(-50%,-50%) scale(1);}}
+@keyframes av24Lat{to{transform:scale(1.2);}}
+.fin24{margin:6px auto 8px;padding:6px 12px;border-radius:6px;font-family:var(--f-ui);font-size:20px;color:#fff;background:var(--pc);text-shadow:0 1px 0 #000;box-shadow:0 0 0 2px #24160a;}
+
+/* ── ficha de carta: la fuerza en un círculo del color del tipo, como en la carta ── */
+.cf.cf24{float:right;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 30px 0 6px;border-radius:50%;
+  font-family:var(--f-display);font-size:26px;line-height:1;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.5);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--tc) 70%,#fff),var(--tc) 70%);
+  border:3px solid #fff;box-shadow:0 0 0 2px var(--tc),0 3px 6px rgba(0,0,0,.35);}
+.cf.cf24.cf24-mod{border-radius:8px;width:auto;min-width:44px;padding:0 8px;}
+
+/* ── Móvil vertical ── */
+@media (max-aspect-ratio: 5/6), (max-width: 620px){
+  /* ficha compacta, pegada a la barra de botones: la carta ampliada se coloca encima y se ve entera */
+  #ci{padding:9px 12px 9px;max-height:30vh;bottom:calc(var(--abh) + 8px);}
+  #ci .cn{font-size:19px;padding-right:26px;margin-bottom:1px;}
+  #ci .ct{font-size:12.5px;margin-bottom:5px;}
+  #ci .cd{font-size:13.5px;line-height:1.3;padding-top:5px;}
+  #ci .ch{font-size:13px;margin-top:6px;}
+  #ci .cf.cf24{width:38px;height:38px;font-size:22px;margin-right:28px;}
+  #ci-x{top:3px;right:4px;}
+  body.ci24 #rivals,body.ci24 #log{opacity:0;pointer-events:none;transition:opacity .2s;}
+  /* rivales en columna a la izquierda y el registro de jugadas a su derecha, más alto */
+  #rivals{right:auto;width:calc(54vw - 12px);flex-direction:column;gap:4px;overflow:visible;top:100px;}
+  #rivals .rb{flex:0 0 auto;width:100%;padding:4px 8px 5px 10px;}
+  #rivals .rb-s{margin-top:1px;}
+  #log{top:100px;left:auto;right:8px;width:calc(46vw - 6px);max-height:118px;font-size:11.5px;line-height:1.25;padding:5px 8px;overflow:hidden;}
+  #log > div{padding:1px 0;}
+  #log.open{width:calc(100vw - 16px);max-height:52vh;overflow-y:auto;z-index:30;}
+}
+/* ── Móvil apaisado: el registro, arriba a la derecha y con varias líneas ── */
+@media (max-height: 520px) and (min-aspect-ratio: 5/6){
+  #log{max-height:92px;font-size:11.5px;line-height:1.25;padding:4px 9px;overflow:hidden;}
+  #log.open{max-height:62vh;overflow-y:auto;}
+}
+
+/* ── En línea (menú principal) ── */
+.m24-el{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 3px;border-radius:999px;border:2px solid rgba(240,212,138,.55);cursor:pointer;
+  font-family:var(--f-ui);font-size:17px;letter-spacing:.02em;color:#fff3c8;background:rgba(20,10,5,.75);box-shadow:0 4px 12px rgba(0,0,0,.4);white-space:nowrap;}
+.m24-el i{width:10px;height:10px;border-radius:50%;background:#8a8a8a;box-shadow:0 0 0 2px rgba(0,0,0,.3);}
+.m24-el.on i{background:#3ddc6a;box-shadow:0 0 8px #3ddc6a;animation:m24Pulso 1.6s infinite;}
+.m24-el b{font-weight:400;color:#ffe7a6;}
+@keyframes m24Pulso{50%{box-shadow:0 0 2px #3ddc6a;}}
+#el24{position:fixed;inset:0;z-index:700;display:flex;align-items:center;justify-content:center;background:rgba(6,4,3,.6);animation:rt23In .2s;}
+.el24-caja{position:relative;width:min(440px,92vw);max-height:82vh;overflow-y:auto;padding:16px 16px 12px;border-radius:10px;color:var(--tinta);
+  background:var(--grain),radial-gradient(ellipse at 50% 30%,#f3e5c0,#dcc38c);background-size:180px,auto;border:3px double var(--tinta);box-shadow:0 18px 44px rgba(0,0,0,.7);}
+.el24-caja h3{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:400;font-size:26px;margin:0 30px 8px 0;}
+.el24-dot{width:12px;height:12px;border-radius:50%;background:#2fbf5a;box-shadow:0 0 8px #2fbf5a;}
+.el24-x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--tinta2);}
+.el24-caja ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+.el24-caja li{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;background:rgba(255,255,255,.35);flex-wrap:wrap;}
+.el24-caja li.yo{background:rgba(255,231,166,.7);}
+.el24-caja li > div{flex:1;min-width:120px;display:flex;flex-direction:column;}
+.el24-caja li b{font-family:var(--f-ui);font-weight:400;font-size:19px;}
+.el24-caja li small{font-size:12.5px;color:var(--tinta2);}
+.el24-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:20px;color:#fff;background:linear-gradient(#b0302a,#6e1a12);box-shadow:0 0 0 2px #24160a;}
+.el24-acc{display:flex;gap:5px;}
+.el24-acc button{padding:5px 9px 4px;border-radius:6px;border:2px solid #4a3010;background:linear-gradient(180deg,#fff3d0,#e2c88a);font-family:var(--f-ui);font-size:14px;cursor:pointer;}
+.el24-nota{font-size:13px;color:var(--tinta2);margin:10px 2px 2px;}
+
+/* ── Premios: lo que aún no tienes se ve mucho más oscuro y en blanco y negro ── */
+.m9-item.bloq{background:linear-gradient(#55504a,#3b3833) !important;color:#d6d0c4;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.45);filter:grayscale(1);}
+.m9-item.bloq .m9-prev{filter:grayscale(1) brightness(.5) contrast(.9);}
+.m9-item.bloq .m9-prev img{filter:none;}
+.m9-item.bloq b{color:#e8e2d6;}
+.m9-item.bloq small,.m9-item.bloq span{color:#bdb6a8 !important;}
+.m9-item.bloq:hover{filter:grayscale(.6);}
+.m8-esc.bloq{opacity:1;filter:grayscale(1) brightness(.5);}
