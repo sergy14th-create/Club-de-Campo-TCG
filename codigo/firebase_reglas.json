@@ -1,0 +1,68 @@
+{
+  "rules": {
+    "presencia": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['n','t']) && newData.child('n').isString() && newData.child('n').val().length <= 40"
+      }
+    },
+    "solicitudes": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$de": {
+          ".write": "auth != null && (auth.uid === $de || auth.uid === $uid)"
+        }
+      }
+    },
+    "salas": {
+      "$sala": {
+        ".write": "auth != null && data.child('info/anf').val() === auth.uid && !newData.exists()",
+        "info": {
+          ".read": "auth != null",
+          ".write": "auth != null && (!data.exists() || data.child('anf').val() === auth.uid)"
+        },
+        "jug": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid"
+          }
+        },
+        "con": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid"
+          }
+        },
+        "feed": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('salas/' + $sala + '/info/anf').val() === auth.uid"
+        },
+        "vista": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && root.child('salas/' + $sala + '/info/anf').val() === auth.uid"
+          }
+        },
+        "pide": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && root.child('salas/' + $sala + '/info/anf').val() === auth.uid"
+          }
+        },
+        "resp": {
+          "$uid": {
+            ".read": "auth != null && root.child('salas/' + $sala + '/info/anf').val() === auth.uid",
+            ".write": "auth != null && (auth.uid === $uid || root.child('salas/' + $sala + '/info/anf').val() === auth.uid)"
+          }
+        },
+        "acc": {
+          "$uid": {
+            ".read": "auth != null && root.child('salas/' + $sala + '/info/anf').val() === auth.uid",
+            ".write": "auth != null && (auth.uid === $uid || root.child('salas/' + $sala + '/info/anf').val() === auth.uid)"
+          }
+        }
+      }
+    }
+  }
+}

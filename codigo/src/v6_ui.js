@@ -95,6 +95,8 @@ const ui = {
     });
   },
 };
+// v25: copia de las ventanas tal cual, antes de que otros módulos decidan quién contesta (el móvil de un invitado las abre con esto)
+const UI_BASE = Object.assign({}, ui); window.UI_BASE = UI_BASE;
 // tiradas deterministas (gRnd) + animación
 async function tirarMonedas(n, titulo, emoji, nota) { const r = []; for (let i = 0; i < n; i++) r.push(gRnd() < 0.5); await ui.tirada({ titulo, emoji, tipo: 'moneda', resultados: r, nota: nota ? nota(r) : '' }); return r; }
 async function tirarDados(n, titulo, emoji, nota) { const r = []; for (let i = 0; i < n; i++) r.push(1 + Math.floor(gRnd() * 6)); await ui.tirada({ titulo, emoji, tipo: 'dado', resultados: r, nota: nota ? nota(r) : '' }); return r; }

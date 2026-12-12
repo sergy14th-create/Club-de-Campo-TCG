@@ -87,7 +87,7 @@ function panelEnLinea24(refresco) {
     : `<ul>${EL24.lista.map(fila).join('')}</ul>`;
   el.innerHTML = `<div class="el24-caja"><button class="el24-x" onclick="document.getElementById('el24').remove()" aria-label="Cerrar">✕</button>
     <h3><i class="el24-dot${EL24.conectado && !EL24.error ? '' : ' off'}"></i>${EL24.conectado && !EL24.error ? `${EL24.lista.length} ${EL24.lista.length === 1 ? 'persona' : 'personas'} en línea` : 'En línea'}</h3>${cuerpo}
-    ${EL24.conectado && !EL24.error ? '<p class="el24-nota">Toca a alguien para enviarle una solicitud de intercambio o de partida. Se podrán aceptar en cuanto llegue el multijugador en línea.</p>' : ''}</div>`;
+    ${EL24.conectado && !EL24.error ? '<p class="el24-nota"><b>⚔️ Partida</b>: le invitas a tu sala (si no tienes, se crea una). <b>🔁 Intercambio</b>: muy pronto.</p>' : ''}</div>`;
 }
 window.panelEnLinea24 = panelEnLinea24;
 function solicitud24(tipo, id) {

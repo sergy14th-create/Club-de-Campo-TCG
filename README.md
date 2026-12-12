@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v24 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v25 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -20,8 +20,12 @@ Se abre a pantalla completa, con el icono de Ferlaner München.
 ### Entrar con Google
 El botón «Continuar con Google» funciona para todos sin configurar nada: el ID de cliente OAuth del juego (tipo «Aplicación web», con `https://sergy14th-create.github.io` como origen autorizado) está en `codigo/google_client_id.txt` y la construcción lo deja de serie. Para cambiarlo, edita ese archivo y vuelve a construir.
 
-### Quién está en línea (Firebase)
-El contador «🟢 N en línea» del menú usa Firebase (Realtime Database e inicio de sesión anónimo). Pon la configuración web del proyecto (el objeto `firebaseConfig`, en JSON) en `codigo/firebase_config.json` y vuelve a construir. Las reglas de la base de datos solo dejan a cada usuario escribir su propia entrada en `presencia/`. Sin ese archivo, el contador no aparece. Ya está puesta la del proyecto **club-de-campo-1e175** (región europe-west1). Reglas que deben estar publicadas en Realtime Database → Reglas:
+### En línea: quién está conectado y partidas con amigos (Firebase)
+El contador «🟢 N en línea» y las salas del multijugador usan Firebase (Realtime Database e inicio de sesión anónimo) del proyecto **club-de-campo-1e175**. Su configuración web está en `codigo/firebase_config.json` (es pública por diseño: la seguridad está en las reglas) y la construcción la mete en el juego.
+
+En la consola de Firebase hace falta:
+1. **Authentication → Método de inicio de sesión → Anónimo**: habilitado.
+2. **Realtime Database → Reglas**: las de `codigo/firebase_reglas.json` (copiar, pegar y **Publicar**):
 
 ```json
 {
@@ -32,12 +36,75 @@ El contador «🟢 N en línea» del menú usa Firebase (Realtime Database e ini
         ".write": "auth != null && auth.uid === $uid",
         ".validate": "newData.hasChildren(['n','t']) && newData.child('n').isString() && newData.child('n').val().length <= 40"
       }
+    },
+    "solicitudes": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$de": {
+          ".write": "auth != null && (auth.uid === $de || auth.uid === $uid)"
+        }
+      }
+    },
+    "salas": {
+      "$sala": {
+        ".write": "auth != null && data.child('info/anf').val() === auth.uid && !newData.exists()",
+        "info": {
+          ".read": "auth != null",
+          ".write": "auth != null && (!data.exists() || data.child('anf').val() === auth.uid)"
+        },
+        "jug": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid"
+          }
+        },
+        "con": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid"
+          }
+        },
+        "feed": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('salas/' + $sala + '/info/anf').val() === auth.uid"
+        },
+        "vista": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && root.child('salas/' + $sala + '/info/anf').val() === auth.uid"
+          }
+        },
+        "pide": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && root.child('salas/' + $sala + '/info/anf').val() === auth.uid"
+          }
+        },
+        "resp": {
+          "$uid": {
+            ".read": "auth != null && root.child('salas/' + $sala + '/info/anf').val() === auth.uid",
+            ".write": "auth != null && (auth.uid === $uid || root.child('salas/' + $sala + '/info/anf').val() === auth.uid)"
+          }
+        },
+        "acc": {
+          "$uid": {
+            ".read": "auth != null && root.child('salas/' + $sala + '/info/anf').val() === auth.uid",
+            ".write": "auth != null && (auth.uid === $uid || root.child('salas/' + $sala + '/info/anf').val() === auth.uid)"
+          }
+        }
+      }
     }
   }
 }
 ```
 
-Y en Authentication: inicio de sesión **Anónimo** habilitado.
+Cada jugador solo escribe lo suyo; el anfitrión de una sala es el único que escribe lo que ve cada invitado, y cada invitado solo puede leer su propia vista (así nadie ve las cartas de los demás).
+
+#### Cómo funciona una partida en línea
+- Quien crea la sala es el **anfitrión**: su móvil hace de mesa (mazo, reglas e IA). A cada invitado le manda lo que ve desde su sitio, sin las manos de los demás ni el mazo.
+- Las jugadas de los invitados (robar, poner cartas, hechizos, instantáneas, atacar, pasar) y lo que se les pregunta (responder a un ataque, elegir carta o jugador, minijuegos de una persona) van y vienen por Firebase.
+- Si el anfitrión sale, la partida queda en pausa y la sigue desde **Multijugador → Continuar la partida en línea**. Si un invitado se va o se desconecta, juega la IA por él hasta que vuelva.
+- Pruebas (sin internet, con un Firebase de mentira en `codigo/fbfalso.py`): `t25_red.py`, `t25_red2.py` y `t25_partida.py`.
 
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
@@ -56,17 +123,17 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v24.py                      # crea codigo/club_de_campo_v24.html
-node tools/syn.js club_de_campo_v24.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v24.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v25.py                      # crea codigo/club_de_campo_v25.html
+node tools/syn.js club_de_campo_v25.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v25.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
 
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
-- **`src/`**: un módulo por cada mejora (v6 a v24), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v25), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v24.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v25.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.
