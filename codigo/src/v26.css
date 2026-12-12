@@ -1,0 +1,80 @@
+/* ══════════════ v26 · MIRAR FUERA DE TURNO E INTERCAMBIO EN DIRECTO ══════════════ */
+.m26-mira{display:inline-flex;align-items:center;padding:4px 10px 2px;margin-right:6px;border-radius:999px;font-family:var(--f-ui);font-size:15px;color:#fff3c8;background:rgba(20,10,5,.7);border:1.5px solid rgba(240,212,138,.45);}
+
+/* ── La mesa del intercambio ── */
+#tr26{position:fixed;inset:0;z-index:720;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:max(12px,env(safe-area-inset-top)) 10px 20px;background:rgba(6,4,3,.72);animation:rt23In .2s;}
+.tr26-caja{position:relative;width:min(560px,96vw);margin:auto 0;padding:16px 16px 14px;border-radius:12px;color:var(--tinta);
+  background:var(--grain),radial-gradient(ellipse at 50% 20%,#f6ead0,#dcc38c);background-size:180px,auto;border:3px double var(--tinta);box-shadow:0 20px 50px rgba(0,0,0,.75);}
+.tr26-caja h3{font-family:var(--f-display);font-weight:400;font-size:clamp(22px,6vw,30px);margin:0 34px 10px 0;line-height:1.1;}
+.tr26-caja h3 b{font-weight:400;color:var(--almagre,#9b2b1f);}
+.tr26-x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--tinta2);}
+.tr26-mesa{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:4px 0 8px;}
+.tr26-lado{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;}
+.tr26-lado > small{font-family:var(--f-ui);font-size:16px;letter-spacing:.04em;color:var(--tinta2);}
+.tr26-flecha{font-size:34px;color:var(--almagre,#9b2b1f);animation:tr26Va 1.6s ease-in-out infinite;}
+@keyframes tr26Va{50%{transform:scale(1.18) rotate(180deg);}}
+.tr26-carta{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;}
+.tr26-cara{width:min(170px,38vw);aspect-ratio:63/88;border-radius:8px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.45);background:#2a1a0e;}
+.tr26-cara canvas{width:100%;height:100%;display:block;}
+.tr26-carta.listo .tr26-cara{box-shadow:0 0 0 3px #2fbf5a,0 0 18px #2fbf5a;}
+.tr26-carta figcaption{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.2;}
+.tr26-carta figcaption b{font-family:var(--f-ui);font-weight:400;font-size:17px;}
+.tr26-carta figcaption small{font-size:12.5px;}
+.tr26-carta figcaption em{font-style:normal;font-family:var(--f-ui);font-size:15px;margin-top:2px;padding:2px 8px 0;border-radius:6px;background:rgba(42,26,14,.1);}
+.tr26-hueco{width:min(170px,38vw);aspect-ratio:63/88;border-radius:8px;border:2.5px dashed rgba(27,20,16,.35);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;
+  font-family:var(--f-ui);font-size:15px;color:var(--tinta2);background:rgba(255,255,255,.25);}
+.tr26-ok{font-family:var(--f-ui);font-size:14px;color:#1d7a3e;}
+.tr26-esp{font-family:var(--f-ui);font-size:17px;margin:4px 0 8px;}
+.tr26-info,.tr26-nota{font-size:13.5px;color:var(--tinta2);margin:4px 0;}
+.tr26-aviso{font-size:14px;color:#9b2b1f;margin:4px 0;}
+.tr26-bot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 4px;}
+.tr26-bot .btn.big{flex:1 1 220px;}
+.tr26-elige{margin-top:8px;border-top:1.5px solid rgba(27,20,16,.2);padding-top:8px;}
+.tr26-elige input{width:100%;box-sizing:border-box;padding:8px 10px;font-size:16px;border-radius:6px;border:1.5px solid rgba(27,20,16,.35);background:#fffaf0;margin-bottom:8px;}
+.tr26-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;}
+.tr26-grid .m7-cc.on{outline:3px solid var(--almagre,#9b2b1f);outline-offset:1px;}
+
+/* ── La animación del cambio ── */
+#tr26-anim{position:fixed;inset:0;z-index:760;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff3c8;font-family:var(--f-ui);}
+.tra-cielo{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#2a4f7a 0%,#10243c 45%,#05080f 100%);opacity:0;transition:opacity .4s;}
+#tr26-anim.va .tra-cielo{opacity:1;}
+.tra-cielo::after{content:'';position:absolute;inset:-50%;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 60%,#fff,transparent),radial-gradient(2px 2px at 40% 80%,#ffe7a6,transparent),radial-gradient(1.5px 1.5px at 85% 20%,#fff,transparent),radial-gradient(1px 1px at 55% 15%,#fff,transparent);
+  background-size:220px 220px;animation:traEstrellas 6s linear infinite;opacity:.7;}
+@keyframes traEstrellas{to{transform:translateY(220px);}}
+.tra-txt{position:absolute;left:0;right:0;text-align:center;font-size:clamp(20px,5.5vw,28px);opacity:0;text-shadow:0 2px 8px #000;}
+.tra-txt b{font-weight:400;color:#ffe7a6;}
+.tra-txt.t1{top:14%;} .tra-txt.t2{top:14%;}
+#tr26-anim.va .t1{animation:traTxt 1.7s .2s both;}
+#tr26-anim.va .t2{animation:traTxt 1.2s 1.9s both;}
+@keyframes traTxt{0%{opacity:0;transform:translateY(8px);}15%,80%{opacity:1;transform:none;}100%{opacity:0;}}
+.tra-carta{position:absolute;width:min(200px,46vw);aspect-ratio:63/88;opacity:0;}
+.tra-cara{width:100%;height:100%;border-radius:10px;overflow:hidden;box-shadow:0 0 30px rgba(120,190,255,.6);background:#2a1a0e;}
+.tra-cara canvas{width:100%;height:100%;display:block;}
+#tr26-anim.va .tra-carta.sale{animation:traSale 1.7s .2s both;}
+@keyframes traSale{0%{opacity:0;transform:scale(.7);}18%{opacity:1;transform:scale(1);}55%{opacity:1;transform:scale(1);filter:brightness(1);}
+  80%{opacity:1;transform:scale(.25) translateY(-40px);filter:brightness(3) saturate(0);border-radius:50%;}100%{opacity:0;transform:scale(.08) translateY(-60px);filter:brightness(4);}}
+.tra-bola{position:absolute;width:46px;height:46px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 35% 30%,#fff 0 18%,#bfe3ff 30%,#4aa3ff 60%,#1b4f9a 100%);box-shadow:0 0 24px 8px rgba(120,190,255,.8),0 0 60px 20px rgba(74,163,255,.35);}
+#tr26-anim.va .tra-bola.sube{animation:traSube .7s 1.55s both ease-in;}
+#tr26-anim.va .tra-bola.baja{animation:traBaja .8s 2.25s both ease-out;}
+@keyframes traSube{0%{opacity:0;transform:translateY(-20px) scale(.6);}6%{opacity:1;}100%{opacity:1;transform:translateY(-75vh) scale(.35);}}
+@keyframes traBaja{0%{opacity:0;transform:translateY(-75vh) scale(.35);}6%{opacity:1;}85%{opacity:1;transform:translateY(0) scale(1);}100%{opacity:0;transform:scale(1.6);}}
+.tra-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff 0%,rgba(255,255,255,.6) 25%,transparent 60%);opacity:0;pointer-events:none;}
+#tr26-anim.va .tra-flash{animation:traFlash .7s 2.95s both;}
+@keyframes traFlash{0%{opacity:0;}25%{opacity:1;}100%{opacity:0;}}
+#tr26-anim.va .tra-carta.llega{animation:traLlega 1.1s 3.0s both cubic-bezier(.2,1.4,.4,1);}
+@keyframes traLlega{0%{opacity:0;transform:scale(.1) rotateY(180deg);}60%{opacity:1;transform:scale(1.08) rotateY(0);}100%{opacity:1;transform:scale(1) translateY(-6vh);}}
+.tra-brillo{position:absolute;inset:-30%;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(255,231,166,.55),transparent 30%,rgba(255,231,166,.4),transparent 60%,rgba(255,231,166,.5),transparent);
+  z-index:-1;animation:traGira 4s linear infinite;filter:blur(6px);}
+@keyframes traGira{to{transform:rotate(360deg);}}
+.tra-chispas{position:absolute;left:50%;top:50%;width:0;height:0;}
+.tra-chispas i{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffe7a6;box-shadow:0 0 10px #ffe7a6;opacity:0;transform:rotate(var(--a)) translateX(0);}
+#tr26-anim.va .tra-chispas i{animation:traChispa 1s calc(3.05s + var(--d)) both ease-out;}
+@keyframes traChispa{0%{opacity:0;transform:rotate(var(--a)) translateX(10px);}8%{opacity:1;}100%{opacity:0;transform:rotate(var(--a)) translateX(min(42vw,240px));}}
+.tra-fin{position:absolute;left:0;right:0;bottom:max(6vh,24px);text-align:center;opacity:0;padding:0 14px;}
+#tr26-anim.va .tra-fin{animation:traTxt2 .6s 3.9s both;}
+@keyframes traTxt2{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.tra-tit{font-size:clamp(22px,6vw,32px);margin:0;text-shadow:0 2px 10px #000;}
+.tra-tit b{font-weight:400;color:#ffe7a6;}
+.tra-sub{font-size:16px;margin:4px 0 12px;text-shadow:0 1px 6px #000;}
+@media (prefers-reduced-motion: reduce){#tr26-anim *{animation-duration:.01s !important;animation-delay:0s !important;}}
