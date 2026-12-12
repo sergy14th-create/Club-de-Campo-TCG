@@ -260,6 +260,7 @@ function oirSolicitudes25() {
       if (x.t && ahora - x.t > 15 * 60000) { ref.child(de).remove(); return; }
       const borrar = () => ref.child(de).remove().catch(() => { });
       if (x.tipo === 'intercambio') { borrar(); if (typeof recibeTrueque26 === 'function') recibeTrueque26(de, x); return; }   // v26
+      if (x.tipo || !x.sala) { borrar(); M7.aviso(`📨 ${x.n || 'Alguien'} te ha mandado algo que esta versión no entiende: cierra el juego y vuelve a abrirlo para actualizarlo`); return; }   // v27
       if ((G && G.players && G.players.length) || RED.sala === x.sala) { M7.aviso(`📨 ${x.n} te invita a su sala ${x.sala}`); borrar(); return; }
       openPoster(`<div class="pk">Invitación</div><div class="ui-emoji">📨</div><h2>${esc(x.n)} te invita a jugar</h2><p>Sala <b>${esc(x.sala)}</b>. Cada uno juega desde su móvil.</p>
         <button class="btn" id="r25-no">Ahora no</button> <button class="btn primary" id="r25-si">Unirme</button>`);

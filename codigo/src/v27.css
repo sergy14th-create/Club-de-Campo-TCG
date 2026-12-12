@@ -1,0 +1,7 @@
+/* ══════════════ v27 · VERSIÓN NUEVA ══════════════ */
+#v27-nueva{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+  max-width:94vw;padding:8px 10px 6px 14px;border-radius:999px;font-family:var(--f-ui);font-size:16px;color:#fff3c8;background:rgba(20,10,5,.92);border:2px solid rgba(240,212,138,.6);box-shadow:0 8px 20px rgba(0,0,0,.5);}
+#v27-nueva button{padding:4px 12px 2px;border-radius:999px;border:2px solid #f0d48a;background:linear-gradient(#ffe7a6,#e9c66d);color:#2a1a0e;font-family:var(--f-ui);font-size:15px;cursor:pointer;}
+#v27-nueva button.x{background:none;border:0;color:#f0d48a;font-size:16px;padding:2px 4px;}
+.el27-vieja{color:#9b2b1f !important;font-size:12px !important;margin-top:2px;}
+.tr27-pista{font-family:var(--f-text);font-size:13px;color:var(--tinta2);}

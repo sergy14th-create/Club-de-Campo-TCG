@@ -22,7 +22,7 @@ window.errorLegible24 = errorLegible24;
 function estado24() { return G && G.players && G.players.length && !G.finished ? (G.modo === 'ia' ? 'jugando contra la IA' : 'jugando una partida') : 'en el menú'; }
 function datos24() {
   let ti = ''; try { ti = tituloActual(); } catch (e) { }
-  return { n: String(nombreJugador() || 'Invitado').slice(0, 40), ti: String(ti || '').slice(0, 40), e: estado24(), v: 'v24', t: firebase.database.ServerValue.TIMESTAMP };
+  return { n: String(nombreJugador() || 'Invitado').slice(0, 40), ti: String(ti || '').slice(0, 40), e: estado24(), v: (typeof VERSION_JUEGO !== 'undefined' ? VERSION_JUEGO : 'v24'), t: firebase.database.ServerValue.TIMESTAMP };
 }
 async function iniciarEnLinea24() {
   const cfg = cfg24(); if (!cfg || EL24.listo || EL24.iniciando) return;

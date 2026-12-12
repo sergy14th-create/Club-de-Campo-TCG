@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v26 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v27 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -110,7 +110,7 @@ Cada jugador solo escribe lo suyo; el anfitrión de una sala es el único que es
 - Quien crea la sala es el **anfitrión**: su móvil hace de mesa (mazo, reglas e IA). A cada invitado le manda lo que ve desde su sitio, sin las manos de los demás ni el mazo.
 - Las jugadas de los invitados (robar, poner cartas, hechizos, instantáneas, atacar, pasar) y lo que se les pregunta (responder a un ataque, elegir carta o jugador, minijuegos de una persona) van y vienen por Firebase.
 - Si el anfitrión sale, la partida queda en pausa y la sigue desde **Multijugador → Continuar la partida en línea**. Si un invitado se va o se desconecta, juega la IA por él hasta que vuelva.
-- Pruebas (sin internet, con un Firebase de mentira en `codigo/fbfalso.py`): `t26_red.py`, `t26_red2.py`, `t26_partida.py` y `t26_mirar_trueque.py`.
+- Pruebas (sin internet, con un Firebase de mentira en `codigo/fbfalso.py`): `t27_red.py`, `t27_red2.py`, `t27_partida.py`, `t27_mirar_trueque.py` y `t27_version.py`. La actualización automática se prueba de verdad con `t27_sw.py <carpeta de la web>` (la sirve en localhost).
 
 #### Intercambio en directo
 Desde la lista «en línea» → **🔁 Intercambio**: cada uno elige una criatura de su colección, ve la del otro y lo que le cuesta recibirla (la tarifa de siempre según la rareza) y, cuando los dos aceptan, se cambian con una animación. Va por `intercambios/<id>` en Firebase; cada móvil cambia su propia colección.
@@ -132,17 +132,17 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v26.py                      # crea codigo/club_de_campo_v26.html
-node tools/syn.js club_de_campo_v26.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v26.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v27.py                      # crea codigo/club_de_campo_v27.html
+node tools/syn.js club_de_campo_v27.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v27.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
 
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
-- **`src/`**: un módulo por cada mejora (v6 a v26), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v27), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v26.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v27.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.

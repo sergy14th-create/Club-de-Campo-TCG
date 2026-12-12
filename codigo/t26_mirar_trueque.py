@@ -23,6 +23,7 @@ with sync_playwright() as p:
     espera(P, "()=>!IA8.ocupado && !G._flujo", 30000)
     P.evaluate("()=>{ IA8.ocupado=true; closePoster(); G.turn=1; G.robado=true; render(); }")   # turno de la IA (quieta mientras se mira)
     P.wait_for_timeout(1500)
+    P.evaluate("()=>{ IA8.ocupado=true; closePoster(); G.turn=1; G.robado=true; render(); }")   # por si una jugada de antes de congelar pasó el turno
     espera(P, "()=>G.turn===1")
     pos = P.evaluate("""()=>{ buildCards(); const e=handClickable.filter(c=>c.pid===G.humano).pop(); cam.updateMatrixWorld(); const v=e.mesh.getWorldPosition(new THREE.Vector3()).project(cam);
         return { x:(v.x+1)/2*innerWidth, y:(1-v.y)/2*innerHeight, uid:e.card.uid }; }""")
