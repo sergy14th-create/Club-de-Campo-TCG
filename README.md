@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v30 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v31 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -119,6 +119,8 @@ Intercambiar tiene premio (v28): con 1, 5 y 20 intercambios (en directo o con c�
 
 Cada carta lleva la foto de su carta impresa (v29). Se revisaron las 246 leyendo el título impreso en cada foto y comparándolo con el Excel; 13 cartas tenían la foto de otra y la suya no estaba; en v30 llevan las fotos que mandó Ser, que están en `codigo/assets30/cartas/` (una por carta, con el nombre de su clave; `assets30/prepara.py` las pasa al formato del juego) y `build_v30.py` las mete en las fotos de las cartas. Si alguna carta se queda sin foto, se dibuja con el mismo diseño que las impresas (`src/v29_cartas.js`). `t30_fotos.py` comprueba que todas tienen la suya.
 
+Funda del mono de Celes (v31): fondo azul en las cartas normales y rojo en las de Personaje; se desbloquea al ganar una partida jugando con Celes (contra la IA, en el modo historia o en línea). La foto está en `codigo/assets31/mono.webp`, recortada sin el fondo con `assets31/prepara.py` (usa `rembg`). El tutorial ya no da las ClubCamperas solo: al completarlo aparece listo el reto «Completa el tutorial» en «Retos y recompensas» y se recogen ahí; quien ya las cobró antes lo tiene como recogido. Lo prueba `t31_mono.py`.
+
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
 
@@ -136,9 +138,9 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v30.py                      # crea codigo/club_de_campo_v30.html
-node tools/syn.js club_de_campo_v30.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v30.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v31.py                      # crea codigo/club_de_campo_v31.html
+node tools/syn.js club_de_campo_v31.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v31.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
@@ -146,8 +148,8 @@ Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sol
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
 - **`imagenes_v29.json`**: correcciones de las fotos de las cartas (qué carta usa la foto guardada con otra clave y qué fotos se quitan porque eran de otra carta). `build_v29.py` y `build_v30.py` las aplican al construir; `t30_fotos.py` lo comprueba.
-- **`src/`**: un módulo por cada mejora (v6 a v30), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v31), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v30.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v31.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.
