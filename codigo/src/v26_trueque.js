@@ -1,13 +1,16 @@
 // ══════════════ v26 · INTERCAMBIO EN DIRECTO CON QUIEN ESTÉ EN LÍNEA ══════════════
 // Desde la lista «en línea» → 🔁 Intercambio: a la otra persona le llega la propuesta; si la acepta, los dos veis la
-// misma mesa de intercambio. Cada uno elige una criatura de su colección, ve la que le ofrece el otro y lo que le cuesta
+// misma mesa de intercambio. Cada uno elige una carta de su colección (criatura, hechizo, instantánea u objeto; desde v32,
+// antes solo criaturas), ve la que le ofrece el otro y lo que le cuesta
 // recibirla (la tarifa del intercambio de siempre, según la rareza) y, cuando los dos pulsáis «Aceptar», se cambian
 // con una animación. Si alguien cambia su carta, las dos aceptaciones se borran (nadie acepta algo que no ha visto).
 //   intercambios/<id> = { a, b, na, nb, t, estado: pide·abierto·no·ocupado·cancelado, por, of: {uid: carta}, ok: {uid: firma}, fin: {uid: true} }
 
-const TRQ26 = { id: null, ref: null, yo: null, otro: null, nOtro: '', d: null, eligiendo: false, busca: '', aplicado: false, cerrando: false };
+const TRQ26 = { id: null, ref: null, yo: null, otro: null, nOtro: '', d: null, eligiendo: false, busca: '', tipo: '', aplicado: false, cerrando: false };
 window.TRQ26 = TRQ26;
-const esCriatura26 = id => { const t = TPL_POR_ID[id]; return !!t && ['criatura', 'legendaria', 'jose'].includes(tipoCartaTpl(t)); };
+const trocable26 = id => !!TPL_POR_ID[id] && POOL.includes(TPL_POR_ID[id]);   // cualquier carta de la colección
+const TIPOS26 = [['', 'Todas'], ['criatura', 'Criaturas'], ['hechizo', 'Hechizos'], ['instantanea', 'Instantáneas'], ['objeto', 'Objetos']];
+const grupo26 = id => { const k = tipoCartaTpl(TPL_POR_ID[id]); return ['legendaria', 'jose'].includes(k) ? 'criatura' : k; };
 const rar26 = id => { const r = rarezaDe(TPL_POR_ID[id]); return RAREZAS[r] || { n: r, s: '◆', col: '#888' }; };
 const tasa26 = id => _tasa17(id);
 const firma26 = d => d && d.of ? `${d.of[d.a] || ''}|${d.of[d.b] || ''}` : '';
@@ -32,7 +35,7 @@ function recibeTrueque26(de, x) {
   const ocupado = (G && G.players && G.players.length) || TRQ26.id;
   if (ocupado) { ref.update({ estado: 'ocupado' }).catch(() => { }); M7.aviso(`🔁 ${x.n} quería hacer un intercambio contigo`); return; }
   openPoster(`<div class="pk">Intercambio en directo</div><div class="ui-emoji">🔁</div><h2>${esc(x.n)} quiere hacer un intercambio contigo</h2>
-    <p>Cada uno elige una criatura de su colección. Veréis las dos y lo que cuesta recibirla; si os parece bien a los dos, se cambian al momento.</p>
+    <p>Cada uno elige una carta de su colección: una criatura, un hechizo, una instantánea o un objeto. Veréis las dos y lo que cuesta recibirla; si os parece bien a los dos, se cambian al momento.</p>
     <button class="btn" id="tr26-no">Ahora no</button> <button class="btn primary" id="tr26-si">¡Vamos!</button>`);
   const si = document.getElementById('tr26-si'), no = document.getElementById('tr26-no');
   if (no) no.onclick = () => { closePoster(); ref.update({ estado: 'no' }).catch(() => { }); };
@@ -75,8 +78,8 @@ function recibeDatos26(d) {
   if (TRQ26.aplicado) { if (d.fin && d.fin[d.a] && d.fin[d.b]) salirTrueque26('', soyA ? 4000 : false); return; }
   pintaTrueque26();
 }
-function misCriaturas26() {
-  return POOL.filter(t => COL.cartas[t.id] > 0 && esCriatura26(t.id)).map(t => t.id);
+function misCartas26() {
+  return POOL.filter(t => COL.cartas[t.id] > 0).map(t => t.id);
 }
 function cartaGrande26(id, pie, cls = '') {
   if (!id) return `<div class="tr26-hueco ${cls}">${pie}</div>`;
@@ -92,15 +95,15 @@ function pintaTrueque26() {
   const espera = !d.estado || d.estado === 'pide';
   const feeYo = suyo ? tasa26(suyo) : 0, feeEl = mio ? tasa26(mio) : 0, puntos = COL.puntos || 0;
   const falta = suyo && puntos < feeYo;
-  const ids = misCriaturas26(), q = TRQ26.busca.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const todas = misCartas26(), ids = todas.filter(id => !TRQ26.tipo || grupo26(id) === TRQ26.tipo), q = TRQ26.busca.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const vis = ids.filter(id => !q || TPL_POR_ID[id].name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q) || String(TPL_POR_ID[id].n) === q);
   const mazos = mio ? _usoEnMazos17(mio) : [];
   el.innerHTML = `<div class="tr26-caja">
     <button class="tr26-x" onclick="TRQ26.cancelar()" aria-label="Cancelar el intercambio">✕</button>
     <h3>🔁 Intercambio con <b>${n}</b></h3>
-    ${espera ? `<p class="tr26-esp">⏳ Esperando a que ${n} acepte el intercambio… Mientras, ya puedes elegir tu criatura.</p>` : ''}
+    ${espera ? `<p class="tr26-esp">⏳ Esperando a que ${n} acepte el intercambio… Mientras, ya puedes elegir tu carta.</p>` : ''}
     <div class="tr26-mesa">
-      <div class="tr26-lado yo"><small>Tú das</small>${cartaGrande26(mio, mio ? `A ${n} le cuesta ${feeEl} 🏅` : 'Elige una criatura de tu colección', yaYo ? 'listo' : '')}
+      <div class="tr26-lado yo"><small>Tú das</small>${cartaGrande26(mio, mio ? `A ${n} le cuesta ${feeEl} 🏅` : 'Elige una carta de tu colección', yaYo ? 'listo' : '')}
         ${yaYo ? '<span class="tr26-ok">✓ Aceptado</span>' : ''}</div>
       <div class="tr26-flecha">⇄</div>
       <div class="tr26-lado el"><small>Recibes</small>${cartaGrande26(suyo, suyo ? `Te cuesta ${feeYo} 🏅` : espera ? `Esperando a ${n}…` : `${n} está eligiendo…`, yaEl ? 'listo' : '')}
@@ -110,11 +113,12 @@ function pintaTrueque26() {
     ${falta ? `<p class="tr26-aviso">Te faltan ClubCamperas: tienes ${puntos} 🏅 y necesitas ${feeYo} 🏅.</p>` : `<p class="tr26-info">Tienes ${puntos.toLocaleString('es-ES')} 🏅 ClubCamperas.</p>`}
     <div class="tr26-bot">
       ${yaYo && !yaEl ? `<p class="tr26-esp">⏳ Esperando a que ${n} acepte…</p>` : `<button class="btn primary big" onclick="TRQ26.aceptar()" ${mio && suyo && !falta && !yaYo ? '' : 'disabled'}>✅ Aceptar el cambio</button>`}
-      <button class="btn" onclick="TRQ26.eligiendo=!TRQ26.eligiendo;pintaTrueque26()">${TRQ26.eligiendo ? 'Ocultar mis criaturas' : (mio ? 'Cambiar mi criatura' : 'Elegir mi criatura')}</button>
+      <button class="btn" onclick="TRQ26.eligiendo=!TRQ26.eligiendo;pintaTrueque26()">${TRQ26.eligiendo ? 'Ocultar mis cartas' : (mio ? 'Cambiar mi carta' : 'Elegir mi carta')}</button>
     </div>
     ${TRQ26.eligiendo ? `<div class="tr26-elige"><input id="tr26-busca" placeholder="Buscar por nombre o número…" value="${esc(TRQ26.busca)}" oninput="TRQ26.busca=this.value;clearTimeout(TRQ26._tb);TRQ26._tb=setTimeout(()=>{pintaTrueque26();const i=document.getElementById('tr26-busca');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},250)">
+      <div class="tr26-tipos">${TIPOS26.map(([k, nom]) => { const c = k ? todas.filter(id => grupo26(id) === k).length : todas.length; return `<button class="tr26-tipo${TRQ26.tipo === k ? ' on' : ''}" onclick="TRQ26.tipo='${k}';pintaTrueque26()">${nom} <small>${c}</small></button>`; }).join('')}</div>
       <div class="tr26-grid">${vis.map(id => { const t = TPL_POR_ID[id], R = rar26(id), c = COL.cartas[id] || 0;
-        return `<button class="m7-cc${id === mio ? ' on' : ''}" onclick="TRQ26.elegir('${id}')"><img data-mini26="${id}" alt="${esc(t.name)}"><span class="rr" style="--rc:${R.col}">${R.s}</span>${c > 1 ? `<span class="cnt">×${c}</span>` : ''}<small>${tasa26(id)} 🏅</small></button>`; }).join('') || `<p class="m7-p">${ids.length ? 'No hay criaturas con ese nombre.' : 'No tienes criaturas en tu colección: abre sobres para conseguirlas.'}</p>`}</div>
+        return `<button class="m7-cc${id === mio ? ' on' : ''}" onclick="TRQ26.elegir('${id}')"><img data-mini26="${id}" alt="${esc(t.name)}"><span class="rr" style="--rc:${R.col}">${R.s}</span>${c > 1 ? `<span class="cnt">×${c}</span>` : ''}<small>${tasa26(id)} 🏅</small></button>`; }).join('') || `<p class="m7-p">${ids.length ? 'No hay cartas con ese nombre.' : todas.length ? 'No tienes cartas de este tipo.' : 'No tienes cartas en tu colección: abre sobres para conseguirlas.'}</p>`}</div>
       <p class="tr26-nota">Debajo de cada una, lo que le costará a ${n} recibirla.</p></div>` : ''}
   </div>`;
   el.querySelectorAll('[data-cara]').forEach(x => { try { const cv = _makeFaceRaw(cartaDeTpl(TPL_POR_ID[x.dataset.cara])); if (cv) x.appendChild(cv); } catch (e) { } });
@@ -125,7 +129,7 @@ function pintaTrueque26() {
 window.pintaTrueque26 = pintaTrueque26;
 Object.assign(TRQ26, {
   elegir(id) {
-    if (!TRQ26.ref || !(COL.cartas[id] > 0) || !esCriatura26(id)) return;
+    if (!TRQ26.ref || !(COL.cartas[id] > 0) || !trocable26(id)) return;
     TRQ26.acepte = ''; TRQ26.eligiendo = false;
     TRQ26.ref.update({ ['of/' + TRQ26.yo]: id, ok: null }).catch(() => M7.aviso('No se ha podido elegir la carta'));
     try { sfx.card && sfx.card(0.5); } catch (e) { }

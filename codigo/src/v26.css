@@ -78,3 +78,11 @@
 .tra-tit b{font-weight:400;color:#ffe7a6;}
 .tra-sub{font-size:16px;margin:4px 0 12px;text-shadow:0 1px 6px #000;}
 @media (prefers-reduced-motion: reduce){#tr26-anim *{animation-duration:.01s !important;animation-delay:0s !important;}}
+
+/* v32: filtros por tipo en la lista de cartas para intercambiar */
+.tr26-tipos{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;}
+.tr26-tipo{font:inherit;font-size:14px;padding:5px 10px;border-radius:999px;border:1.5px solid rgba(27,20,16,.35);background:#fffaf0;color:#2a1a0e;cursor:pointer;}
+.tr26-tipo small{opacity:.6;font-size:12px;}
+.tr26-tipo.on{background:#2a1a0e;color:#fff4d6;border-color:#2a1a0e;}
+.tr26-grid{row-gap:24px;padding-bottom:20px;}
+.tr26-grid .m7-cc small{color:#2a1a0e;font-weight:600;}
