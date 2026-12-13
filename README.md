@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v32 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v33 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -121,6 +121,8 @@ Cada carta lleva la foto de su carta impresa (v29). Se revisaron las 246 leyendo
 
 Funda del mono de Celes (v31): fondo azul en las cartas normales y rojo en las de Personaje; se desbloquea al ganar una partida jugando con Celes (contra la IA, en el modo historia o en línea). La foto está en `codigo/assets31/mono.webp`, recortada sin el fondo con `assets31/prepara.py` (usa `rembg`). El tutorial ya no da las ClubCamperas solo: al completarlo aparece listo el reto «Completa el tutorial» en «Retos y recompensas» y se recogen ahí; quien ya las cobró antes lo tiene como recogido. Lo prueba `t31_mono.py`.
 
+Carta Corrupta (v33): quien la tiene puede librarse de ella en su turno pagando 3 fichas Ferlaner (botón «☠️ Librarse de la Corrupta»); no va al cementerio, vuelve barajada al mazo. La IA lo hace cuando le sobran fichas o se acaba el mazo, y en línea el invitado lo pide desde su móvil. El tutorial lo cuenta en el tema «La Carta Corrupta» y en «Fin de la partida» (con 10 fichas Ferlaner se gana, salvo con la Corrupta). Está en `src/v33_corrupta.js` y lo prueba `t33_corrupta.py`.
+
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
 
@@ -138,9 +140,9 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v32.py                      # crea codigo/club_de_campo_v32.html
-node tools/syn.js club_de_campo_v32.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v32.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v33.py                      # crea codigo/club_de_campo_v33.html
+node tools/syn.js club_de_campo_v33.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v33.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
@@ -148,8 +150,8 @@ Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sol
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
 - **`imagenes_v29.json`**: correcciones de las fotos de las cartas (qué carta usa la foto guardada con otra clave y qué fotos se quitan porque eran de otra carta). `build_v29.py` y `build_v30.py` las aplican al construir; `t30_fotos.py` lo comprueba.
-- **`src/`**: un módulo por cada mejora (v6 a v32), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v33), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v32.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v33.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.
