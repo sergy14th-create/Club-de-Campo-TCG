@@ -1,0 +1,23 @@
+{
+  "nota": "v29 · Fotos de cartas corregidas. Se comprobó cada carta leyendo el título impreso en su foto (OCR) y comparándolo con el Excel de 246 cartas; las dudosas, a ojo. 'usar': la carta pasa a usar la foto que estaba guardada con otra clave (era la suya). 'quitar': la foto que tenía era la de otra carta y la suya no está entre las fotos del juego; hasta tenerla, el juego dibuja la carta.",
+  "usar": {
+    "viryenia": "viryenia_nabad",
+    "h_humor_negro": "h_aqui",
+    "i_tuna": "h_tuna"
+  },
+  "quitar": {
+    "h_busqueda": "24 La búsqueda del Doble (tenía El prestidigitador)",
+    "manueclin": "39 Mañueclín (tenía El Mesuten)",
+    "h_penultima": "64 La Penúltima (tenía Recaída)",
+    "motumbo": "96 Motumbo (tenía Maní Chustïïx)",
+    "h_llamas": "109 Las llamas del pecado (tenía Día del juicio final)",
+    "von_hof": "127 Sir Agustiner Von Hofbräuhaus (tenía Valle van Gogh)",
+    "funko_vir": "141 Vir (Funko) (tenía el Funko de Jose Angel)",
+    "h_aqui": "216 De aquí no nos mueven (tenía ¡A sus órdenes!)",
+    "h_caseteo": "219 Caseteo rural (tenía Cambio de Aires)",
+    "h_catapulta": "227 La Catapulta Infernal (tenía Bomba de Humo)",
+    "h_fiesta_pueblo": "229 Fiestas de pueblo (tenía Lunes de Aguas)",
+    "h_fiestas_sala": "238 Fiestas de Salamanca (tenía Lunes de Aguas)",
+    "h_irrespons": "245 Irresponsabilidad responsable (tenía Malas influencias)"
+  }
+}
