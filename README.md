@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v27 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v28 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -115,6 +115,8 @@ Cada jugador solo escribe lo suyo; el anfitrión de una sala es el único que es
 #### Intercambio en directo
 Desde la lista «en línea» → **🔁 Intercambio**: cada uno elige una criatura de su colección, ve la del otro y lo que le cuesta recibirla (la tarifa de siempre según la rareza) y, cuando los dos aceptan, se cambian con una animación. Va por `intercambios/<id>` en Firebase; cada móvil cambia su propia colección.
 
+Intercambiar tiene premio (v28): con 1, 5 y 20 intercambios (en directo o con código) se desbloquean las fundas de Lucky Luke, San Mikel Oyarzabal y España, y en «Retos y recompensas» se recogen 100, 300 y 1.000 🏅. Las imágenes de esas fundas están en `codigo/assets28/` (preparadas con `assets28/prepara.py` a partir de las que mandó Ser).
+
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
 
@@ -132,17 +134,17 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v27.py                      # crea codigo/club_de_campo_v27.html
-node tools/syn.js club_de_campo_v27.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v27.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v28.py                      # crea codigo/club_de_campo_v28.html
+node tools/syn.js club_de_campo_v28.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v28.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
 
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
-- **`src/`**: un módulo por cada mejora (v6 a v27), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v28), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v27.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v28.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.
