@@ -28,7 +28,7 @@ const ACLARA37 = {
     { t: 'Cartas que se quedan encima', h: `<ul>
       <li><b>Los Charry Blinders:</b> tu criatura queda inutilizada: no ataca ni usa su habilidad, y si te atacan estás indefenso. En cada uno de tus turnos puedes librarte <b>dándole 2 fichas Ferlaner</b> a quien te la lanzó.</li>
       <li><b>Recaída:</b> si atacan a esa criatura, no puede defenderse. Te libras <b>sacrificando un Personaje, un Lugar o un Elemento</b>.</li>
-      <li><b>Patata caliente:</b> explota a los <b>9 minutos</b>, cuando pasa la policía 🚓. Pasársela a otro no reinicia el reloj.</li></ul>`,
+      <li><b>Patata caliente:</b> se equipa a la criatura de un rival y se queda pegada a ella, como un objeto. En su turno, quien la lleve puede pasársela a otra criatura gastando su objeto del turno (nunca a la de quien se la pasó). A los <b>9 minutos</b> pasa la policía 🚓 y explota: muere la criatura que la lleve. Pasarla no reinicia el reloj.</li></ul>`,
       f: () => _icos37([['🎩', '2 fichas Ferlaner'], ['🔥', 'Sacrifica una roja'], ['🥔', '9 minutos']]) },
     { t: 'Lo que el juego ya sabe', h: `<p>Algunas cartas preguntan cosas de la pandilla. El juego ya se las sabe y no pregunta:</p><ul>
       <li><b>Quién es mayor</b> (Santo Ramón, Mr. Fanso Green), <b>idiomas</b>, <b>vida laboral</b>, <b>tatuajes</b>, <b>chicas</b> y <b>mascotas</b>: van por el Personaje de cada uno.</li>
@@ -54,6 +54,7 @@ const ACLARA37 = {
       f: () => _icos37([['🏠', 'Hace de mesa'], ['📱', 'Cada uno, su móvil'], ['🤖', 'Cubre al que se va']]) },
     { t: 'Trucos de la mesa', h: `<ul>
       <li><b>Mantén pulsada</b> cualquier carta para verla en grande.</li>
+      <li>Cuando robas una carta <b>al azar</b> de la mano de un rival, la eliges tú: ves su mano boca abajo, tocas una y se da la vuelta para que veas cuál era.</li>
       <li>Fuera de tu turno puedes tocar tus cartas y las de la mesa para leerlas: es <b>solo mirar</b>, no juegas nada.</li>
       <li>Cuando un rival usa un hechizo o una instantánea <b>contra ti</b>, la carta sale en grande antes de hacer efecto.</li>
       <li>El <b>panel de arriba a la derecha</b> cuenta lo que pasa: tócalo para ver todo lo último.</li>

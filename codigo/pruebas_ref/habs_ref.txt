@@ -39,6 +39,6 @@ hombre_bursatil {"seQuedaObjeto": true}
 desokup {"lugarFuera": true}
 pasivas {"lela": 5, "plazaX2": 4, "plazaX3": 6, "javF2": 3, "javF3": 4, "pacense": 3, "padre": 10, "columbus": 4, "perlitaVsLeg": 7}
 viryenia_trato {"cuenta": 1, "f": 3, "tratos": 1}
-neo_descartes {"cuenta": 2, "f": 3}
+neo_descartes {"cuenta": 2, "f": 5}
 santos {"santoVivo": true}
 dofla_desvia {"defensores": "1,2,2,2,2,2,2,1,1,1,2,1,2,2"}

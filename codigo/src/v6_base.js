@@ -38,9 +38,16 @@ function enTregua(r = G.round) { return !!((r <= 1) || (G._treguas || []).some(x
 const _OBJ_TEMP = ['_digAnulado', '_digineta', '_sobre', 'equipadoEn', 'equipadoPor', '_valor', '_factor'];
 function aCementerio(...cs) { cs.flat().forEach(c => { if (!c) return; if (c.tipo_carta === 'objeto') _OBJ_TEMP.forEach(k => delete c[k]); G.cementerio.push(c); }); }
 function sacarDeMano(pid, uid) { const h = G.players[pid].hand, i = h.findIndex(c => c.uid === uid); return i >= 0 ? h.splice(i, 1)[0] : null; }
-function robarAlAzar(desde, hacia, n = 1) {
+// v39: si roba una persona, elige ella boca abajo de la mano del rival (y ve cuál era); la IA, al azar
+async function robarAlAzar(desde, hacia, n = 1) {
   const got = [];
-  for (let k = 0; k < n; k++) { const h = G.players[desde].hand; if (!h.length) break; const c = h.splice(Math.floor(gRnd() * h.length), 1)[0]; G.players[hacia].hand.push(c); got.push(c); }
+  for (let k = 0; k < n; k++) {
+    const h = G.players[desde].hand; if (!h.length) break;
+    let i = typeof eligeDeMano39 === 'function' ? await eligeDeMano39(desde, hacia, n > 1 ? `${k + 1} de ${n}` : '') : -1;
+    if (!(i >= 0 && i < h.length)) i = Math.floor(gRnd() * h.length);
+    const c = h.splice(i, 1)[0]; G.players[hacia].hand.push(c); got.push(c);
+    if (typeof revela39 === 'function') await revela39(hacia, c, desde);
+  }
   return got;
 }
 function robarDelMazo(pid, n) { for (let i = 0; i < n; i++) drawFor(pid, true); }

@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v38 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v39 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -169,6 +169,14 @@ El inicio nuevo (v38):
   - En horizontal, el escudo va al lado del título para no tapar el sol.
 - **Código y pruebas:** `src/v38_inicio.js` y `src/v38.css`, probados por `t38_inicio.py`.
 
+Patata, robar a ciegas y Neo (v39):
+- **Patata caliente:** se equipa a la criatura de un rival y se queda pegada, como un objeto.
+  - Quien la lleva puede pasarla a otra criatura en su Preparación. Gasta su objeto del turno y no puede devolverla a quien se la pasó.
+  - Explota con la criatura que la lleve. Si esa criatura muere antes, la patata se va con ella al cementerio.
+- **Robar a ciegas:** cuando una persona roba al azar de la mano de un rival (cartas, habilidades o un trato con la IA), elige boca abajo y la carta se da la vuelta antes de ir a su mano. La IA sigue robando al azar.
+- **Neo Nàjerayx:** cada carta que descartes de tu mano le suma +1 para siempre, mientras siga en juego.
+- **Código y pruebas:** `src/v39_mano.js` y `src/v39.css`, más cambios en `v6_cartas`, `v6_turnos`, `v6_base`, `v23_mesa`, `v8_ia` y `v36_trato`. Lo prueba `t39_cambios.py`.
+
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
 
@@ -186,9 +194,9 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v38.py                      # crea codigo/club_de_campo_v38.html
-node tools/syn.js club_de_campo_v38.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v38.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v39.py                      # crea codigo/club_de_campo_v39.html
+node tools/syn.js club_de_campo_v39.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v39.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
@@ -196,8 +204,8 @@ Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sol
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
 - **`imagenes_v29.json`**: correcciones de las fotos de las cartas (qué carta usa la foto guardada con otra clave y qué fotos se quitan porque eran de otra carta). `build_v29.py` y `build_v30.py` las aplican al construir; `t30_fotos.py` lo comprueba.
-- **`src/`**: un módulo por cada mejora (v6 a v38), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v39), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v38.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v39.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.

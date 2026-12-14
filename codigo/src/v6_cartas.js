@@ -43,7 +43,7 @@ const EF = {
   },
   steal_cards: async (pid, card) => {   // Espero que vengáis: dos cartas al azar, sin mirarlas
     const o = await _objetivo(pid, card, 'hechizo', { titulo: '¿A quién le robas dos cartas?', opciones: _manos(rivalesDe(pid)) }); if (!o) return;
-    const got = robarAlAzar(o[1], o[0], 2); FX6.robo(o[1], o[0]); checkDiscard(o[0]); addLog(`🎒 Espero que vengáis: ${pName(o[0])} roba ${got.length} carta(s) al azar a ${pName(o[1])}`, 'hab');
+    const got = await robarAlAzar(o[1], o[0], 2); FX6.robo(o[1], o[0]); checkDiscard(o[0]); addLog(`🎒 Espero que vengáis: ${pName(o[0])} roba ${got.length} carta(s) al azar a ${pName(o[1])}`, 'hab');
   },
   swap_hands: async (pid, card) => {   // Amores que matan
     const me = G.players[pid]; if (me.hand.length < 1) { addLog('💘 Amores que matan: te tiene que quedar al menos 1 carta'); return 'sinEfecto'; }
@@ -76,7 +76,7 @@ const EF = {
       ['personaje', 'personaje2', 'lugar', 'elemento'].forEach(k => { if (p.banca[k]) { aCementerio(p.banca[k]); p.banca[k] = null; n++; } });
       if (p.malditos && p.malditos.length) { aCementerio(p.malditos); p.malditos = []; }
     }
-    if (G.patata) { aCementerio(G.patata.card); G.patata = null; }
+    if (G.patata) { if (G.patata.card) aCementerio(G.patata.card); G.patata = null; }   // (v39: si iba equipada, ya se fue con los objetos)
     G.ferfeccion = null;
     addLog(`☄️ Día del juicio final: ${n} cartas de la mesa van al cementerio`, 'combate');
   },
@@ -110,8 +110,8 @@ const EF = {
     const o = await _objetivo(pid, card, 'hechizo', { titulo: n >= 67 ? '¿A quién le quitas una carta al azar?' : '¿Quién te da limosna?', opciones: _manos(rivalesDe(pid)) }); if (!o) return;
     const [yo, el] = o;
     if (n === 67 || n === 68) {
-      const g = robarAlAzar(el, yo, 1); FX6.robo(el, yo); addLog(`🪙 Limosna charra: ${pName(yo)} quita una carta al azar a ${pName(el)}`, 'hab');
-      if (n === 68 && G.players[yo].hand.length) { robarAlAzar(yo, el, 1); FX6.robo(yo, el); addLog(`🪙 …y ${pName(el)} le quita otra al azar a ${pName(yo)}`, 'hab'); checkDiscard(el); }
+      const g = await robarAlAzar(el, yo, 1); FX6.robo(el, yo); addLog(`🪙 Limosna charra: ${pName(yo)} quita una carta al azar a ${pName(el)}`, 'hab');
+      if (n === 68 && G.players[yo].hand.length) { await robarAlAzar(yo, el, 1); FX6.robo(yo, el); addLog(`🪙 …y ${pName(el)} le quita otra al azar a ${pName(yo)}`, 'hab'); checkDiscard(el); }
       checkDiscard(yo); return g;
     }
     const k = n === 63 ? 2 : 1;
@@ -163,7 +163,7 @@ const EF = {
     const o = await _objetivo(pid, card, 'hechizo', { titulo: '¿Qué rival roba para ti?', opciones: rivalesDe(pid) }); if (!o) return;
     const scout = o[1], ops = _manos(G.players.map((_, i) => i).filter(i => i !== scout && i !== o[0]));
     const v = await ui.jugador({ kick: `Scouts · elige ${shortName(scout)}`, titulo: `${shortName(scout)}: ¿a quién le robas dos cartas?`, emoji: '⛺', opciones: ops }); if (v === null) return 'sinEfecto';
-    const g = robarAlAzar(v, o[0], 2); FX6.robo(v, o[0]); checkDiscard(o[0]); addLog(`⛺ Scouts: ${pName(scout)} roba ${g.length} carta(s) de ${pName(v)} para ${pName(o[0])}`, 'hab');
+    const g = await robarAlAzar(v, o[0], 2); FX6.robo(v, o[0]); checkDiscard(o[0]); addLog(`⛺ Scouts: ${pName(scout)} roba ${g.length} carta(s) de ${pName(v)} para ${pName(o[0])}`, 'hab');
   },
   resurrect_5: async (pid) => {   // Domingo de Resurrección
     if (!G.cementerio.length) { addLog('✝️ El cementerio está vacío'); return 'sinEfecto'; }
@@ -221,7 +221,7 @@ const EF = {
   },
   a_sus_ordenes: async (pid, card) => {   // ¡A sus órdenes!
     const o = await _objetivo(pid, card, 'hechizo', { titulo: '¿A quién le pides una carta?', opciones: _manos(rivalesDe(pid)) }); if (!o) return;
-    G.players[o[1]].hand = shuffle(G.players[o[1]].hand); robarAlAzar(o[1], o[0], 1); FX6.robo(o[1], o[0]); checkDiscard(o[0]);
+    G.players[o[1]].hand = shuffle(G.players[o[1]].hand); await robarAlAzar(o[1], o[0], 1); FX6.robo(o[1], o[0]); checkDiscard(o[0]);
     addLog(`🫡 ¡A sus órdenes!: ${pName(o[1])} baraja su mano y le da una carta a ${pName(o[0])}`, 'hab');
   },
   descarta_objeto: async (pid, card) => {   // Paco con las rebajas
@@ -256,7 +256,7 @@ const EF = {
       const ops = _manos(rivalesDe(pid)).filter(i => !usados.has(i)); if (!ops.length) break;
       const t = await ui.jugador({ kick: `${card.name} · ${k + 1} de ${pares}`, titulo: '¿A qué rival le robas una carta al azar?', emoji: '👯', texto: 'No puedes robar dos veces al mismo jugador.', opciones: ops }); if (t === null) break;
       usados.add(t); if (await reaccion({ actor: pid, objetivo: t, tipo: 'hechizo', nombre: card.name }) === 'anulado') continue;
-      robarAlAzar(t, pid, 1); FX6.robo(t, pid); n++;
+      await robarAlAzar(t, pid, 1); FX6.robo(t, pid); n++;
     }
     checkDiscard(pid); addLog(`👯 Bimbas y Lolas: ${pares} par(es), ${pName(pid)} roba ${n} carta(s)`, 'hab');
   },
@@ -346,7 +346,7 @@ const EF = {
   },
   roba_mano_azar: async (pid, card) => {   // Pásate una, ¿no?
     const o = await _objetivo(pid, card, 'instantanea', { titulo: '¿A quién le robas una carta al azar?', opciones: _manos(rivalesDe(pid)) }); if (!o) return;
-    robarAlAzar(o[1], o[0], 1); FX6.robo(o[1], o[0]); checkDiscard(o[0]); addLog(`🤝 Pásate una: ${pName(o[0])} roba una carta al azar a ${pName(o[1])}`, 'instant');
+    await robarAlAzar(o[1], o[0], 1); FX6.robo(o[1], o[0]); checkDiscard(o[0]); addLog(`🤝 Pásate una: ${pName(o[0])} roba una carta al azar a ${pName(o[1])}`, 'instant');
   },
   capture_normal: async (pid, card) => _captura(pid, card, (d, f) => d > f, false),
   capture_all: async (pid, card) => _captura(pid, card, (d, f) => d >= f, true),
@@ -404,7 +404,7 @@ const EF = {
   taco_roba: async (pid) => {   // Malhablado/a
     const v = await ui.jugador({ kick: 'Malhablado/a', titulo: '¿Quién ha soltado el taco?', emoji: '🤬', opciones: _manos(rivalesDe(pid)) }); if (v === null) return 'sinEfecto';
     if (await reaccion({ actor: pid, objetivo: v, tipo: 'instantanea', nombre: 'Malhablado/a' }) === 'anulado') return;
-    robarAlAzar(v, pid, 1); FX6.robo(v, pid); checkDiscard(pid); addLog(`🤬 Malhablado/a: ${pName(pid)} le roba una carta a ${pName(v)} por soltar un taco`, 'instant');
+    await robarAlAzar(v, pid, 1); FX6.robo(v, pid); checkDiscard(pid); addLog(`🤬 Malhablado/a: ${pName(pid)} le roba una carta a ${pName(v)} por soltar un taco`, 'instant');
   },
   alcoholemia: async (pid, card) => {   // Control de alcoholemia
     const ops = _conBanca(rivalesDe(pid), 'personaje'); if (ops.length < 2) { addLog('🚓 Control de alcoholemia: hacen falta dos rivales con Personaje'); return 'sinEfecto'; }
@@ -562,10 +562,13 @@ async function equiparObjetoV6(uid) {
       sacarDeMano(pid, uid); x.o._digAnulado = true; x.o._digineta = card.uid; G.players[x.i].objetos.push({ ...card, _sobre: x.o.uid }); G.objEquipThisTurn = true;
       FX6.humo(FX6.puesto(x.i)); addLog(`🧥 La Digineta: ${x.o.name} pasa a valer +0${tienePersonaje(x.i, 'Roman') ? ' (pero con Román de Personaje no hace nada)' : ''}`, 'hab'); return;
     }
-    if (e === 'patata_caliente') {
-      const t = await ui.jugador({ kick: card.name, titulo: '¿A quién le rulas la patata caliente?', emoji: '🥔', opciones: rivalesDe(pid), cancelar: true }); if (t === null) return;
-      sacarDeMano(pid, uid); G.patata = { card, pid: t, de: pid }; FX6.fuego(FX6.asiento(t)); G.objEquipThisTurn = true;
-      addLog(`🥔 ${pName(pid)} le rula la patata caliente a ${pName(t)}`, 'hab'); return;
+    if (e === 'patata_caliente') {   // v39: se equipa a la criatura de un rival y se queda pegada a ella, como un objeto
+      const ops = conCriatura(rivalesDe(pid)); if (!ops.length) { addLog('🥔 Ningún rival tiene una criatura en juego para equiparle la patata caliente'); return; }
+      const t = await ui.jugador({ kick: card.name, titulo: '¿A qué criatura le equipas la patata caliente?', emoji: '🥔', texto: 'Se queda pegada a esa criatura, como un objeto. A los 9 minutos pasa la policía y explota: la criatura que la lleve en ese momento, muere.', opciones: ops, cancelar: true }); if (t === null) return;
+      sacarDeMano(pid, uid); const o = { ...card, equipadoEn: t, equipadoPor: pid };
+      (G.players[t].objetos = G.players[t].objetos || []).push(o); G.patata = { uid: o.uid, pid: t, de: pid }; G.objEquipThisTurn = true;
+      FX6.objeto(t, o); FX6.fuego(FX6.puesto(t));
+      addLog(`🥔 ${pName(pid)} le equipa la patata caliente a ${(G.players[t].puesto || {}).name || 'su criatura'} (${pName(t)})`, 'hab'); return;
     }
     // objetos que se equipan a una criatura
     const ops = conCriatura(G.players.map((_, i) => i)); if (!ops.length) { addLog('No hay criaturas en juego'); return; }
@@ -590,6 +593,7 @@ function quitarMaldiciones(pid) {
   delete p._llamas;
 }
 desequiparObjeto = function (objUid, fromPid) {
+  { const o0 = ((G.players[fromPid] || {}).objetos || []).find(o => o.uid === objUid); if (o0 && o0.especial === 'patata_caliente') { addLog('🥔 La patata caliente no se quita: en tu turno puedes pasársela a otra criatura'); return; } }   // v39
   if (!canEquipObj()) { addLog('Solo puedes equipar o quitar un objeto por turno, en Preparación'); return; }
   const t = G.players[fromPid], i = (t.objetos || []).findIndex(o => o.uid === objUid); if (i < 0) return;
   const o = t.objetos.splice(i, 1)[0]; quitarEfectoObjeto(fromPid, o);

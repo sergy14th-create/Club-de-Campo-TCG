@@ -218,7 +218,7 @@ EF.bimbas = async (pid, card) => {
     const ops = _manos(rivalesDe(pid)).filter(i => !usados.has(i)); if (!ops.length) break;
     const t = await ui.jugador({ kick: `${card.name} · ${k + 1} de ${pares}`, titulo: '¿A qué rival le robas una carta al azar?', emoji: '👯', texto: `Juegan ${chicas.length} chicas: ${pares} par${pares > 1 ? 'es' : ''}. No puedes robar dos veces al mismo jugador.`, opciones: ops }); if (t === null) break;
     usados.add(t); if (await reaccion({ actor: pid, objetivo: t, tipo: 'hechizo', nombre: card.name }) === 'anulado') continue;
-    robarAlAzar(t, pid, 1); FX6.robo(t, pid); n++;
+    await robarAlAzar(t, pid, 1); FX6.robo(t, pid); n++;
   }
   checkDiscard(pid); addLog(`👯 Bimbas y Lolas: ${pName(pid)} roba ${n} carta(s)`, 'hab');
 };
@@ -305,6 +305,6 @@ EF.taco_roba = async (pid) => {
   if (!ops.length) { await _aviso23({ kick: 'Malhablado/a', titulo: 'Nadie ha soltado un taco', emoji: '🤬', texto: 'Se usa cuando alguien suelta un taco por el chat 💬 (en los últimos minutos). Los tacos están en el paquete «Tacos» de Premios › Frases.' }); return 'sinEfecto'; }
   const v = ops.length === 1 ? ops[0] : await ui.jugador({ kick: 'Malhablado/a', titulo: '¿Quién ha soltado el taco?', emoji: '🤬', opciones: ops }); if (v === null) return 'sinEfecto';
   if (await reaccion({ actor: pid, objetivo: v, tipo: 'instantanea', nombre: 'Malhablado/a' }) === 'anulado') return;
-  robarAlAzar(v, pid, 1); FX6.robo(v, pid); checkDiscard(pid); addLog(`🤬 Malhablado/a: ${pName(pid)} le roba una carta a ${pName(v)} por soltar un taco`, 'instant');
+  await robarAlAzar(v, pid, 1); FX6.robo(v, pid); checkDiscard(pid); addLog(`🤬 Malhablado/a: ${pName(pid)} le roba una carta a ${pName(v)} por soltar un taco`, 'instant');
 };
 window.EF = EF;

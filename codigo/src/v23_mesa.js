@@ -48,7 +48,7 @@ const _mmss23 = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${M
 function infoPatata23() {
   const P = G && G.patata; if (!P) return;
   if (document.getElementById('overlay').style.display === 'flex' || OV23.abierto) return;
-  ui.aviso({ kick: 'Patata caliente', titulo: `Explota en ${_mmss23(P.rest === undefined ? PATATA_MS23 : P.rest)}`, emoji: '🥔', texto: `La tiene ${_who(P.pid)}. A los 9 minutos pasa un coche de la policía 🚓 y la patata explota: la criatura que la tenga en ese momento muere.${analogo23('En persona explotaría cuando pasara un coche de policía de verdad. Aquí el coche pasa a los 9 minutos exactos de ponerla en juego.')}` });
+  ui.aviso({ kick: 'Patata caliente', titulo: `Explota en ${_mmss23(P.rest === undefined ? PATATA_MS23 : P.rest)}`, emoji: '🥔', texto: `La lleva la criatura de ${_who(P.pid)}. A los 9 minutos pasa un coche de la policía 🚓 y la patata explota: la criatura que la tenga en ese momento muere.${analogo23('En persona explotaría cuando pasara un coche de policía de verdad. Aquí el coche pasa a los 9 minutos exactos de ponerla en juego.')}` });
 }
 let _ultP23 = performance.now();
 function _seguro23() {
@@ -70,6 +70,7 @@ function _pintaPatata23() {
 setInterval(() => {
   const ahora = performance.now(), dt = ahora - _ultP23; _ultP23 = ahora;
   try {
+    if (typeof syncPatata39 === 'function') syncPatata39();   // v39: quién la lleva (o si se fue al cementerio con su criatura)
     const P = G && G.players && G.patata; _pintaPatata23(); if (!P) return;
     if (RT23.auto()) return;   // en las pruebas automáticas el reloj no corre ni toca nada (la partida tiene que ser repetible)
     if (P.rest === undefined) P.rest = PATATA_MS23;
@@ -87,19 +88,22 @@ function policia23(pid) {
   try { const ac = new (window.AudioContext || window.webkitAudioContext)(), o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; g.gain.value = 0.05; o.connect(g); g.connect(ac.destination); const t = ac.currentTime; for (let k = 0; k < 6; k++) { o.frequency.setValueAtTime(k % 2 ? 620 : 900, t + k * 0.35); } o.start(t); o.stop(t + 2.1); setTimeout(() => ac.close(), 2600); } catch (e) { }
   addLog(`🚓 ¡Pasa la policía! Han pasado los 9 minutos de la patata caliente`, 'combate');
 }
-async function explotaPatata23() {
+async function explotaPatata23() {   // v39: la patata va equipada a una criatura: explota con ella
+  if (typeof syncPatata39 === 'function') syncPatata39();
   const P = G.patata; if (!P) return; P.explotando = true; G._flujo = true;
   try {
-    G.patata = null; aCementerio(P.card); FX6.explosion(G.players[P.pid].puesto ? FX6.puesto(P.pid) : FX6.asiento(P.pid), 1.2);
-    addLog(`🚓💥 La patata caliente explota en manos de ${pName(P.pid)}`, 'combate'); try { sfx.impact(); } catch (e) { }
-    if (G.players[P.pid].puesto) await matarCriatura(P.pid, { causa: 'explosion' });
+    const pid = P.pid, L = G.players[pid].objetos || [], i = P.uid ? L.findIndex(o => o.uid === P.uid) : -1;
+    G.patata = null; if (i >= 0) aCementerio({ ...L.splice(i, 1)[0], equipadoEn: null }); else if (P.card) aCementerio(P.card);
+    FX6.explosion(G.players[pid].puesto ? FX6.puesto(pid) : FX6.asiento(pid), 1.2);
+    addLog(`🚓💥 La patata caliente explota en ${(G.players[pid].puesto || {}).name || 'la mesa'} de ${pName(pid)}`, 'combate'); try { sfx.impact(); } catch (e) { }
+    if (G.players[pid].puesto) await matarCriatura(pid, { causa: 'explosion' });
   } catch (e) { console.error(e); }
   finally { G._flujo = false; render(); _pintaPatata23(); try { saveGame('patata'); } catch (e) { } }
 }
 // El botón «¡Pasa la policía!» ya no hace explotar la patata: enseña cuánto le queda
 pasaLaPolicia = async function () {
   const P = G.patata; if (!P) return;
-  await ui.aviso({ kick: 'Patata caliente', titulo: `Explota en ${_mmss23(P.rest === undefined ? PATATA_MS23 : P.rest)}`, emoji: '🥔', texto: `La tiene ${_who(P.pid)}. El coche de la policía pasa solo a los 9 minutos.` });
+  await ui.aviso({ kick: 'Patata caliente', titulo: `Explota en ${_mmss23(P.rest === undefined ? PATATA_MS23 : P.rest)}`, emoji: '🥔', texto: `La lleva la criatura de ${_who(P.pid)}. El coche de la policía pasa solo a los 9 minutos.` });
 };
 window.pasaLaPolicia = pasaLaPolicia;
 estadosDe = (o => function (pid) {

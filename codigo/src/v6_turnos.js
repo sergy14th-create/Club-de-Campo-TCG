@@ -118,7 +118,7 @@ closeTrato = async function (ok) {
     if (si) { sacarDeMano(x, tr.uid); aCementerio(tr); premio[y] = false; FX6.maldicion(FX6.asiento(y)); addLog(`🗡️ Ataque a traición: ${pName(x)} engaña a ${pName(y)}, que se queda sin su parte ni ficha de trato`, 'instant'); }
   }
   G._flujo = false;
-  try { if (typeof tratoCumple36 === 'function') tratoCumple36(a, b, premio); } catch (e) { }   // v36: el cambio de cartas acordado (tratos con la IA)
+  try { if (typeof tratoCumple36 === 'function') await tratoCumple36(a, b, premio); } catch (e) { }   // v36: el cambio de cartas acordado (tratos con la IA)
   if (premio[a]) G.players[a].tratos++; if (premio[b]) G.players[b].tratos++;
   G.tratoHecho = true; G.players[a].ultimoTratoWith = b;
   // tratos cerrados por cada jugador en toda la partida (Viryeñía nabad los suma todos, v23)
@@ -144,10 +144,19 @@ async function librarseRecaida() {
   const h = (p.hechizosActivos || []).find(x => x.effect === 'recaida'); if (h) { p.hechizosActivos.splice(p.hechizosActivos.indexOf(h), 1); aCementerio(h); }
   FX6.sagrado(FX6.puesto(pid)); addLog(`🔥 ${pName(pid)} se libra de Recaída sacrificando una carta de su Banca`, 'hab'); render();
 }
-async function pasarPatata() {
+async function pasarPatata() {   // v39: quien la lleva, en su turno y gastando su objeto del turno, se la pasa a otra criatura
+  if (typeof syncPatata39 === 'function') syncPatata39();
   const P = G.patata; if (!P || P.pid !== G.turn) return;
-  const t = await ui.jugador({ kick: 'Patata caliente', titulo: '¿A quién se la rulas?', emoji: '🥔', texto: 'No puedes devolvérsela a quien te la pasó.', opciones: rivalesDe(P.pid).filter(i => i !== P.de), cancelar: true }); if (t === null) return;
-  G.patata = { card: P.card, pid: t, de: P.pid, rest: P.rest }; FX6.fuego(FX6.asiento(t)); addLog(`🥔 ${pName(P.pid)} le rula la patata caliente a ${pName(t)}`, 'hab'); render();
+  if (!canEquipObj()) { addLog(G.prepCerrada ? '🥔 La patata se pasa en la Preparación, como cualquier objeto' : '🥔 Ya equipaste o quitaste un objeto este turno'); return; }
+  const ops = conCriatura(rivalesDe(P.pid)).filter(i => i !== P.de);
+  if (!ops.length) { addLog('🥔 No hay ninguna criatura a la que pasarle la patata (a quien te la pasó no se la puedes devolver)'); return; }
+  const t = await ui.jugador({ kick: 'Patata caliente', titulo: '¿A qué criatura le pasas la patata?', emoji: '🥔', texto: 'Cuenta como tu objeto de este turno. No puedes devolvérsela a quien te la pasó.', opciones: ops, cancelar: true }); if (t === null) return;
+  const de = P.pid, L = G.players[de].objetos || [], i = P.uid ? L.findIndex(o => o.uid === P.uid) : -1;
+  let o = null;
+  if (i >= 0) o = L.splice(i, 1)[0]; else if (P.card) o = { ...P.card }; else return;
+  o.equipadoEn = t; o.equipadoPor = de; (G.players[t].objetos = G.players[t].objetos || []).push(o);
+  G.patata = { uid: o.uid, pid: t, de, rest: P.rest }; G.objEquipThisTurn = true;
+  FX6.fuego(FX6.puesto(t)); addLog(`🥔 ${pName(de)} le pasa la patata caliente a ${(G.players[t].puesto || {}).name || 'la criatura'} de ${pName(t)}`, 'hab'); render();
 }
 async function pasaLaPolicia() {
   const P = G.patata; if (!P) return;
@@ -193,7 +202,7 @@ function v6Acciones(cp) {
   if (sel && sel.tipo_carta === 'instantanea') b += B('u', 'spell', '<span class="l-long">Usar instantánea</span><span class="l-short">Usar</span>', `jugarInstantanea(${pid},'${sel.uid}')`);
   if (c && c._charry !== undefined) b += B('w', '', '🎩 Librarse (2 Ferlaner)', 'librarseCharry()', (cp.ferlaner || 0) < 2, 'Los Charry Blinders: paga 2 fichas Ferlaner para librarte');
   if (c && c._recaida) b += B('w', '', '🔥 Librarse de Recaída', 'librarseRecaida()', false, 'Sacrifica un Personaje, Lugar o Elemento');
-  if (G.patata && G.patata.pid === pid) b += B('w', '', '🥔 Rular la patata', 'pasarPatata()');
+  if (G.patata && G.patata.pid === pid) b += B('w', '', '🥔 Pasar la patata', 'pasarPatata()', !canEquipObj(), 'Pásale la patata caliente a otra criatura (cuenta como tu objeto del turno, en la Preparación)');
   return b;
 }
 
@@ -203,7 +212,7 @@ function estadosDe(pid) {
   if (c && c._charry !== undefined) s.push(['🎩', 'Charry Blinders: inutilizada']);
   if (c && c._recaida) s.push(['🔥', 'Recaída: no puede defenderse']);
   if ((p.malditos || []).length) s.push(['🦩', 'Maldito: no puede usar hechizos']);
-  if (G.patata && G.patata.pid === pid) s.push(['🥔', 'Tiene la patata caliente']);
+  if (G.patata && G.patata.pid === pid) s.push(['🥔', 'Su criatura lleva la patata caliente']);
   if ((G._escudos || []).some(x => x.pid === pid)) s.push(['🛡️', 'Nadie puede atacarle esta ronda']);
   if (p._vacaciones) s.push(['🧲', `De vacaciones en ${p._vacaciones.pais}`]);
   if (p._llamas) s.push(['♨️', 'Las llamas del pecado']);

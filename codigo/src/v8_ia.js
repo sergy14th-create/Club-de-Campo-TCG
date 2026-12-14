@@ -108,15 +108,16 @@ async function _iaJugar() {
   if (!G.robado && !G.prepCerrada) {
     if (!p.puesto && !IA8.hechos.has('criatura')) { IA8.hechos.add('criatura'); const c = p.hand.filter(_esCriatura).sort((a, b) => _valorCarta(b) - _valorCarta(a))[0]; if (c) { selUID = c.uid; G.selected = c.uid; await playCardBanca(); return; } }
     if (!IA8.hechos.has('banca')) { IA8.hechos.add('banca'); const b = p.hand.find(c => ['personaje', 'lugar', 'elemento'].includes(c.tipo_carta) && !p.banca[c.tipo_carta]); if (b) { selUID = b.uid; G.selected = b.uid; await playCardBanca(); return; } }
+    // v39: si su criatura lleva la patata caliente, se la pasa a otra (es su objeto del turno)
+    if (G.patata && G.patata.pid === pid && canEquipObj() && !IA8.hechos.has('patata')) { IA8.hechos.add('patata'); IA8.pref = 'rival'; try { await pasarPatata(); } finally { IA8.pref = null; } return; }
     if (p.puesto && !G.objEquipThisTurn && !IA8.hechos.has('objeto')) {
       IA8.hechos.add('objeto');
       const o = p.hand.filter(c => c.tipo_carta === 'objeto').sort((a, b) => _valorCarta(b) - _valorCarta(a))[0];
-      if (o && IA8.rnd() < 0.8) { IA8.pref = (o.mod || 0) < 0 ? 'rival' : 'yo'; selUID = o.uid; G.selected = o.uid; try { await playCardBanca(); } finally { IA8.pref = null; } return; }
+      if (o && IA8.rnd() < 0.8) { IA8.pref = (o.mod || 0) < 0 || o.especial === 'patata_caliente' ? 'rival' : 'yo'; selUID = o.uid; G.selected = o.uid; try { await playCardBanca(); } finally { IA8.pref = null; } return; }
     }
   }
   if (!G.robado) { doRobar(); return; }
   if (p.puesto && p.puesto._charry !== undefined && (p.ferlaner || 0) >= 2 && !IA8.hechos.has('charry')) { IA8.hechos.add('charry'); await librarseCharry(); return; }
-  if (G.patata && G.patata.pid === pid && !IA8.hechos.has('patata') && IA8.rnd() < 0.7) { IA8.hechos.add('patata'); await pasarPatata(); return; }
   const max = G.phase >= 3 ? 2 : 1;
   if (G.hechizoCount < max && !IA8.hechos.has('h' + G.hechizoCount) && IA8.rnd() < (G.dificultad === 'facil' ? 0.3 : 0.6)) {
     IA8.hechos.add('h' + G.hechizoCount);

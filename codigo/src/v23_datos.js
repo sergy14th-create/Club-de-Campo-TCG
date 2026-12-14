@@ -86,7 +86,7 @@ const TEXTOS23 = {
   ahijado: 'El Ahijado es vulnerable a las tontadas: cada vez que su dueño suelte por el chat unas risas, un emoji gracioso o un chiste, pierde un punto (como mucho, se queda en 1).',
   quebrant: 'Suena una canción muy conocida. Si adivinas su nombre antes que tu rival, tu ataque se duplica.',
   obj_tinta: '¿Tatuajes? Eso significa que en cualquier momento puede caer el próximo. Esta carta resta 2 puntos a la criatura si su propietario tiene algún tatuaje.',
-  obj_patata: 'Rula la Patata caliente al jugador que elijas. A los 9 minutos pasa un coche de la policía y explota: la criatura que la tenga en ese momento morirá. No puede devolverse al rival que te la pasó.',
+  obj_patata: 'Equípasela a la criatura de un rival: se queda pegada a ella, como un objeto. En su turno, quien la lleve puede pasársela a otra criatura gastando su objeto del turno (nunca a la de quien se la pasó). A los 9 minutos pasa un coche de la policía y explota: la criatura que la lleve en ese momento muere.',
   i_inspeccion: 'Si ves a un rival atacar tres veces seguidas al mismo jugador, sanciónale: tendrá que descartarse de una carta.',
   h_aqui: 'Si se está jugando la partida en un sitio abierto (una terraza, la plaza, la playa, la montaña…), podrás robar dos cartas «rojas» al azar de la baraja.',
   i_humor_neg: 'Suelta una sobrada por el chat. Si algún rival te contesta, muestra esta carta y quédate con su Elemento activo.',

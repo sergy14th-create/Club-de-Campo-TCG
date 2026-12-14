@@ -255,7 +255,7 @@ const HABS = {
         if (t === null) break;
         hechos.add(t);
         if (await reaccion({ actor: pid, objetivo: t, tipo: 'habilidad', nombre: 'Payo Guirí Ratero' }) !== 'ok') continue;
-        robarAlAzar(t, pid, 1); n++; sumarMod(c, -1, 'Payo Guirí Ratero', `${n} carta${n > 1 ? 's' : ''} robada${n > 1 ? 's' : ''}`); FX6.robo(t, pid);
+        await robarAlAzar(t, pid, 1); n++; sumarMod(c, -1, 'Payo Guirí Ratero', `${n} carta${n > 1 ? 's' : ''} robada${n > 1 ? 's' : ''}`); FX6.robo(t, pid);
       }
       checkDiscard(pid); addLog(`🧳 Payo Guirí Ratero roba ${n} carta(s) (−${n})`, 'hab'); return n > 0;
     } },

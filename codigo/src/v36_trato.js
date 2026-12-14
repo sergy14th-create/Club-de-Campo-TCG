@@ -115,15 +115,21 @@ async function tratoIA36() {
 window.tratoIA36 = tratoIA36;
 
 // closeTrato (v6) llama aquí después de «Ataque a traición»: cada uno se lleva su parte si no le han traicionado
-function tratoCumple36(a, b, premio) {
+async function tratoCumple36(a, b, premio) {   // (v39: async, para elegir boca abajo)
   const T = TRATO36.pend; TRATO36.pend = null;
   if (!T || T.a !== a || T.b !== b) return;
   const A = G.players[a], B = G.players[b], P = PIDE36.find(x => x.k === T.pide) || PIDE36[0];
   const cA = T.doy ? A.hand.find(c => c.uid === T.doy) : A.hand[Math.floor(gRnd() * A.hand.length)];
   let cB = T.da ? B.hand.find(c => c.uid === T.da) : null;
-  if (!cB) { const L = P.f ? B.hand.filter(P.f).sort((x, y) => _val36(x) - _val36(y)) : B.hand; cB = L.length ? (P.f ? L[0] : L[Math.floor(gRnd() * L.length)]) : null; }
+  if (!cB && P.f) { const L = B.hand.filter(P.f).sort((x, y) => _val36(x) - _val36(y)); cB = L[0] || null; }
+  if (!cB && B.hand.length && premio[a]) {   // «una al azar»: si quien la recibe es una persona, la elige boca abajo (v39)
+    let i = typeof eligeDeMano39 === 'function' ? await eligeDeMano39(b, a, '') : -1;
+    if (!(i >= 0 && i < B.hand.length)) i = Math.floor(gRnd() * B.hand.length);
+    cB = B.hand[i];
+  }
   const mueve = (de, para, c) => { const x = c && sacarDeMano(de, c.uid); if (x) G.players[para].hand.push(x); return x; };
   const daA = premio[b] ? mueve(a, b, cA) : null, daB = premio[a] ? mueve(b, a, cB) : null;
+  if (daB && !T.da && typeof revela39 === 'function') await revela39(a, daB, b);   // y ve cuál era (v39)
   TRATO36.hecho = { da: daA, recibe: daB };
   addLog(`🤝 ${pName(a)} y ${pName(b)} se cambian una carta`, 'trato');
   if (daA && daA.tipo_carta === 'corrupta') addLog(`☠️ ¡La Carta Corrupta pasa a ${pName(b)}!`, 'hab');

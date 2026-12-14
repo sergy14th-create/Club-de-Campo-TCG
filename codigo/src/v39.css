@@ -1,0 +1,27 @@
+/* ══════════════ v39 · Robar a ciegas: la mano del rival boca abajo, y la carta que se da la vuelta ══════════════ */
+#modal .ui-cards.d39{flex-wrap:nowrap;align-items:flex-end;gap:0;padding:22px 10px 30px;max-height:none;overflow:visible;}
+#modal .ui-cards.d39 .ui-card{--w:clamp(50px,calc(84vw / (var(--n) * .62 + .5)),108px);width:var(--w);margin:0 calc(var(--w) * -.19);
+  transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg));transform-origin:50% 130%;transition:transform .18s ease;}
+#modal .ui-cards.d39 .ui-card:hover,#modal .ui-cards.d39 .ui-card:focus-visible{transform:translateY(calc(var(--dy,0px) - 18px)) rotate(var(--rot,0deg)) scale(1.07);z-index:3;}
+#modal .ui-cards.d39 .ui-back{width:100%;border-radius:7%/5%;background-size:cover;background-position:center;
+  box-shadow:0 0 0 1.5px rgba(40,24,8,.8),0 6px 14px rgba(0,0,0,.45);}
+#modal .ui-cards.d39 .ui-card:hover .ui-back{box-shadow:0 0 0 2.5px var(--almagre),0 10px 18px rgba(0,0,0,.5);}
+#modal .ui-cards.d39 small{display:none;}
+
+.r39{position:fixed;inset:0;z-index:99990;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(6,4,2,0);transition:background .3s;cursor:pointer;}
+.r39.ver{background:rgba(6,4,2,.55);}
+.r39-carta{width:min(46vw,220px);aspect-ratio:512/716;perspective:1000px;opacity:0;transform:translateY(-36px) scale(.72);transition:opacity .3s,transform .4s cubic-bezier(.2,1.25,.4,1);}
+.r39.ver .r39-carta{opacity:1;transform:none;}
+.r39-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.4,.1,.2,1);}
+.r39.gira .r39-in{transform:rotateY(180deg);}
+.r39-dorso,.r39-cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:7%/5%;overflow:hidden;
+  background:#23558a center/cover no-repeat;box-shadow:0 0 0 2px rgba(255,240,200,.6),0 14px 34px rgba(0,0,0,.6);}
+.r39-cara{transform:rotateY(180deg);background:#f3e6c4;}
+.r39-cara canvas{width:100%;height:100%;display:block;}
+.r39-txt{font-family:var(--f-ui);font-size:clamp(18px,5vw,24px);letter-spacing:.02em;color:#fff3d6;text-align:center;padding:0 16px;opacity:0;transition:opacity .3s .75s;text-shadow:0 2px 6px rgba(0,0,0,.8);}
+.r39-txt b{color:#ffd98a;font-weight:400;}
+.r39.gira .r39-txt{opacity:1;}
+.r39.vuela{background:rgba(6,4,2,0);}
+.r39.vuela .r39-carta{transform:translateY(52vh) scale(.32);opacity:0;transition:transform .6s cubic-bezier(.5,0,.8,.4),opacity .5s .12s;}
+.r39.vuela .r39-txt{opacity:0;transition:opacity .25s;}
+@media (prefers-reduced-motion: reduce){.r39-in{transition:none;}.r39-carta{transition:opacity .2s;}}
