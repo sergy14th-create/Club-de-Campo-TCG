@@ -1,0 +1,19 @@
+/* ══════════════ v34 · MANTÉN PULSADA UNA CARTA PARA VERLA EN GRANDE ══════════════ */
+#zoom34{position:fixed;inset:0;z-index:290;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .18s;touch-action:none;user-select:none;-webkit-user-select:none;}
+#zoom34.ver{opacity:1;pointer-events:auto;}
+.z34-fondo{position:absolute;inset:0;background:rgba(8,6,4,.88);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
+.z34-carta{position:relative;margin:0;width:min(88vw,calc((100vh - 150px) * .715));aspect-ratio:512/716;transform:scale(.6);transition:transform .22s cubic-bezier(.2,.9,.3,1.2);}
+#zoom34.ver .z34-carta{transform:scale(1);}
+.z34-carta img{display:block;width:100%;height:100%;object-fit:contain;border-radius:4.5%;box-shadow:0 18px 50px rgba(0,0,0,.7);-webkit-user-drag:none;pointer-events:none;}
+.z34-carta.d1{animation:z34d1 .25s ease-out;} .z34-carta.d-1{animation:z34dm1 .25s ease-out;}
+@keyframes z34d1{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes z34dm1{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
+.z34-pie{position:relative;text-align:center;color:#fff4d6;font-family:var(--f-text);max-width:92vw;line-height:1.25;}
+.z34-pie b{display:block;font-family:var(--f-title,inherit);font-size:22px;font-weight:600;}
+.z34-pie small{font-size:14px;opacity:.88;}
+.z34-hint{position:relative;font-size:13px;opacity:.6;color:#fff4d6;}
+.z34-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:10px;background:rgba(255,244,214,.14);color:#fff4d6;font-size:38px;line-height:1;cursor:pointer;}
+.z34-nav.ant{left:8px;} .z34-nav.sig{right:8px;} .z34-nav[hidden]{display:none;}
+.m7-cc,.m17-c,.m14-ecc,.m14-ecarta,.s7-mini,.m7-cc img,.m17-c img,.m14-ecc img,.m14-ecarta img,.s7-mini canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;}
+.s7-mini{cursor:zoom-in;}
+.z34-tip{font-size:13px;color:var(--marfil2);opacity:.8;margin:2px 0 4px;}

@@ -2,7 +2,7 @@
 // Con conexión, siempre se pide la versión más nueva al servidor (si no ha cambiado, solo contesta «igual» y no se descarga
 // otra vez). Sin conexión, se abre la última que se guardó. v27: se salta la caché del navegador («no-cache»), así un móvil
 // que vuelve al juego no se queda con la versión de hace un rato.
-const CACHE = 'club-de-campo-v23';
+const CACHE = 'club-de-campo-v24';
 const BASICOS = ['./', 'index.html', 'cartas.js', 'manifest.webmanifest', 'iconos/icono-180.png', 'iconos/icono-192.png', 'iconos/icono-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASICOS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
