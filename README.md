@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v42 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v43 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -192,6 +192,14 @@ Balón realista en las fundas de fútbol (v42):
 - **Tu imagen en el centro, también en la de princesa:** la imagen va dentro del espejo y sigue guardándose solo en el dispositivo.
 - **Código y pruebas:** `src/v42_fundas.js`, probado por `t42_balon.py`.
 
+Evento de diciembre y 2.ª temporada (v43):
+- **La casilla:** la primera del inicio, morada, abre el evento.
+- **El combate:** 1 contra 1 contra Eli, la nueva personaje (Pizza y Posada de San Boal). Cada victoria da un sobre morado y la primera la desbloquea.
+- **El sobre morado:** trae 1 carta de las 5 primeras de la 2.ª temporada. Las tres criaturas salen igual; el hechizo, la mitad de veces, y la legendaria, un tercio.
+- **En la colección:** las cartas tienen su pestaña «2.ª temporada» y un filtro en el editor de mazos.
+- **En partida:** entran en el mazo de las partidas, con las habilidades de Super Eli, La joven del aro y Jose malo nunca muere.
+- **Código, imágenes y pruebas:** `src/v43_temporada2.js` y `src/v43.css`; las imágenes, en `codigo/assets43/`; probado por `t43_evento.py`.
+
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
 
@@ -209,9 +217,9 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v42.py                      # crea codigo/club_de_campo_v42.html
-node tools/syn.js club_de_campo_v42.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v42.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v43.py                      # crea codigo/club_de_campo_v43.html
+node tools/syn.js club_de_campo_v43.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v43.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
@@ -219,8 +227,8 @@ Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sol
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
 - **`imagenes_v29.json`**: correcciones de las fotos de las cartas (qué carta usa la foto guardada con otra clave y qué fotos se quitan porque eran de otra carta). `build_v29.py` y `build_v30.py` las aplican al construir; `t30_fotos.py` lo comprueba.
-- **`src/`**: un módulo por cada mejora (v6 a v42), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v43), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v42.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v43.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.

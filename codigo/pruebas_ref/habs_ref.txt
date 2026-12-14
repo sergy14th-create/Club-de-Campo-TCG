@@ -6,21 +6,21 @@ futuro_suegro_anula_inmunidad {"guerreraMuere": true}
 patron_inmune {"patronVivo": true, "atk": true}
 hibrido_ghost {"vsLuz": 2, "vsOscuridad": 4, "base": 3}
 beto_empate {"defensorMuere": true, "betoVivo": true}
-quebrant_x2 {"fuerza": 4}
+quebrant_x2 {"fuerza": 2}
 vidente_5 {"fuerza": 2}
 sabor_vida {"piti_en_mano": true, "defiende": "valle_gogh"}
-malote_directo {"padreEnMano": false, "fichaRobada": 0}
+malote_directo {"padreEnMano": true, "fichaRobada": 1}
 chica_fuego {"fuerza": 4, "mano": 0}
 fanso {"fansoVivo": true}
-mesuten {"vivo": true}
+mesuten {"vivo": false}
 mig_mola {"fuerzaAtacante": 7}
 regidor {"restaDefensor": 1}
 ahijado_chiste {"ahijado": 1, "muere": true}
-policia_anula {"conHab": 4, "trasPolicia": 2}
+policia_anula {"conHab": 2, "trasPolicia": 2}
 va_a_ser_que_no_ataque {"defensorVivo": true, "turnoPasa": true, "cartaGastada": true}
 toreando {"vivo": true}
 mutxamel_empate {"defMuere": true}
-osmane {"fijo": 4, "usada": true}
+osmane {"fijo": 2, "usada": true}
 guti_hulk {"nairMuere": true, "cidVivo": true}
 dupla_escudo {"protegido": true, "combate": false}
 ferfeccion {"cidDurante": 1, "cidTrasAtacar": 7}
@@ -30,9 +30,9 @@ cid {"conquistado": true, "rivalSin": true}
 mario_atom {"robo": 2}
 zurdo {"mod": 1, "escudo": 0}
 payo {"robadas": 3, "f0": 5, "f": 2}
-supernenas {"X": 9}
+supernenas {"X": 2}
 dona_najera_entrada {"oscuraMuere": true, "fuegoVive": true, "najeraUsada": true}
-barvel {"mod": 2}
+barvel {"mod": 0}
 betotub {"roba": 2}
 majquitos {"sobrevivePrimera": true, "muereSegunda": true}
 hombre_bursatil {"seQuedaObjeto": true}
