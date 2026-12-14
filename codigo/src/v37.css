@@ -1,0 +1,14 @@
+/* ══════════════ v37 · Tutorial: «Excepciones y aclaraciones» ══════════════ */
+/* fila de iconos con su pie (contra la IA, cartas que se quedan encima, lo que el juego sabe…) */
+.t37-icos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;}
+.t37-icos>div{display:flex;flex-direction:column;align-items:center;gap:6px;width:clamp(86px,24vw,120px);padding:10px 6px 8px;border:2px solid var(--tinta);border-radius:6px;background:rgba(255,250,235,.6);}
+.t37-icos span{font-size:clamp(30px,8vw,40px);line-height:1;}
+.t37-icos small{font-family:var(--f-ui);font-size:15px;line-height:1.1;text-align:center;color:var(--tinta);}
+/* uno contra uno */
+.t37-vs{display:flex;align-items:center;justify-content:center;gap:14px;}
+.t37-vs span{font-size:clamp(40px,11vw,56px);line-height:1;padding:10px;border:2px solid var(--tinta);border-radius:50%;background:rgba(255,250,235,.6);}
+.t37-vs b{font-family:var(--f-ui);font-weight:400;font-size:clamp(24px,7vw,34px);color:var(--almagre);}
+/* tres del mismo tipo → robas una */
+.t37-tres .t16-c.mini+.t16-c.mini{margin-left:-14px;}
+.t37-baraja{gap:8px;flex-wrap:nowrap;}
+.t37-baraja figcaption{white-space:nowrap;}

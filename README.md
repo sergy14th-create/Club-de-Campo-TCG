@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v36 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v37 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -143,6 +143,20 @@ Tratos con la IA, barra y menú de la partida (v36):
 - **Sobres:** «Qué puede salir» enseña también las superlegendarias, los 5 Jose (0,5 % en la carta 4 y 1,5 % en la 5).
 - **Código y pruebas:** `src/v36_trato.js` y `src/v36_mesa.js`, probados por `t36_cambios.py`.
 
+Tutorial con excepciones y aclaraciones (v37):
+- **Tema nuevo, «📌 Excepciones y aclaraciones»**, al final del tutorial, con nueve pasos:
+  - contra la IA;
+  - uno contra uno;
+  - habilidades y hechizos;
+  - cartas que se quedan encima;
+  - lo que el juego ya sabe;
+  - descartes y mano llena;
+  - tu baraja;
+  - en línea y en local;
+  - trucos de la mesa.
+- **Tratos:** la regla «no con el mismo jugador dos rondas seguidas» ya funciona así. Antes te bloqueaba con ese jugador hasta que hicieras trato con otro, y en 1 contra 1 eso quería decir para toda la partida.
+- **Código y pruebas:** `src/v37_tutorial.js` y `src/v37_tratos.js`, probados por `t37_tutorial.py`.
+
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
 
@@ -160,9 +174,9 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v36.py                      # crea codigo/club_de_campo_v36.html
-node tools/syn.js club_de_campo_v36.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v36.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v37.py                      # crea codigo/club_de_campo_v37.html
+node tools/syn.js club_de_campo_v37.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v37.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
@@ -170,8 +184,8 @@ Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sol
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
 - **`imagenes_v29.json`**: correcciones de las fotos de las cartas (qué carta usa la foto guardada con otra clave y qué fotos se quitan porque eran de otra carta). `build_v29.py` y `build_v30.py` las aplican al construir; `t30_fotos.py` lo comprueba.
-- **`src/`**: un módulo por cada mejora (v6 a v36), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v37), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v36.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v37.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.
