@@ -114,10 +114,11 @@ closeTrato = async function (ok) {
   G._flujo = true;
   for (const [x, y] of [[a, b], [b, a]]) {
     const tr = _cartasDe(x, 'traicion')[0]; if (!tr || !premio[x] || !premio[y]) continue;
-    const si = await ui.siNo({ kick: `Ataque a traición · ${shortName(x)}`, titulo: `${shortName(x)}: ¿traicionas a ${shortName(y)}?`, emoji: '🗡️', texto: 'No se llevará su parte acordada ni una ficha de trato.' });
+    const si = await conDueno(x, () => ui.siNo({ kick: `Ataque a traición · ${shortName(x)}`, titulo: `${shortName(x)}: ¿traicionas a ${shortName(y)}?`, emoji: '🗡️', texto: 'No se llevará su parte acordada ni una ficha de trato.' }));   // v36: contesta quien tiene la carta
     if (si) { sacarDeMano(x, tr.uid); aCementerio(tr); premio[y] = false; FX6.maldicion(FX6.asiento(y)); addLog(`🗡️ Ataque a traición: ${pName(x)} engaña a ${pName(y)}, que se queda sin su parte ni ficha de trato`, 'instant'); }
   }
   G._flujo = false;
+  try { if (typeof tratoCumple36 === 'function') tratoCumple36(a, b, premio); } catch (e) { }   // v36: el cambio de cartas acordado (tratos con la IA)
   if (premio[a]) G.players[a].tratos++; if (premio[b]) G.players[b].tratos++;
   G.tratoHecho = true; G.players[a].ultimoTratoWith = b;
   // tratos cerrados por cada jugador en toda la partida (Viryeñía nabad los suma todos, v23)

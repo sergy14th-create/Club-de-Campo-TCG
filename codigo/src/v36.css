@@ -1,0 +1,15 @@
+/* ══════════════ v36 · Botón de descarte, menú de la casita y superlegendarias en los sobres ══════════════ */
+/* el botón de descarte (donde estaba el ⋯): granate, y brilla cuando tienes 3 del mismo tipo */
+#ab .btn.icon.d36{--e1:#7a3a2a;--e2:#3a160c;flex:none;}
+#ab .btn.icon.d36 .ic{width:22px;height:22px;}
+#ab .btn.icon.d36.listo{box-shadow:0 0 0 2px #e8b45a,0 0 14px rgba(232,180,90,.75);animation:d36brilla 1.6s ease-in-out infinite;}
+@keyframes d36brilla{0%,100%{box-shadow:0 0 0 2px #e8b45a,0 0 8px rgba(232,180,90,.45);}50%{box-shadow:0 0 0 2px #ffd98a,0 0 18px rgba(255,210,120,.9);}}
+@media (prefers-reduced-motion: reduce){#ab .btn.icon.d36.listo{animation:none;}}
+
+/* menú de la casita: las opciones de la partida, encima de «salir» */
+.c36-ops{display:flex;flex-direction:column;gap:8px;align-items:center;margin:4px 0 14px;}
+.c36-ops .btn{min-width:min(290px,78vw);justify-content:center;}
+
+/* sobres: la fila de las superlegendarias */
+.m7-tabla tr.m36-super td{font-weight:600;}
+.m7-tabla tr.m36-super td:first-child{color:#8a3fb8;}
