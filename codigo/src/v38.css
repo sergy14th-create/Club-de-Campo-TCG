@@ -1,0 +1,49 @@
+/* ══════════════ v38 · El inicio: escudo nuevo, «CLVB DE CAMPO · EL JUEGO» y el fondo de la catedral ══════════════ */
+/* letra romana (Cinzel, licencia OFL): la del título y la del pergamino del escudo */
+@font-face{font-family:'CdC Romana';font-weight:600;font-display:block;src:url(data:font/woff2;base64,__CINZEL38_600__) format('woff2');}
+@font-face{font-family:'CdC Romana';font-weight:700;font-display:block;src:url(data:font/woff2;base64,__CINZEL38_700__) format('woff2');}
+:root{--f-romana:'CdC Romana',Georgia,'Times New Roman',serif;--fondo38-v:url(data:image/webp;base64,__FONDO38_V__);--fondo38-h:url(data:image/webp;base64,__FONDO38_H__);}
+
+/* ── el título ── */
+.t38-titulo,.t38-juego{font-family:var(--f-romana);font-weight:700;text-transform:uppercase;line-height:1;text-align:center;}
+.t38-titulo{color:#18213f;letter-spacing:.05em;text-shadow:0 1px 0 rgba(255,255,255,.28),0 0 14px rgba(210,230,255,.55),0 0 30px rgba(210,230,255,.3);}
+.t38-juego{color:#fff;letter-spacing:.045em;text-shadow:0 2px 0 rgba(10,24,60,.35),0 4px 18px rgba(4,18,52,.55);}
+
+/* ── la pantalla de carga ── */
+#loader{justify-content:flex-start;gap:0;padding:max(3.5vh,14px) 16px max(4vh,20px);overflow:hidden;
+  background:linear-gradient(180deg,rgba(6,20,52,.28) 0%,rgba(6,20,52,0) 26%,rgba(0,0,0,0) 64%,rgba(16,10,2,.62) 100%),var(--fondo38-v) center/cover no-repeat,#1b4c94;}
+#loader .ld-cab38{display:flex;flex-direction:column;align-items:center;gap:6px;}
+#loader .ld-emblema{width:clamp(150px,40vw,220px);margin-bottom:0;}
+#loader .ld-logo.t38-titulo{font-family:var(--f-romana);font-weight:700;font-size:clamp(25px,7.2vw,46px);line-height:1;letter-spacing:.05em;margin-top:6px;color:#18213f;
+  text-shadow:0 1px 0 rgba(255,255,255,.28),0 0 14px rgba(210,230,255,.55),0 0 30px rgba(210,230,255,.3);}
+#loader .ld-sub.t38-juego{font-family:var(--f-romana);font-weight:700;font-size:clamp(36px,10.4vw,66px);line-height:1;letter-spacing:.045em;margin-top:4px;color:#fff;text-transform:uppercase;
+  text-shadow:0 2px 0 rgba(10,24,60,.35),0 4px 18px rgba(4,18,52,.55);}
+#loader .ld-track{margin-top:auto;background:rgba(255,240,200,.22);box-shadow:0 1px 6px rgba(0,0,0,.4);}
+#loader #ld-txt{color:#fff3d6;text-shadow:0 1px 3px rgba(0,0,0,.8);}
+/* en horizontal: el panorama, y el escudo al lado del título, arriba en el cielo (que se vean el sol y la catedral) */
+@media (min-aspect-ratio:5/4){
+  #loader{background:linear-gradient(180deg,rgba(6,20,52,.3) 0%,rgba(6,20,52,0) 30%,rgba(0,0,0,0) 66%,rgba(16,10,2,.6) 100%),var(--fondo38-h) center 58%/cover no-repeat,#1b4c94;}
+  #loader .ld-cab38{flex-direction:row;gap:clamp(14px,2.4vw,34px);}
+  #loader .ld-emblema{width:clamp(96px,22vh,190px);}
+  #loader .ld-tit38{display:flex;flex-direction:column;align-items:flex-start;}
+  #loader .ld-logo.t38-titulo{font-size:clamp(22px,5.4vh,46px);margin-top:0;}
+  #loader .ld-sub.t38-juego{font-size:clamp(32px,8vh,68px);}
+}
+
+/* ── la cabecera del menú (portada y entrar o crear cuenta) ── */
+.m7-logo b.t38-titulo{display:block;font-family:var(--f-romana);font-weight:700;font-size:clamp(26px,7.4vw,48px);line-height:1;color:#18213f;
+  text-shadow:0 1px 0 rgba(255,255,255,.28),0 0 14px rgba(210,230,255,.55),0 0 30px rgba(210,230,255,.3);}
+.m7-logo span.t38-juego{display:block;margin-top:4px;padding:0;background:none;font-family:var(--f-romana);font-weight:700;font-size:clamp(36px,10.6vw,68px);
+  letter-spacing:.045em;line-height:1;color:#fff;text-shadow:0 2px 0 rgba(10,24,60,.35),0 4px 18px rgba(4,18,52,.55);}
+
+/* ── la portada y la de entrar: la catedral de fondo (fija, detrás de todo) ── */
+.m38-fondo{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#1b4c94;
+  background:linear-gradient(180deg,rgba(6,20,52,.3) 0%,rgba(6,20,52,0) 30%,rgba(0,0,0,0) 60%,rgba(12,8,2,.5) 100%),var(--fondo38-v) center/cover no-repeat,#1b4c94;}
+.m7-logo.m38-logo .m15-emblema{width:clamp(108px,28vw,160px);}
+@media (min-aspect-ratio:5/4){
+  .m38-fondo{background:linear-gradient(180deg,rgba(6,20,52,.3) 0%,rgba(6,20,52,0) 30%,rgba(0,0,0,0) 60%,rgba(12,8,2,.5) 100%),var(--fondo38-h) center 58%/cover no-repeat,#1b4c94;}
+  .m7-logo.m38-logo{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:clamp(14px,2.4vw,30px);}
+  .m7-logo.m38-logo .m15-emblema{grid-row:1 / span 2;width:clamp(96px,20vh,150px);margin:0;}
+  .m7-logo.m38-logo b.t38-titulo{align-self:end;text-align:left;font-size:clamp(24px,5vh,44px);}
+  .m7-logo.m38-logo span.t38-juego{align-self:start;text-align:left;font-size:clamp(34px,7.4vh,64px);}
+}
