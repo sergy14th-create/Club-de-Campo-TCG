@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v34 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v35 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -125,6 +125,14 @@ Carta Corrupta (v33): quien la tiene puede librarse de ella en su turno pagando 
 
 Ver una carta en grande (v34): en la colección, al editar un mazo, en las listas de intercambio y en el resumen del sobre, manteniendo pulsada una carta (o con el botón derecho) se abre a toda pantalla con su foto completa; en el resumen del sobre basta con tocarla. Dentro se desliza para pasar a la de al lado. La pulsación larga no mete la carta en el mazo ni abre su ficha. Está en `src/v34_zoom.js` y lo prueba `t34_zoom.py`.
 
+Cambios de mesa y mazos (v35):
+- **Los Charry Blinders:** cada turno se pregunta a quien tiene la criatura hechizada si quiere librarse dando 2 fichas Ferlaner a quien lanzó el hechizo. Funciona contra la IA y en línea.
+- **De aquí no nos mueven:** solo vale en sitios abiertos (terraza, plaza, playa, montaña, Lucky). Roba 2 cartas rojas y avisa si solo queda una o ninguna.
+- **El hechizo del rival:** cuando un rival usa un hechizo o una instantánea contra ti, la carta sale en grande.
+- **El panel del turno:** está arriba a la derecha, en lugar del recuadro del registro, y se abre al tocarlo.
+- **Mazos:** al editar un mazo, tocar una carta la mete y volver a tocarla la quita. Se aplican las reglas: 40 cartas; mínimo 20 criaturas; máximo 3 legendarias, 10 hechizos, 6 instantáneas y 8 objetos; como mucho 2 copias de cada carta.
+- **Código y pruebas:** `src/v35_mesa.js` y `src/v35_mazos.js`, probados por `t35_cambios.py`.
+
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
 
@@ -142,9 +150,9 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v34.py                      # crea codigo/club_de_campo_v34.html
-node tools/syn.js club_de_campo_v34.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v34.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v35.py                      # crea codigo/club_de_campo_v35.html
+node tools/syn.js club_de_campo_v35.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v35.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
@@ -152,8 +160,8 @@ Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sol
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
 - **`imagenes_v29.json`**: correcciones de las fotos de las cartas (qué carta usa la foto guardada con otra clave y qué fotos se quitan porque eran de otra carta). `build_v29.py` y `build_v30.py` las aplican al construir; `t30_fotos.py` lo comprueba.
-- **`src/`**: un módulo por cada mejora (v6 a v34), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v35), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v34.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v35.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.

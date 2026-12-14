@@ -91,6 +91,6 @@ const TEXTOS23 = {
   h_aqui: 'Si se está jugando la partida en un sitio abierto (una terraza, la plaza, la playa, la montaña…), podrás robar dos cartas «rojas» al azar de la baraja.',
   i_humor_neg: 'Suelta una sobrada por el chat. Si algún rival te contesta, muestra esta carta y quédate con su Elemento activo.',
   i_malha: 'Usa esta carta cuando uno de los jugadores suelte un taco por el chat. Róbale una carta.',
-  h_charry: 'Coloca esta carta sobre una criatura rival. La criatura quedará inutilizable y tampoco podrá sacar otra. En cada uno de sus turnos podrá librarse dándote dos fichas de trato.',
+  h_charry: 'Coloca esta carta sobre una criatura rival. La criatura quedará inutilizable y tampoco podrá sacar otra. En cada uno de sus turnos podrá librarse dándote dos fichas Ferlaner.',
 };
 Object.entries(TEXTOS23).forEach(([id, d]) => textoCarta23(id, d));

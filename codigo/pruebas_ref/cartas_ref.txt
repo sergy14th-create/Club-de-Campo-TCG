@@ -4,7 +4,7 @@ espero {"mia": 2, "suya": 1}
 penultima_cementerio {"mano": 2, "cemDelta": -1, "total": 0}
 juicio_final {"puestos": 0, "bancas": 0, "dups": 0}
 fantasmikos {"tratos0": 1, "tratos1": 1, "per1": false, "per0": true}
-charry {"bloq": "Los Charry Blinders: tu criatura está inutilizada", "robada": 1, "libre": true, "tratosCaster": 2}
+charry {"bloq": "Los Charry Blinders: tu criatura está inutilizada", "robada": 1, "libre": true, "pagado": 2, "cobrado": 2}
 recaida {"cidMuere": true}
 llamas {"turno": 1, "robo": 0, "robado": true}
 opio {"usable": false}

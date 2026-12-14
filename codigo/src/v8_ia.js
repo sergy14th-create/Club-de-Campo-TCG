@@ -115,7 +115,7 @@ async function _iaJugar() {
     }
   }
   if (!G.robado) { doRobar(); return; }
-  if (p.puesto && p.puesto._charry !== undefined && p.tratos >= 2 && !IA8.hechos.has('charry')) { IA8.hechos.add('charry'); await librarseCharry(); return; }
+  if (p.puesto && p.puesto._charry !== undefined && (p.ferlaner || 0) >= 2 && !IA8.hechos.has('charry')) { IA8.hechos.add('charry'); await librarseCharry(); return; }
   if (G.patata && G.patata.pid === pid && !IA8.hechos.has('patata') && IA8.rnd() < 0.7) { IA8.hechos.add('patata'); await pasarPatata(); return; }
   const max = G.phase >= 3 ? 2 : 1;
   if (G.hechizoCount < max && !IA8.hechos.has('h' + G.hechizoCount) && IA8.rnd() < (G.dificultad === 'facil' ? 0.3 : 0.6)) {

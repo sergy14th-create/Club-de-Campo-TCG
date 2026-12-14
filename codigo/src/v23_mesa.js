@@ -110,18 +110,19 @@ estadosDe = (o => function (pid) {
 })(estadosDe);
 window.estadosDe = estadosDe;
 
-// ── 5) Los Charry Blinders: en cada turno suyo, el afectado decide si paga las 2 fichas de trato para librarse ──
+// ── 5) Los Charry Blinders: en cada turno suyo, el afectado decide si paga 2 fichas Ferlaner para librarse (v35; antes, de trato).
+//    Se le pregunta a quien juega en persona, también al invitado en su móvil; la IA decide en su turno ──
 nextTurn = (o => function () {
   const r = o.apply(this, arguments);
   try {
     const pid = G.turn, p = G.players && G.players[pid], c = p && p.puesto;
-    if (c && c._charry !== undefined && c._charry && !G.finished && !(G.modo === 'ia' && pid !== G.humano)) {   // la IA decide en su turno
+    if (c && c._charry !== undefined && c._charry && !G.finished && RT23.persona(pid)) {
       const de = c._charry.de;
-      if ((p.tratos || 0) < 2) addLog(`🎩 Los Charry Blinders: ${pName(pid)} no tiene 2 fichas de trato para librarse`, 'hab');
+      if ((p.ferlaner || 0) < 2) addLog(`🎩 Los Charry Blinders: ${pName(pid)} no tiene 2 fichas Ferlaner para librarse`, 'hab');
       else { G._flujo = true; setTimeout(async () => {
         if (G.turn !== pid || !G.players[pid].puesto || G.players[pid].puesto._charry === undefined) { G._flujo = false; return; }
         let si = false;
-        try { si = await conDueno(pid, () => ui.siNo({ kick: 'Los Charry Blinders', titulo: `${shortName(pid)}: ¿le das 2 fichas de trato a ${shortName(de)} para librarte?`, emoji: '🎩', texto: `Tu criatura está inutilizada. Tienes ${G.players[pid].tratos} fichas de trato. Si dices que no, te lo volverá a preguntar en tu próximo turno.`, si: 'Sí, se las doy', no: 'No' })); }
+        try { si = await conDueno(pid, () => ui.siNo({ kick: 'Los Charry Blinders', titulo: `${shortName(pid)}: ¿le das 2 fichas Ferlaner a ${shortName(de)} para librarte?`, emoji: '🎩', texto: `Tu criatura está inutilizada por Los Charry Blinders. Tienes ${G.players[pid].ferlaner} fichas Ferlaner. Si dices que no, tu criatura sigue inutilizada y te lo volverá a preguntar en tu próximo turno.`, si: 'Sí, se las doy', no: 'No' })); }
         finally { G._flujo = false; }
         if (si && G.turn === pid) await librarseCharry(); else { addLog(`🎩 ${pName(pid)} sigue con Los Charry Blinders`, 'hab'); render(); }
       }, 0); }

@@ -130,10 +130,10 @@ window.closeTrato = closeTrato;
 // ── Estados que se quitan desde la barra de acciones ──
 async function librarseCharry() {
   const pid = G.turn, c = G.players[pid].puesto; if (!c || c._charry === undefined) return;
-  const de = c._charry.de; if ((G.players[pid].tratos || 0) < 2) { addLog('🎩 Necesitas 2 fichas de trato para librarte'); return; }
-  G.players[pid].tratos -= 2; G.players[de].tratos += 2; delete c._charry;
+  const de = c._charry.de; if ((G.players[pid].ferlaner || 0) < 2) { addLog('🎩 Necesitas 2 fichas Ferlaner para librarte'); return; }
+  G.players[pid].ferlaner -= 2; if (G.players[de]) G.players[de].ferlaner = (G.players[de].ferlaner || 0) + 2; delete c._charry;   // v35: 2 fichas Ferlaner (antes, de trato)
   const h = (G.players[pid].hechizosActivos || []).find(x => x.effect === 'charry_blinders'); if (h) { G.players[pid].hechizosActivos.splice(G.players[pid].hechizosActivos.indexOf(h), 1); aCementerio(h); }
-  FX6.sagrado(FX6.puesto(pid)); addLog(`🎩 ${pName(pid)} se libra de Los Charry Blinders pagando 2 fichas de trato a ${pName(de)}`, 'hab'); render();
+  FX6.sagrado(FX6.puesto(pid)); addLog(`🎩 ${pName(pid)} se libra de Los Charry Blinders pagando 2 fichas Ferlaner a ${pName(de)}`, 'hab'); render(); try { compruebaMeta24(); } catch (e) { }
 }
 async function librarseRecaida() {
   const pid = G.turn, p = G.players[pid], c = p.puesto; if (!c || !c._recaida) return;
@@ -190,7 +190,7 @@ function v6Acciones(cp) {
   }
   const sel = selUID ? cp.hand.find(x => x.uid === selUID) : null;
   if (sel && sel.tipo_carta === 'instantanea') b += B('u', 'spell', '<span class="l-long">Usar instantánea</span><span class="l-short">Usar</span>', `jugarInstantanea(${pid},'${sel.uid}')`);
-  if (c && c._charry !== undefined) b += B('w', '', '🎩 Librarse (2 tratos)', 'librarseCharry()', (cp.tratos || 0) < 2, 'Los Charry Blinders: paga 2 fichas de trato para librarte');
+  if (c && c._charry !== undefined) b += B('w', '', '🎩 Librarse (2 Ferlaner)', 'librarseCharry()', (cp.ferlaner || 0) < 2, 'Los Charry Blinders: paga 2 fichas Ferlaner para librarte');
   if (c && c._recaida) b += B('w', '', '🔥 Librarse de Recaída', 'librarseRecaida()', false, 'Sacrifica un Personaje, Lugar o Elemento');
   if (G.patata && G.patata.pid === pid) b += B('w', '', '🥔 Rular la patata', 'pasarPatata()');
   return b;

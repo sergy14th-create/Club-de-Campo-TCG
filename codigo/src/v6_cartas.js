@@ -137,7 +137,7 @@ const EF = {
     const o = await _objetivo(pid, card, 'hechizo', { titulo: '¿Sobre qué criatura rival pones Los Charry Blinders?', opciones: conCriatura(rivalesDe(pid)) }); if (!o) return;
     const [yo, el] = o, p = G.players[el]; if (!p.puesto) return;
     p.puesto._charry = { de: yo }; (p.hechizosActivos = p.hechizosActivos || []).push(card); FX6.maldicion(FX6.puesto(el));
-    addLog(`🎩 Los Charry Blinders: la criatura de ${pName(el)} queda inutilizada. Para librarse, 2 fichas de trato para ${pName(yo)}`, 'hab'); return 'queda';
+    addLog(`🎩 Los Charry Blinders: la criatura de ${pName(el)} queda inutilizada. Para librarse, 2 fichas Ferlaner para ${pName(yo)}`, 'hab'); return 'queda';
   },
   recaida: async (pid, card) => {
     const o = await _objetivo(pid, card, 'hechizo', { titulo: '¿Sobre qué criatura rival pones Recaída?', opciones: conCriatura(rivalesDe(pid)) }); if (!o) return;

@@ -1,0 +1,59 @@
+/* ══════════════ v35 · EL HECHIZO DEL RIVAL, EL PANEL DEL TURNO Y LAS REGLAS DEL MAZO ══════════════ */
+/* el recuadro pequeño del registro se quita: su sitio lo ocupa el panel del turno */
+#log{display:none !important;}
+#ia18.on{pointer-events:auto;cursor:pointer;}
+#ia18 .ia18-cab small{font-style:normal;font-size:11px;opacity:.75;}
+#ia18 ol{max-height:96px;overflow:hidden;}
+#ia18.abierto ol{max-height:46vh;overflow-y:auto;}
+#ia18 li.sep{color:var(--laton-hi);font-size:12px;padding-left:0;margin-top:4px;border-bottom:1px solid rgba(201,154,62,.3);}
+#ia18 li.sep::before{content:'';}
+#ia18:not(.abierto) li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}   /* compacto: una línea por entrada */
+@media (max-aspect-ratio: 5/6), (max-width: 620px){
+  /* móvil en vertical: arriba a la derecha, al lado de los rivales, del tamaño del recuadro que había */
+  #ia18{top:100px;right:8px;left:auto;bottom:auto;width:calc(46vw - 6px);transform:translateY(-6px);border-radius:4px;}
+  #ia18.on{transform:none;}
+  #ia18 .ia18-cab{font-size:14px;padding:4px 8px 3px;gap:6px;}
+  #ia18 .ia18-cab i{width:8px;height:8px;}
+  #ia18 .ia18-cab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  #ia18 ol{padding:3px 8px 5px;max-height:86px;}
+  #ia18 li{font-size:11.5px;line-height:1.25;padding:2px 0 2px 13px;}
+  #ia18 li::before{left:1px;top:1px;}
+  #ia18 li.ult{font-size:12px;}
+  #ia18 ol li:not(:nth-last-child(-n+3)){display:none;}
+  #ia18.abierto{width:calc(100vw - 16px);z-index:31;}
+  #ia18.abierto ol li{display:list-item;}
+  #ia18.abierto ol{max-height:52vh;}
+  body.ci24 #ia18:not(.abierto){opacity:0;pointer-events:none;}
+}
+@media (max-height: 520px) and (min-aspect-ratio: 5/6){
+  /* móvil en horizontal: también arriba a la derecha */
+  #ia18{top:54px;right:8px;width:min(280px,32vw);}
+  #ia18 .ia18-cab{font-size:14px;padding:4px 8px 3px;}
+  #ia18 li{font-size:11.5px;padding:2px 0 2px 13px;}
+  #ia18 ol{max-height:70px;}
+  #ia18 ol li:not(:nth-last-child(-n+3)){display:none;}
+  #ia18.abierto ol li{display:list-item;}
+  #ia18.abierto ol{max-height:62vh;}
+}
+
+/* el hechizo que un rival usa contra ti, delante de la pantalla */
+#rival35{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
+#rival35.ver{opacity:1;pointer-events:auto;}
+.r35-fondo{position:absolute;inset:0;background:rgba(10,4,4,.82);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
+.r35-caja{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px;max-width:94vw;transform:scale(.7) translateY(30px);transition:transform .3s cubic-bezier(.2,.9,.3,1.25);}
+#rival35.ver .r35-caja{transform:none;}
+.r35-kick{font-family:var(--f-ui);font-size:20px;color:#fff4d6;text-align:center;padding:6px 14px;border-radius:999px;background:rgba(150,30,30,.85);box-shadow:0 0 0 2px var(--pc),0 6px 18px rgba(0,0,0,.5);}
+.r35-carta{width:min(78vw,calc((100vh - 230px) * .715));aspect-ratio:512/716;object-fit:contain;border-radius:4.5%;box-shadow:0 0 0 3px rgba(255,90,70,.55),0 18px 50px rgba(0,0,0,.75);animation:r35brillo 1.6s ease-in-out infinite alternate;}
+@keyframes r35brillo{from{box-shadow:0 0 0 3px rgba(255,90,70,.45),0 18px 50px rgba(0,0,0,.75);}to{box-shadow:0 0 0 3px rgba(255,120,90,.9),0 0 28px rgba(255,80,60,.55),0 18px 50px rgba(0,0,0,.75);}}
+.r35-nom{font-family:var(--f-display,inherit);font-size:24px;color:#fff4d6;text-align:center;}
+.r35-ok{min-width:160px;}
+
+/* las cuentas del mazo según las reglas */
+.m35-reglas{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px;font-family:var(--f-text);font-size:13px;}
+.m35-reglas span{padding:3px 9px;border-radius:999px;background:rgba(255,244,214,.08);border:1px solid rgba(201,154,62,.35);color:var(--marfil2);white-space:nowrap;}
+.m35-reglas span b{color:var(--marfil);font-weight:700;}
+.m35-reglas span.ok{border-color:rgba(127,224,138,.7);} .m35-reglas span.ok b{color:#7fe08a;}
+.m35-reglas span.falta b{color:#f0c060;}
+.m35-reglas span.lleno{border-color:rgba(240,192,96,.7);}
+.m35-reglas span.mal{border-color:#e06060;background:rgba(224,96,96,.15);} .m35-reglas span.mal b{color:#ff8a8a;}
+.m35-info{font:inherit;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--laton-lo);background:transparent;color:var(--laton-hi);cursor:pointer;}
