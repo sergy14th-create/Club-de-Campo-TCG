@@ -82,6 +82,20 @@ Rediseño de las pantallas del menú a partir de las imágenes de referencia. So
   - en los carteles, el antetítulo va en cinta.
 - **Modo ahorro** (Ajustes → gráficos): quita las sombras del pergamino.
 
+## Más junto en el móvil (arreglo del mismo día)
+- **La portada entera se ve de un vistazo en un móvil normal (360 px de ancho)** sin bajar, salvo el modo prueba.
+  - Menos espacio entre bloques y alrededor de las cintas JUGAR y TU CLUB.
+  - Escudo y título algo más pequeños.
+  - Las tarjetas grandes y las casillas, más bajas.
+- **Evento de diciembre y Cómo se juega,** más estrechos (unos 50 px de alto cada uno).
+- **Cómo se juega:** «13 de 15 temas» y su barra quedan siempre dentro del recuadro. Si el aviso de tema nuevo no cabe, se corta con puntos suspensivos.
+- **La cabecera vuelve a caber en una fila:** «en línea», tu perfil, ClubCamperas y el engranaje de Ajustes. Si no hay sitio, se recorta el nombre, no los botones.
+- **Mi perfil y las demás páginas, más juntas en el móvil:** medallón más pequeño, menos relleno en los recuadros y botones algo más bajos.
+- **`t49_menu49.py` lo comprueba** en un móvil de 360 x 703 con «12 en línea», 1.250 ClubCamperas y el aviso de tema nuevo:
+  - la cabecera en una fila y dentro de la pantalla;
+  - los temas dentro de su recuadro;
+  - la última casilla, Premios, dentro de la pantalla sin bajar.
+
 ## Pruebas
 - **`t49_menu49.py`:**
   - la portada en el móvil: el orden, el escudo al lado del título, la letra cargada, el marco, los iconos, el tutorial con su barra, las mesas, los avisos y el abanico;

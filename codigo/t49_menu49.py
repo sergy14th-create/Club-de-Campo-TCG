@@ -121,6 +121,20 @@ with sync_playwright() as p:
         if not d['ancho'] or d['fuera'] or d['cintas']: fuera[pg] = d
     P.evaluate("()=>{ M7.pila=['inicio']; M7.ir('inicio'); }"); P.wait_for_timeout(300); P.screenshot(path='/tmp/v49/t_inicio360.png')
     res['movil_pequeno'] = {'ok': not fuera, 'fuera': fuera}; muestra('movil_pequeno')
+    # la portada entera de un vistazo en un móvil de 360 x 703 (como el de Ser), con «en línea», perfil, ClubCamperas y ajustes
+    # en la misma fila, y «13 de 15 temas» dentro de su recuadro aunque haya tema nuevo
+    P.set_viewport_size({'width': 360, 'height': 703}); P.wait_for_timeout(200)
+    P.evaluate("""()=>{ const E=_t16Estado(); E.hecho=E.hecho||{}; E.visto=E.visto||{}; TUTO16.slice(0,13).forEach(x=>{E.hecho[x.id]=true; E.visto[x.id]=true;}); E.completo=true; delete E.visto.aclaraciones; delete E.hecho.aclaraciones;
+      COL.puntos=1250; closePoster(); M7.pila=['inicio']; M7.pinta(); document.querySelector('#menu7 .m7-head').insertAdjacentHTML('afterbegin', '<button class="m24-el on"><i></i><span><b>12</b> en línea</span></button>'); }""")
+    P.wait_for_timeout(400); P.screenshot(path='/tmp/v49/t_inicio_vistazo.png')
+    vi = P.evaluate("""()=>{ const m=document.getElementById('menu7'), W=innerWidth, H=innerHeight, r=e=>e.getBoundingClientRect();
+      const cab=[...m.querySelectorAll('.m7-head > *')].map(x=>{ const q=r(x); return [x.className.split(' ')[0], Math.round(q.left), Math.round(q.right), Math.round(q.top)]; });
+      const tu=r(m.querySelector('.m49-tuto')), em=r(m.querySelector('.m49-tuto em')), ba=r(m.querySelector('.m49-tuto .m49-barra'));
+      return { cab, dentro: cab.every(c=>c[1] >= 0 && c[2] <= W), unaFila: Math.max(...cab.map(c=>c[3])) - Math.min(...cab.map(c=>c[3])) < 12,
+        temas: m.querySelector('.m49-tuto em').textContent, temasDentro: em.left >= tu.left && em.right <= tu.right - 4 && ba.right <= tu.right - 4,
+        nota: m.querySelector('.m49-tuto small').textContent, abajo: Math.round(r(m.querySelector('.m49-pr')).bottom), alto: H, evento: Math.round(r(m.querySelector('.m49-evento')).height), tuto: Math.round(tu.height) }; }""")
+    res['portada_de_un_vistazo'] = {'ok': vi['dentro'] and vi['unaFila'] and len(vi['cab']) == 4 and vi['temasDentro'] and vi['temas'].startswith('13 de') and 'Tema nuevo' in vi['nota']
+                                    and vi['abajo'] <= vi['alto'] and vi['evento'] <= 56 and vi['tuto'] <= 56, **vi}; muestra('portada_de_un_vistazo')
 
     # ── 6) Los carteles de la partida (fuera del menú) siguen como estaban ──
     P.set_viewport_size({'width': 412, 'height': 860})

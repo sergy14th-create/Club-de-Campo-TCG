@@ -2247,11 +2247,11 @@ body.m49-ahorro #menu7 .m7-sec,body.m49-ahorro #menu7 .m49-tiles .m7-tile,body.m
 #menu7 .m49-tiles .m7-tile.t16-tile.m49-tuto{grid-column:1/-1;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap;gap:12px;min-height:0!important;padding:12px 16px;}
 #menu7 .m49-tiles .m49-tuto .m49-ico{font-size:46px;}
 #menu7 .m49-tiles .m49-tuto .m49-ico .i49{width:1.15em;}
-#menu7 .m49-tiles .m49-tuto .m49-tt{display:flex;flex-direction:column;min-width:0;flex:0 1 auto;}
+#menu7 .m49-tiles .m49-tuto .m49-tt{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;}
 #menu7 .m49-tiles .m7-tile.m49-tuto .m49-tt b{font-size:clamp(20px,5.8vw,25px);white-space:nowrap;}
-#menu7 .m49-tiles .m7-tile.m49-tuto .m49-tt small{flex:none!important;margin:1px 0 0!important;font-size:13.5px;}
+#menu7 .m49-tiles .m7-tile.m49-tuto .m49-tt small{flex:none!important;margin:1px 0 0!important;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
 #menu7 .m49-tiles .m7-tile.m49-tuto.sin-nota .m49-tt small{display:none;}
-#menu7 .m49-tiles .m49-tuto .m49-tprog{flex:1;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding-left:14px;border-left:1px solid rgba(160,118,50,.55);min-width:0;}
+#menu7 .m49-tiles .m49-tuto .m49-tprog{flex:none;width:clamp(84px,24vw,180px);box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding-left:14px;border-left:1px solid rgba(160,118,50,.55);min-width:0;}
 #menu7 .m49-tiles .m49-tuto .m49-tprog em{font-style:italic;font-size:14.5px;color:var(--t49b);text-align:center;white-space:nowrap;}
 .m49-barra{display:block;height:9px;border-radius:9px;background:linear-gradient(#e9d7b0,#f7ecd2);border:1px solid #b48a45;box-shadow:inset 0 1px 2px rgba(80,50,10,.3);overflow:hidden;font-style:normal;}
 .m49-barra > i{display:block;height:100%;min-width:6px;border-radius:9px;background:linear-gradient(#c24133,#7d1b14);box-shadow:inset 0 1px 0 rgba(255,200,180,.45);}
@@ -2541,6 +2541,93 @@ body.m7-on #modal .m49-capya{font-size:14.5px;margin:0 0 6px;}
 }
 @media (min-width:720px){ #menu7 .m9-escs .m8-esc{aspect-ratio:1.55;} }
 body.m7-on #modal .m48-op b{font-family:var(--f49);font-weight:700;font-size:20px;}
+
+/* ══ v49 · más junto en el móvil: la portada entera de un vistazo y la cabecera sin salirse ══ */
+/* la cabecera (en línea, tu perfil, ClubCamperas y ajustes) cabe siempre en una fila: el nombre se recorta si hace falta */
+#menu7 .m7-head{gap:5px;flex-wrap:nowrap;}
+#menu7 .m7-head > *{flex:none;}
+#menu7 .m7-head .m24-el{font-family:var(--f49);font-weight:600;font-size:13.5px;padding:4px 9px 3px 8px;gap:5px;border-width:1.5px;}
+#menu7 .m7-head .m24-el i{width:9px;height:9px;}
+#menu7 .m7-head .m8-perfil{flex:0 1 auto;min-width:0;max-width:none;padding:2px 9px 2px 2px;gap:5px;}
+#menu7 .m7-head .m8-perfil .m8-av{width:30px;height:30px;}
+#menu7 .m7-head .m8-perfil b{font-size:14.5px;line-height:1.1;}
+#menu7 .m7-head .m8-perfil small{font-size:11.5px;line-height:1.1;}
+#menu7 .m7-head .m7-pts{margin-left:auto;font-size:17px;padding:3px 9px 2px 6px;gap:3px;}
+#menu7 .m7-head .m9-gear{width:34px;height:34px;margin-left:0;}
+@media (max-width:600px){
+  #menu7 .m7-home{padding:8px 10px 24px;}
+  #menu7 .m7-logo.m38-logo{margin:8px 0 8px;column-gap:10px;}
+  #menu7 .m7-logo.m38-logo .m15-emblema{width:clamp(56px,18vw,110px);}
+  #menu7 .m7-logo.m38-logo b.t38-titulo{font-size:clamp(15px,5vw,30px);}
+  #menu7 .m7-logo.m38-logo span.t38-juego{font-size:clamp(28px,9.6vw,58px);margin-top:1px;}
+  #menu7 .m49-tiles{gap:8px;}
+  #menu7 .m49-tiles .m7-tile{border-image:var(--marco49) 32 fill / 16px stretch;}
+  #menu7 .m49-tiles > .c49-linea{margin:0;}
+  #menu7 .m49-tiles > .c49-linea .c49{font-size:12px;padding:5px 10px 4px;}
+  /* evento: una sola línea de explicación */
+  #menu7 .m49-tiles .m7-tile.m49-evento{padding:6px 12px;column-gap:10px;}
+  #menu7 .m49-tiles .m7-tile.m49-evento .m49-ico{font-size:24px;padding-right:10px;}
+  #menu7 .m49-tiles .m7-tile.m49-evento b{font-size:17px;}
+  #menu7 .m49-tiles .m7-tile.m49-evento small{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  /* cómo se juega: más bajo, y los temas siempre dentro del recuadro */
+  #menu7 .m49-tiles .m7-tile.t16-tile.m49-tuto{padding:7px 12px;gap:10px;}
+  #menu7 .m49-tiles .m49-tuto .m49-ico{font-size:30px;}
+  #menu7 .m49-tiles .m7-tile.m49-tuto .m49-tt b{font-size:17.5px;}
+  #menu7 .m49-tiles .m7-tile.m49-tuto .m49-tt small{font-size:12px;}
+  #menu7 .m49-tiles .m49-tuto .m49-tprog{width:84px;padding-left:10px;gap:4px;}
+  #menu7 .m49-tiles .m49-tuto .m49-tprog em{font-size:12.5px;}
+  #menu7 .m49-tuto .m49-barra{height:7px;}
+  /* las dos grandes, más bajas */
+  #menu7 .m49-tiles .m7-tile.m49-juego{padding:16px 8px 9px;}
+  #menu7 .m49-mesa{width:76%;aspect-ratio:2.5;}
+  #menu7 .m49-mesa img{width:30%;bottom:20%;}
+  #menu7 .m49-tiles .m7-tile.m49-juego b{font-size:clamp(17px,5.4vw,26px);margin-top:4px;}
+  #menu7 .m49-orla{margin:3px auto 1px;height:7px;}
+  #menu7 .m49-tiles .m7-tile.m49-juego small{font-size:12px;line-height:1.2;}
+  /* tu club: casillas más bajas */
+  #menu7 .m49-tiles .m7-tile.m49-club{padding:8px;gap:8px;min-height:0;}
+  #menu7 .m49-club .m49-ilus{width:34px;font-size:34px;}
+  #menu7 .m49-sobre .s7-sobre.mini{width:36px;height:54px;}
+  #menu7 .m49-abanico{height:44px;}
+  #menu7 .m49-abanico img{width:62%;}
+  #menu7 .m49-tiles .m7-tile.m49-club b{font-size:15.5px;}
+  #menu7 .m49-tiles .m7-tile.m49-club small{font-size:12px;-webkit-line-clamp:2;}
+  #menu7 .m49-tiles .m7-badge{min-width:24px;height:24px;font-size:14px;line-height:21px;top:-7px;right:-5px;}
+  #menu7 .m7-continuar{margin-bottom:8px;padding:8px 12px;font-size:17px;}
+  #menu7 .m7-prueba{margin-top:14px;padding:6px 12px;}
+  /* el resto de páginas, algo más juntas */
+  #menu7 .m7-body{padding:10px 10px 36px;}
+  #menu7 .m7-top{padding:7px 10px 6px;}
+  #menu7 .m7-top h1{font-size:clamp(18px,5.4vw,23px);}
+  #menu7 .m7-atras{width:36px;height:36px;font-size:28px;line-height:30px;}
+  #menu7 .m7-top .m7-pts{font-size:17px;padding:3px 10px 2px 8px;}
+  #menu7 .m7-sec,#menu7 .m49-marco{padding:16px 14px 14px;margin-bottom:16px;border-image:var(--marco49) 32 fill / 18px stretch;}
+  #menu7 .m7-sec.m49-concinta{margin-top:24px;padding-top:22px;}
+  #menu7 .m7-body > .m7-sec:first-child.m49-concinta{margin-top:16px;}
+  #menu7 .m7-sec > h2.c49{margin:-38px auto 10px;font-size:12.5px;padding:6px 10px 5px;}
+  #menu7 .m7-sec > h2.c49.c49-mediana{font-size:11.5px;}
+  #menu7 .m7-p{font-size:15.5px;}
+  #menu7 .btn{font-size:16.5px;min-height:38px;padding:7px 14px 6px;}
+  #menu7 .btn.big{font-size:18.5px;min-height:44px;padding:9px 20px 8px;}
+  #menu7 .btn.sm{font-size:14.5px;min-height:32px;padding:5px 10px 4px;}
+  #menu7 select,#menu7 input:not([type=checkbox]):not([type=radio]):not([type=range]){font-size:16px;min-height:38px;padding:5px 9px;}
+  /* mi perfil: el medallón más pequeño y todo más junto */
+  #menu7 .m8-perfilsec{gap:10px;}
+  #menu7 .m49-perfmed{padding-right:10px;gap:6px;}
+  #menu7 .m49-perfmed .m49-medalla{width:88px;height:88px;}
+  #menu7 .m49-medalla .av .m8-av{font-size:28px;}
+  #menu7 .m8-perfilsec .m8-lbl{font-size:14.5px;}
+  #menu7 .m8-perfilsec .m8-lbl input{font-size:17px;min-height:36px;}
+  #menu7 .m8-perfilsec small{font-size:12.5px;margin:4px 0;}
+  #menu7 .m10-tcuenta{font-size:15px;margin-top:2px;}
+  #menu7 .m8-perfilsec > div > b{font-size:20px;}
+  .m49-g{width:38px;height:38px;}
+  .m49-gfila{gap:10px;}
+  .m49-gfila .m7-p{padding-left:10px;font-size:14.5px;}
+  #menu7 .m8-form{gap:7px;}
+  #menu7 .m8-form label{font-size:15px;}
+  #menu7 .m49-salida{padding:12px 14px;gap:10px;}
+}
 </style>
 </head>
 <body>
