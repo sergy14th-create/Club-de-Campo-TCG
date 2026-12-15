@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v46 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v47 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -219,6 +219,19 @@ Cartas en grande, Super Eli y Jose malo nuevos y el minijuego de las pizzas (v46
 - **Super Eli, «Hay que sonreír»:** al atacar con ella, 10 segundos para darle pizzas a tu cara deslizando el dedo hacia arriba. Si sonríe más que la del rival, +2 al ataque. Se juega contra la IA, entre dos en el mismo móvil y en línea, cada uno en su móvil.
 - **Código y pruebas:** `src/v46_sonrisas.js` y `src/v46.css`, probados por `t46_sonrisas.py` y `t46_sonrisa_red.py`.
 
+Cada escenario suena a su sitio (v47):
+- **Menús:** la guitarra de siempre, también en la terraza del Club.
+- **En partida, el sonido de cada sitio, sintetizado en el juego (sin archivos de audio):**
+  - **Bar:** bossa de fondo, charla, vasos, cafetera y caja.
+  - **Montaña:** viento, árboles, pájaros, cuco y grillos.
+  - **Casa rural:** guitarra folk, chimenea, charla, futbolín, dados y cartas.
+  - **Cervecería alemana:** polka, jaleo, jarras, palmas y ovaciones.
+  - **Playa:** olas, viento, arena y gaviotas.
+  - **Plaza Mayor:** una tuna con aplausos, gente, palomas y campanas.
+  - **Bar Lucky:** rock y el ambiente de la calle.
+- **Vista previa:** en «Ver en 3D» de Premios se oye el escenario.
+- **Código y pruebas:** `src/v47_escenas.inc.js` (el motor, dentro de `sfx`) y `src/v47_sonidos.js` (qué suena en cada momento), probados por `t47_sonidos.py`, que graba lo que sale por los altavoces.
+
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
 
@@ -236,9 +249,9 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v46.py                      # crea codigo/club_de_campo_v46.html
-node tools/syn.js club_de_campo_v46.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v46.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v47.py                      # crea codigo/club_de_campo_v47.html
+node tools/syn.js club_de_campo_v47.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v47.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
@@ -246,8 +259,8 @@ Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sol
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
 - **`imagenes_v29.json`**: correcciones de las fotos de las cartas (qué carta usa la foto guardada con otra clave y qué fotos se quitan porque eran de otra carta). `build_v29.py` y `build_v30.py` las aplican al construir; `t30_fotos.py` lo comprueba.
-- **`src/`**: un módulo por cada mejora (v6 a v46), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v47), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v46.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v47.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.
