@@ -1,0 +1,27 @@
+/* ══════════════ v46 · CARTAS EN GRANDE AL TOCARLAS Y EL MINIJUEGO DE SUPER ELI ══════════════ */
+/* colección: los Personajes y las cartas del evento también se abren en grande (sin el menú del navegador) */
+.m8-per,.m8-per img,.e43-c,.e43-c img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;}
+.m8-per:not(.no),.e43-c.mia,.m7-cc:not(.no){cursor:zoom-in;}
+.z34-nav.z46-int{position:relative;top:auto;left:auto;right:auto;transform:none;display:block;width:auto;height:auto;margin:10px auto 0;padding:8px 18px;
+  font-size:16px;font-family:var(--f-text);border-radius:22px;background:rgba(255,244,214,.18);box-shadow:inset 0 0 0 1px rgba(255,244,214,.35);}
+
+/* «Hay que sonreír»: dos caras frente a frente, pizzas al vuelo */
+.rt23-sonrisa{background:radial-gradient(ellipse at 50% 30%,rgba(92,38,18,.97),rgba(14,6,3,.99) 70%);}
+.rt23-sonrisa .rt23-centro{top:64%;}
+.rt23-sonrisa .rt23-cuenta{font-size:clamp(54px,13vw,120px);}
+.s46-lado{position:absolute;width:50%;display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;z-index:2;text-align:center;}
+.s46-lado.l0{left:0;} .s46-lado.l1{right:0;}
+.s46-lado b{font-family:var(--f-ui);font-weight:400;font-size:clamp(19px,4.2vw,30px);color:var(--pc);text-shadow:0 2px 0 #000,0 0 12px rgba(0,0,0,.8);line-height:1.05;}
+.s46-lado small{font-size:12.5px;opacity:.85;}
+.s46-lado em{font-style:normal;font-family:var(--f-ui);font-size:clamp(22px,5vw,36px);color:#fff3c8;text-shadow:0 2px 0 #000;margin-top:2px;}
+/* el veredicto */
+.s46-v .rt23-res{background:transparent;}
+.s46-ver{max-width:min(520px,94vw);}
+.s46-caras{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0 6px;}
+.s46-caras figure{margin:0;display:flex;flex-direction:column;align-items:center;opacity:.78;transform:scale(.92);transition:transform .3s;}
+.s46-caras figure.gana{opacity:1;transform:scale(1.04);}
+.s46-caras canvas{width:min(150px,34vw);height:min(150px,34vw);}
+.s46-caras figcaption{display:flex;flex-direction:column;align-items:center;line-height:1.15;}
+.s46-caras figcaption b{font-size:17px;}
+.s46-caras figcaption span{font-family:var(--f-ui);font-size:20px;color:#5a3410;}
+.s46-vs{font-family:var(--f-display);font-size:26px;color:#8a6420;}
