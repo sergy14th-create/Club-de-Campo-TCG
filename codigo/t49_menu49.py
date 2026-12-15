@@ -135,6 +135,19 @@ with sync_playwright() as p:
         nota: m.querySelector('.m49-tuto small').textContent, abajo: Math.round(r(m.querySelector('.m49-pr')).bottom), alto: H, evento: Math.round(r(m.querySelector('.m49-evento')).height), tuto: Math.round(tu.height) }; }""")
     res['portada_de_un_vistazo'] = {'ok': vi['dentro'] and vi['unaFila'] and len(vi['cab']) == 4 and vi['temasDentro'] and vi['temas'].startswith('13 de') and 'Tema nuevo' in vi['nota']
                                     and vi['abajo'] <= vi['alto'] and vi['evento'] <= 56 and vi['tuto'] <= 56, **vi}; muestra('portada_de_un_vistazo')
+    # en una pantalla más alta, la portada la llena: sin hueco debajo del modo prueba y con aire entre el título y el evento
+    P.set_viewport_size({'width': 360, 'height': 780}); P.wait_for_timeout(300)
+    ll = P.evaluate("""()=>{ const m=document.getElementById('menu7'), r=s=>m.querySelector(s).getBoundingClientRect();
+      return { prueba: Math.round(r('.m7-prueba').bottom), alto: innerHeight, scroll: m.scrollHeight, aire: Math.round(r('.m49-evento').top - r('.t38-juego').bottom), arriba: Math.round(r('.m15-emblema').top - r('.m7-head').bottom) }; }""")
+    res['portada_llena'] = {'ok': ll['scroll'] <= ll['alto'] + 1 and ll['prueba'] >= ll['alto'] - 30 and ll['aire'] >= 20 and ll['arriba'] >= 10, **ll}; muestra('portada_llena')
+    # premios: más casillas de un vistazo en el móvil
+    pv = {}
+    for t in ['avatar', 'funda', 'ficha', 'moneda']:
+        P.set_viewport_size({'width': 360, 'height': 703})
+        P.evaluate(f"()=>{{ M7.pila=['inicio']; M7.tabP='{t}'; M7.ir('premios'); }}"); P.wait_for_timeout(500)
+        pv[t] = P.evaluate("()=>{ const H=innerHeight; return [...document.querySelectorAll('#menu7 .m9-item')].filter(x=>x.getBoundingClientRect().bottom<=H).length; }")
+    P.screenshot(path='/tmp/v49/t_premios.png')
+    res['premios_de_un_vistazo'] = {'ok': pv['avatar'] >= 12 and pv['funda'] >= 6 and pv['ficha'] >= 6 and pv['moneda'] >= 5, **pv}; muestra('premios_de_un_vistazo')
 
     # ── 6) Los carteles de la partida (fuera del menú) siguen como estaban ──
     P.set_viewport_size({'width': 412, 'height': 860})

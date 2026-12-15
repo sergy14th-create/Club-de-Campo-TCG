@@ -96,6 +96,22 @@ Rediseño de las pantallas del menú a partir de las imágenes de referencia. So
   - los temas dentro de su recuadro;
   - la última casilla, Premios, dentro de la pantalla sin bajar.
 
+## Portada que llena la pantalla y Premios más compactos (segundo arreglo del mismo día)
+- **Portada en el móvil:**
+  - el escudo y el título son algo más grandes;
+  - el sitio que sobra en pantallas más altas se reparte por encima y por debajo del escudo y el título, así que hay aire entre el título y el evento;
+  - todo baja hasta el modo prueba, sin hueco debajo.
+- **Premios en el móvil:**
+  - **Casillas:** tres por fila, cuatro en Avatares y dos en Escenarios y Títulos.
+  - **Textos más pequeños:**
+    - la descripción, como mucho dos líneas;
+    - el requisito y el logro tachado en verde, en letra pequeña y también como mucho dos líneas.
+  - **Pestañas** más bajas.
+  - En un móvil de 360 x 703 se ven sin bajar 12 avatares, 6 fundas, 6 fichas y 5 monedas (antes, unos 4, 3, 4 y 3).
+- **`t49_menu49.py` lo comprueba:**
+  - la portada llena una pantalla de 360 x 780 sin hueco debajo y con aire entre el título y el evento;
+  - cuántos premios se ven de un vistazo.
+
 ## Pruebas
 - **`t49_menu49.py`:**
   - la portada en el móvil: el orden, el escudo al lado del título, la letra cargada, el marco, los iconos, el tutorial con su barra, las mesas, los avisos y el abanico;
