@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v49 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v50 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -262,6 +262,19 @@ Los menús, con más personalidad (v49):
   - en `codigo/assets49/`: la letra, el marco, la cinta, los iconos y el fondo desenfocado, generados por `tools/iconos49.py` y `tools/fondo49.py`;
   - probado por `t49_menu49.py`.
 
+Tres celebraciones nuevas en 3D (v50):
+- **Explosión:** un núcleo que late y estalla en una bola de fuego con hongo, humo negro, polvo, chispas y cascotes que rebotan. Dos explosiones más pequeñas a los lados y la mesa chamuscada.
+- **Mesa en llamas:** brasas que prenden en llamas por todo el tablero, cada vez más, hasta una gran llama en el centro. Luego se apaga y quedan brasas.
+- **Cuervos:** una bandada de cuervos 3D da vueltas sobre la mesa y dos pasan rozando la cámara. Uno se posa delante de ti, grazna, salta y se va.
+- **Cómo están hechas:**
+  - fuego y humo con ruido animado en el shader;
+  - llamas con turbulencia;
+  - resplandor y chamuscado sobre la mesa;
+  - un velo que oscurece el resto;
+  - sonidos propios: explosión, fuego, aleteo y graznidos.
+- **Premios:** en Celebraciones, con su botón «Ver».
+- **Código y pruebas:** `src/v50_fiesta.js` y `src/v50_sonidos.inc.js`, probados por `t50_fiesta50.py`. La prueba para el dibujo, avanza el reloj a mano, saca fotos y graba los sonidos.
+
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
 
@@ -279,9 +292,9 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v49.py                      # crea codigo/club_de_campo_v49.html
-node tools/syn.js club_de_campo_v49.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v49.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v50.py                      # crea codigo/club_de_campo_v50.html
+node tools/syn.js club_de_campo_v50.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v50.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
@@ -289,8 +302,8 @@ Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sol
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
 - **`imagenes_v29.json`**: correcciones de las fotos de las cartas (qué carta usa la foto guardada con otra clave y qué fotos se quitan porque eran de otra carta). `build_v29.py` y `build_v30.py` las aplican al construir; `t30_fotos.py` lo comprueba.
-- **`src/`**: un módulo por cada mejora (v6 a v49), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v50), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v49.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v50.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.
