@@ -13,6 +13,7 @@
 - **Arreglo de paso:**
   - Desde la v45, en Personajes los que tienes salían con el marco vacío, sin su carta. Vuelven a salir.
   - En la página del evento, el botón de atrás del móvil pedía salir del juego en vez de volver al inicio.
+  - En Personajes, el «Tienes X de Y» contaba los de las dos temporadas (salía «Tienes 4 de 1» en la 2.ª). Ahora cuenta los de la temporada que estás viendo.
 
 ## Las cartas nuevas de Super Eli y Jose malo, nunca muere
 - **Las fotos:** las que mandó Ser sustituyen a las anteriores (nº 250 y 247), en el juego, la colección, el sobre morado y el evento.

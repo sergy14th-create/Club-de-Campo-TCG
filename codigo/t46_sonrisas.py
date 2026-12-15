@@ -154,7 +154,7 @@ with sync_playwright() as p:
       M7.abrir(); M7.ir('coleccion'); M7.tab='cartas'; M7.temporada=1; M7.filtro='personajes'; M7.pinta(); }"""); P.wait_for_timeout(700)
     ZO = "()=>{ const z=document.getElementById('zoom34'); return { ver: !!(z && z.classList.contains('ver')), img: z ? (z.querySelector('.z34-carta img').getAttribute('src')||'').slice(0,40) : '', pie: z ? z.querySelector('.z34-pie').innerText.replace(/\\s+/g,' ') : '', lista: ZOOM34.lista.length, ficha: document.getElementById('overlay').style.display==='flex', int: !!(z && z.querySelector('.z46-int')) }; }"
     # 1.ª temporada: el primero que tengas, y se desliza entre los que tienes
-    caras = P.evaluate("()=>({ imgs: document.querySelectorAll('.m8-per:not(.no) [data-per] img').length, per: document.querySelectorAll('.m8-per:not(.no)').length })")
+    caras = P.evaluate("()=>({ imgs: document.querySelectorAll('.m8-per:not(.no) [data-per] img').length, per: document.querySelectorAll('.m8-per:not(.no)').length, txt: (M7.el().innerText.match(/Tienes \\d+ de \\d+/)||[''])[0], n1: PERSONAJES_CARTAS.filter(p=>!p.t2 && HISTORIA.desbloqueados().includes(p.name)).length })")
     P.screenshot(path='/tmp/v46/personajes.png')
     p1 = P.evaluate("()=>{ const es=[...document.querySelectorAll('.m8-per:not(.no)')]; const e=es[0]; e.scrollIntoView({block:'center'}); const r=e.querySelector('[data-per]').getBoundingClientRect(); return { n: es.length, nombre: PERSONAJES_CARTAS.find(x=>x.id===e.querySelector('[data-per]').dataset.per).name, x: r.x+r.width/2, y: r.y+r.height/2 }; }")
     P.wait_for_timeout(300); P.touchscreen.tap(p1['x'], p1['y']); P.wait_for_timeout(500)
@@ -163,6 +163,7 @@ with sync_playwright() as p:
     # 2.ª temporada: Eli, como en la captura de Ser
     P.evaluate("()=>{ M7.temporada=2; M7.filtro='personajes'; M7.pinta(); }"); P.wait_for_timeout(500)
     eli = P.evaluate("()=>[...document.querySelectorAll('.m8-per:not(.no)')].length")
+    txt2 = P.evaluate("()=>(M7.el().innerText.match(/Tienes \\d+ de \\d+/)||[''])[0]")
     P.screenshot(path='/tmp/v46/personajes_t2.png')
     bx = P.evaluate("()=>{ const e=[...document.querySelectorAll('.m8-per:not(.no)')].find(x=>/Eli/.test(x.textContent)); e.scrollIntoView({block:'center'}); const r=e.querySelector('[data-per]').getBoundingClientRect(); return [r.x+r.width/2, r.y+r.height/2]; }")
     P.wait_for_timeout(300); P.touchscreen.tap(bx[0], bx[1]); P.wait_for_timeout(500)
@@ -207,11 +208,11 @@ with sync_playwright() as p:
     P.evaluate("()=>{ cerrarZoom34(); closePoster(); M7.pila=['inicio']; M7.ir('evento'); }"); P.wait_for_timeout(400)
     ev_atras = P.evaluate("()=>{ const a=M7.abierto(), r=ATRAS45.paso(); return { abierto: a, r, pila: M7.pila.slice() }; }")
     res['atras_evento'] = {'ok': ev_atras['abierto'] and ev_atras['r'] == 'hecho' and ev_atras['pila'][-1] == 'inicio', **ev_atras}
-    res['zoom_coleccion'] = {'ok': caras['imgs'] == caras['per'] and caras['per'] >= 1 and z0['ver'] and src0 and z0['lista'] == p1['n'] and p1['n'] >= 1 and z1['ver'] and src_ok and 'Eli' in z1['pie'] and 'Posada de San Boal' in z1['pie'] and z1['lista'] == eli and not z1['ficha']
+    res['zoom_coleccion'] = {'ok': caras['imgs'] == caras['per'] and caras['per'] >= 1 and caras['txt'] == f"Tienes {caras['n1']} de 20" and txt2 == 'Tienes 1 de 1' and z0['ver'] and src0 and z0['lista'] == p1['n'] and p1['n'] >= 1 and z1['ver'] and src_ok and 'Eli' in z1['pie'] and 'Posada de San Boal' in z1['pie'] and z1['lista'] == eli and not z1['ficha']
         and z2['ver'] and z2b['ver'] and not z2b['ficha'] and cm == {'bloqueado': True, 'abre': True}
         and z3['ver'] and src3 and z3['int'] and not z3['ficha'] and z3['lista'] == 2 and tr['pila'] == 'trueque17' and tr['da'] == 't2_super_eli' and not tr['zoom']
         and not z4['ver'] and z4['ficha'] and z5['ver'] and not z5['ficha'] and not z6['ver'] and en6 == 1 and z7 and z7['ver'],
-        'caras': caras, 'primero': [p1, z0], 'personaje': z1, 'pulsado': [z2['ver'], z2b['ver'], z2b['ficha']], 'menu': cm, 'carta': z3, 'intercambio': tr, 'sin_tener': [z4['ver'], z4['ficha']], 'jose': z5['ver'], 'mazo': [z6['ver'], en6], 'evento': z7}
+        'caras': caras, 'txt2': txt2, 'primero': [p1, z0], 'personaje': z1, 'pulsado': [z2['ver'], z2b['ver'], z2b['ficha']], 'menu': cm, 'carta': z3, 'intercambio': tr, 'sin_tener': [z4['ver'], z4['ficha']], 'jose': z5['ver'], 'mazo': [z6['ver'], en6], 'evento': z7}
 
     errs = [l[:220] for l in logs if 'PAGEERROR' in l]
     res['errores'] = {'ok': not errs, 'e': errs[:5]}

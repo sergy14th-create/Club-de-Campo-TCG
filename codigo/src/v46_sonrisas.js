@@ -97,6 +97,13 @@ M7.pinta = (o => function () {
   try { const p = this.pila[this.pila.length - 1]; if (p === 'coleccion' && this.tab === 'cartas' && this.filtro === 'personajes') this.carasPersonajes(); } catch (e) { }
   return r;
 })(M7.pinta);
+// y el «Tienes 4 de 1» de Personajes: contaba los desbloqueados de las dos temporadas
+M7.p_coleccion = (o => function () {
+  const h = o.apply(this, arguments);
+  if (this.tab !== 'cartas' || this.filtro !== 'personajes') return h;
+  const t2 = this.temporada === 2, d = HISTORIA.desbloqueados(), lista = PERSONAJES_CARTAS.filter(p => !!p.t2 === t2);
+  return h.replace(/Tienes \d+ de \d+\./, `Tienes ${lista.filter(p => d.includes(p.name)).length} de ${lista.length}.`);
+})(M7.p_coleccion);
 // el aviso de la primera vez ya habla de tocar
 M7.aviso = (o => function (txt) { return o.call(this, txt === '💡 Mantén pulsada una carta para verla en grande' ? '💡 Toca una carta para verla en grande' : txt); })(M7.aviso);
 
