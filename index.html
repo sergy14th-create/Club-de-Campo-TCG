@@ -2461,7 +2461,7 @@ body.m7-on #modal .m49-capya{font-size:14.5px;margin:0 0 6px;}
 #tuto16 .t16-top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;border-bottom:1px solid rgba(160,118,50,.5);background:none;padding:12px 14px 10px;}
 #tuto16 .t16-top > b{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--f49);font-weight:700;font-size:clamp(22px,6vw,30px);color:var(--t49);letter-spacing:0;}
 #tuto16 .t16-top > b .i49{font-size:1.5em;}
-#tuto16 .t16-x{width:40px;height:40px;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:0;font-size:18px;color:#7a1c16;background:linear-gradient(#fbf1d9,#e5cf9e);border:1.5px solid #a77a2c;box-shadow:inset 0 1px 0 #fffaf0,0 2px 5px rgba(0,0,0,.3);}
+#tuto16 .t16-top .t16-x{width:40px;height:40px;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:0;font-size:18px;color:#7a1c16;background:linear-gradient(#fbf1d9,#e5cf9e);border:1.5px solid #a77a2c;box-shadow:inset 0 1px 0 #fffaf0,0 2px 5px rgba(0,0,0,.3);}
 #tuto16 .t16-ib{display:flex;align-items:center;gap:6px;font-family:var(--f49);font-weight:700;font-size:16px;color:var(--t49);padding:7px 11px 6px;border-radius:6px;background:linear-gradient(#fbf1d9,#e5cf9e);border:1.5px solid #a77a2c;box-shadow:inset 0 1px 0 #fffaf0,0 2px 5px rgba(0,0,0,.3);}
 #tuto16 .t16-ib.on{background:linear-gradient(#f3d98c,#d9ac4c);}
 #tuto16 .t16-barra{height:10px;margin:10px 16px 2px;border-radius:9px;background:linear-gradient(#e9d7b0,#f7ecd2);border:1px solid #b48a45;box-shadow:inset 0 1px 2px rgba(80,50,10,.3);overflow:hidden;}
@@ -2667,6 +2667,79 @@ body.m7-on #modal .m48-op b{font-family:var(--f49);font-weight:700;font-size:20p
 @media (max-width:600px){
   #menu7[data-pag="inicio"] .m7-home{padding-bottom:12px;}
   #menu7[data-pag="inicio"] .m7-prueba{margin-top:10px;}
+}
+
+/* ══ Tutorial: los dibujos con su letra de siempre (están medidos para ella) y cabecera y cinta que caben en el móvil ══ */
+#tuto16 .t16-fig{--f-ui:'CdC Gothic','League Gothic','Arial Narrow',sans-serif;--f-text:'CdC Text','Alegreya',Georgia,serif;--f-display:'CdC Fat','Abril Fatface',Georgia,serif;font-family:var(--f-text);}
+#tuto16 .t49-cinta .c49{text-wrap:balance;}
+@media (max-width:600px){
+  #tuto16 .t16-caja{border-image:var(--marco49) 32 fill / 18px stretch;}
+  #tuto16 .t16-top{padding:9px 10px 8px;gap:8px;}
+  #tuto16 .t16-top > b{font-size:clamp(18px,5.4vw,26px);gap:7px;white-space:nowrap;}
+  #tuto16 .t16-top > b .i49{font-size:1.3em;}
+  #tuto16 .t16-top .t16-x{width:36px;height:36px;font-size:16px;}
+  #tuto16 .t16-ib{font-size:14px;padding:6px 9px 5px;gap:5px;}
+  #tuto16 .t16-barra{margin:8px 12px 2px;height:8px;}
+  #tuto16 .t49-cinta{margin:6px 0 4px;gap:8px;}
+  #tuto16 .t16-kick.c49{font-size:13.5px;padding:5px 10px 4px;max-width:calc(100% - 20px);}
+  #tuto16 .t16-paso > h2{font-size:clamp(25px,7.6vw,40px);}
+  #tuto16 .m49-filete{margin:4px auto 8px;}
+  #tuto16 .t16-txt{font-size:16.5px;line-height:1.38;}
+  #tuto16 .t16-pie2{padding:8px 10px 10px;}
+}
+
+/* ══ Retos y recompensas: más juntos, con barra de rayitas; lo recogido en gris ══ */
+#menu7 .m7-diaria{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t b" "s s" "d d";column-gap:10px;row-gap:3px;align-items:center;}
+#menu7 .m7-diaria > div{display:contents;}
+#menu7 .m7-diaria > div > b{grid-area:t;}
+#menu7 .m7-diaria > div > small{grid-area:s;}
+#menu7 .m7-diaria .m7-dias{grid-area:d;margin-top:4px;}
+#menu7 .m7-diaria > .btn{grid-area:b;margin:0;}
+#menu7 .m7-retos{padding:8px 14px;}
+#menu7 .m7-reto{gap:10px;padding:7px 8px;margin:0 -4px;border-radius:4px;}
+#menu7 .m7-reto > div{display:grid;grid-template-columns:1fr auto;column-gap:8px;row-gap:4px;align-items:center;min-width:0;}
+#menu7 .m7-reto > div > b{grid-column:1 / -1;font-size:16px;line-height:1.15;}
+#menu7 .m7-reto > div > .bar{grid-column:1;margin:0;}
+#menu7 .m7-reto > div > small{grid-column:2;font-style:italic;font-size:12.5px;white-space:nowrap;}
+#menu7 .m7-reto > .btn{flex:none;}
+#menu7 .m7-premio{font-size:15.5px;}
+/* la barra: una rayita por cada cosa (o diez tramos si son muchas) */
+#menu7 .m7-reto .bar.m49-seg{display:flex;gap:2px;height:10px;background:none;border:0;border-radius:0;overflow:visible;}
+#menu7 .m7-reto .m49-seg > i{flex:1 1 0;min-width:0;height:100%;border-radius:2px;background:#fffdf7;border:1px solid #c7a669;box-shadow:inset 0 1px 1px rgba(120,80,20,.15);width:auto;}
+#menu7 .m7-reto .m49-seg.finas{gap:1.5px;}
+#menu7 .m7-reto .m49-seg > i.ok{background:linear-gradient(#c94a3b,#7d1b14);border-color:#6e1711;box-shadow:inset 0 1px 0 rgba(255,200,180,.4);}
+#menu7 .m7-reto .m49-seg > i.medio{background:linear-gradient(90deg,#b8453a var(--p),#fffdf7 var(--p));}
+/* sin conseguir: en blanco; listo para recoger: oro; recogido: gris y apagado */
+#menu7 .m7-reto.curso{background:rgba(255,253,246,.75);}
+#menu7 .m7-reto.listo{background:linear-gradient(90deg,rgba(247,220,140,.55),rgba(255,246,214,.7));box-shadow:inset 0 0 0 1px rgba(184,134,46,.6);}
+#menu7 .m7-reto.listo .m49-seg > i.ok{background:linear-gradient(#f1cf73,#b8862e);border-color:#8a5d1b;}
+#menu7 .m7-reto.cobrado{opacity:1;background:rgba(120,110,95,.1);}
+#menu7 .m7-reto.cobrado b,#menu7 .m7-reto.cobrado small,#menu7 .m7-reto.cobrado .m7-premio{color:#8d8579;}
+#menu7 .m7-reto.cobrado .m49-seg > i{background:#d9d3c7;border-color:#b9b1a3;box-shadow:none;}
+#menu7 .m7-reto.cobrado .m49-seg > i.ok{background:#aaa295;border-color:#9a9285;}
+#menu7 .m7-reto.prox{opacity:.6;}
+@media (max-width:600px){
+  #menu7 .m7-diaria{padding:14px 14px 12px;}
+  #menu7 .m7-diaria b{font-size:20px;}
+  #menu7 .m7-diaria small{font-size:13px;}
+  #menu7 .m7-dias{gap:4px;}
+  #menu7 .m7-dias i{width:26px;height:26px;line-height:24px;font-size:13.5px;}
+  #menu7 .m7-reto{padding:6px 6px;}
+  #menu7 .m7-reto > div > b{font-size:15px;}
+  #menu7 .m7-premio{font-size:14.5px;}
+}
+
+@media (max-width:600px){
+  #tuto16 .t16-fila.eq{flex-wrap:wrap;row-gap:8px;column-gap:5px;}
+  #tuto16 .t16-cuerpo{padding-left:10px;padding-right:10px;}
+  #tuto16 .t16-pie2{gap:6px;}
+  #tuto16 .t16-pie2 .btn{font-size:16px;padding:7px 12px 6px;min-height:38px;}
+  #tuto16 .t16-dots{gap:4px;}
+}
+#tuto16 .t16-mesa svg{overflow:visible;margin-bottom:12px;}
+@media (max-width:600px){
+  #menu7 .m7-reto > .btn,#menu7 .m7-diaria > .btn{font-size:15px;min-height:34px;padding:5px 11px 4px;}
+  #menu7 .m7-diaria > div > b{white-space:nowrap;}
 }
 </style>
 </head>
@@ -25097,6 +25170,27 @@ const M49 = {
     });
   },
 
+  // ══ Retos y recompensas: una rayita por cada unidad (o 10 tramos si son muchas), lo recogido en gris y al final ══
+  p_retos(el) {
+    const lista = el.querySelector('.m7-retos'); if (!lista || lista.dataset.v49) return; lista.dataset.v49 = '1';
+    const filas = [...lista.querySelectorAll(':scope > .m7-reto')];
+    filas.forEach(f => {
+      const sm = f.querySelector('small'), bar = f.querySelector('.bar');
+      const m = sm && sm.textContent.match(/(\d[\d.]*)\s*\/\s*(\d[\d.]*)/);
+      if (!bar || !m) return;
+      const a = parseInt(m[1].replace(/\./g, ''), 10), b = parseInt(m[2].replace(/\./g, ''), 10); if (!(b > 0)) return;
+      const n = b <= 25 ? b : 10, tramo = b / n;
+      let h = '';
+      for (let k = 0; k < n; k++) {
+        const ll = Math.max(0, Math.min(1, (a - k * tramo) / tramo));
+        h += `<i class="${ll >= 1 ? 'ok' : ll > 0 ? 'medio' : ''}"${ll > 0 && ll < 1 ? ` style="--p:${(ll * 100).toFixed(0)}%"` : ''}></i>`;
+      }
+      bar.className = 'bar m49-seg' + (n > 15 ? ' finas' : ''); bar.innerHTML = h; bar.title = `${a} de ${b}`;
+    });
+    const rango = f => ['listo', 'curso', 'prox', 'cobrado'].findIndex(c => f.classList.contains(c)) + 1 || 2;
+    filas.map((f, i) => [f, rango(f), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).forEach(([f]) => lista.appendChild(f));
+  },
+
   // ══ Sobres ══
   p_sobres(el) {
     const s = el.querySelector('.m7-sobres'); if (!s || s.querySelector('.m49-scol')) return;
@@ -25188,13 +25282,15 @@ T16.pinta = (o => function () {
   try {
     const el = document.getElementById('tuto16'); if (!el) return r;
     sprite49();
-    const x = el.querySelector('.t16-x'); if (x) x.innerHTML = i49('equis');
+    const x = el.querySelector('.t16-top .t16-x'); if (x) x.innerHTML = i49('equis');
     const t = el.querySelector('.t16-top > b'); if (t) t.innerHTML = `${i49('libro')}<span>Cómo se juega</span>`;
     const ib = el.querySelector('.t16-ib'); if (ib) ib.innerHTML = `${i49('lista')}<span>Temas</span>`;
     const k = el.querySelector('.t16-kick'); if (k) { k.textContent = sinEmoji49(k.textContent); k.classList.add('c49'); k.outerHTML = `<div class="c49-linea t49-cinta">${k.outerHTML}</div>`; }
     const h = el.querySelector('.t16-paso > h2'); if (h) h.insertAdjacentHTML('afterend', '<i class="m49-filete" aria-hidden="true"></i>');
     const f = el.querySelector('.t16-fig');
-    if (f && f.children.length && f.querySelector('figure, img, .t16-c')) f.classList.add('m49-volutas');
+    // volutas solo si el dibujo es una carta sola (como en la imagen de referencia); con más cosas se montarían encima
+    const fila = f && f.children.length === 1 ? f.firstElementChild : null;
+    if (fila && (fila.matches('figure.t16-c') || (fila.matches('.t16-fila') && fila.children.length === 1 && fila.firstElementChild.matches('figure.t16-c')))) f.classList.add('m49-volutas');
   } catch (e) { console.warn('v49 tutorial', e); }
   return r;
 })(T16.pinta);

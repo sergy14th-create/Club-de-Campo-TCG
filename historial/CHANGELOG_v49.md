@@ -112,6 +112,30 @@ Rediseño de las pantallas del menú a partir de las imágenes de referencia. So
   - la portada llena una pantalla de 360 x 780 sin hueco debajo y con aire entre el título y el evento;
   - cuántos premios se ven de un vistazo.
 
+## Tutorial y Retos en el móvil (tercer arreglo del mismo día)
+- **Tutorial «Cómo se juega»:**
+  - **Los dibujos vuelven a su letra de siempre.** Están medidos para ella y con la nueva se descuadraban: «No coinciden» y «¡Trato cerrado!» en la prueba de confianza, los puntos del recuento, la mesa de las fases...
+  - **Los avisos de la prueba de confianza** se estrechaban porque compartían clase con el botón de cerrar. Ya no.
+  - **Las volutas** solo salen junto a una carta sola, así que ya no se montan encima de los dibujos con varias cartas.
+  - **«Cómo librarte»** se salía por los dos lados en el móvil (también en la v48). Ahora «Vuelve al mazo» baja a una segunda línea.
+  - **Los tres Premios de «Personaje, Lugar y Elemento»** vuelven a caber en una fila.
+  - **«Tú» en la mesa de las fases** ya no queda cortado.
+  - **La cabecera y la cinta del tema** caben en una línea.
+  - Recorridos los 52 pasos en un móvil de 360 px: nada se sale ni se solapa.
+- **Retos y recompensas:**
+  - **Filas más juntas:** el título, debajo la barra y la cuenta, y el premio a la derecha. En el móvil se ven unas 9 a la vez en vez de 6.
+  - **Barra de rayitas:** una por cada cosa (15 temas, 15 rayitas; 5 Jose, 5 rayitas). Si son más de 25, la barra va en 10 tramos y el que está a medias se llena en parte.
+  - **Colores:**
+    - lo que aún no has conseguido, en blanco;
+    - lo que ya puedes recoger, en oro y arriba del todo;
+    - lo recogido, en gris y al final.
+  - **Recompensa diaria:** el botón va al lado del título.
+- **`t49_menu49.py` lo comprueba:**
+  - todos los pasos del tutorial sin salirse;
+  - las volutas solo con una carta;
+  - los avisos de la prueba de confianza a lo ancho;
+  - en Retos: el orden, el gris, cuántas rayitas lleva cada barra y cuántas están llenas.
+
 ## Pruebas
 - **`t49_menu49.py`:**
   - la portada en el móvil: el orden, el escudo al lado del título, la letra cargada, el marco, los iconos, el tutorial con su barra, las mesas, los avisos y el abanico;

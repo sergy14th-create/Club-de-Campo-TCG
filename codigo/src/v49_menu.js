@@ -156,6 +156,27 @@ const M49 = {
     });
   },
 
+  // ══ Retos y recompensas: una rayita por cada unidad (o 10 tramos si son muchas), lo recogido en gris y al final ══
+  p_retos(el) {
+    const lista = el.querySelector('.m7-retos'); if (!lista || lista.dataset.v49) return; lista.dataset.v49 = '1';
+    const filas = [...lista.querySelectorAll(':scope > .m7-reto')];
+    filas.forEach(f => {
+      const sm = f.querySelector('small'), bar = f.querySelector('.bar');
+      const m = sm && sm.textContent.match(/(\d[\d.]*)\s*\/\s*(\d[\d.]*)/);
+      if (!bar || !m) return;
+      const a = parseInt(m[1].replace(/\./g, ''), 10), b = parseInt(m[2].replace(/\./g, ''), 10); if (!(b > 0)) return;
+      const n = b <= 25 ? b : 10, tramo = b / n;
+      let h = '';
+      for (let k = 0; k < n; k++) {
+        const ll = Math.max(0, Math.min(1, (a - k * tramo) / tramo));
+        h += `<i class="${ll >= 1 ? 'ok' : ll > 0 ? 'medio' : ''}"${ll > 0 && ll < 1 ? ` style="--p:${(ll * 100).toFixed(0)}%"` : ''}></i>`;
+      }
+      bar.className = 'bar m49-seg' + (n > 15 ? ' finas' : ''); bar.innerHTML = h; bar.title = `${a} de ${b}`;
+    });
+    const rango = f => ['listo', 'curso', 'prox', 'cobrado'].findIndex(c => f.classList.contains(c)) + 1 || 2;
+    filas.map((f, i) => [f, rango(f), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).forEach(([f]) => lista.appendChild(f));
+  },
+
   // ══ Sobres ══
   p_sobres(el) {
     const s = el.querySelector('.m7-sobres'); if (!s || s.querySelector('.m49-scol')) return;
@@ -247,13 +268,15 @@ T16.pinta = (o => function () {
   try {
     const el = document.getElementById('tuto16'); if (!el) return r;
     sprite49();
-    const x = el.querySelector('.t16-x'); if (x) x.innerHTML = i49('equis');
+    const x = el.querySelector('.t16-top .t16-x'); if (x) x.innerHTML = i49('equis');
     const t = el.querySelector('.t16-top > b'); if (t) t.innerHTML = `${i49('libro')}<span>Cómo se juega</span>`;
     const ib = el.querySelector('.t16-ib'); if (ib) ib.innerHTML = `${i49('lista')}<span>Temas</span>`;
     const k = el.querySelector('.t16-kick'); if (k) { k.textContent = sinEmoji49(k.textContent); k.classList.add('c49'); k.outerHTML = `<div class="c49-linea t49-cinta">${k.outerHTML}</div>`; }
     const h = el.querySelector('.t16-paso > h2'); if (h) h.insertAdjacentHTML('afterend', '<i class="m49-filete" aria-hidden="true"></i>');
     const f = el.querySelector('.t16-fig');
-    if (f && f.children.length && f.querySelector('figure, img, .t16-c')) f.classList.add('m49-volutas');
+    // volutas solo si el dibujo es una carta sola (como en la imagen de referencia); con más cosas se montarían encima
+    const fila = f && f.children.length === 1 ? f.firstElementChild : null;
+    if (fila && (fila.matches('figure.t16-c') || (fila.matches('.t16-fila') && fila.children.length === 1 && fila.firstElementChild.matches('figure.t16-c')))) f.classList.add('m49-volutas');
   } catch (e) { console.warn('v49 tutorial', e); }
   return r;
 })(T16.pinta);

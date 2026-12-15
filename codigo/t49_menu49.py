@@ -148,6 +148,29 @@ with sync_playwright() as p:
         pv[t] = P.evaluate("()=>{ const H=innerHeight; return [...document.querySelectorAll('#menu7 .m9-item')].filter(x=>x.getBoundingClientRect().bottom<=H).length; }")
     P.screenshot(path='/tmp/v49/t_premios.png')
     res['premios_de_un_vistazo'] = {'ok': pv['avatar'] >= 12 and pv['funda'] >= 6 and pv['ficha'] >= 6 and pv['moneda'] >= 5, **pv}; muestra('premios_de_un_vistazo')
+    # el tutorial en el móvil: ningún dibujo se sale del recuadro, la cabecera y la cinta en una línea, los avisos de la
+    # prueba de confianza a lo ancho (comparten clase con el botón de cerrar) y volutas solo junto a una carta sola
+    tut = P.evaluate("""()=>{ T16.abrir(); const malos=[], vol=[], alto=new Set(); let meld=null;
+      for (let c=0;c<TUTO16.length;c++) { T16.ir(c); for (let k=0;k<TUTO16[c].pasos.length;k++) { if (k) T16.sig();
+        const el=document.getElementById('tuto16'), C=el.querySelector('.t16-caja').getBoundingClientRect();
+        const fuera=[...el.querySelectorAll('.t16-cuerpo *')].some(x=>{ const r=x.getBoundingClientRect(); return r.width>2 && (r.left<C.left+5 || r.right>C.right-5); });
+        if (fuera) malos.push((c+1)+'.'+(k+1));
+        const f=el.querySelector('.t16-fig.m49-volutas'); if (f) vol.push(f.querySelectorAll('.t16-c').length);
+        alto.add(Math.round(el.querySelector('.t16-top > b').getBoundingClientRect().height)); alto.add('c'+Math.round(el.querySelector('.t16-kick').getBoundingClientRect().height));
+        const m=el.querySelector('.t16-meld .t16-x'); if (m) meld=Math.round(m.getBoundingClientRect().width); } }
+      T16.cerrar(); return { malos, vol: [...new Set(vol)], alto: [...alto], meld }; }""")
+    res['tutorial_movil'] = {'ok': not tut['malos'] and tut['vol'] == [1] and tut['meld'] and tut['meld'] > 120 and all((isinstance(x, int) and x <= 30) or (isinstance(x, str) and int(x[1:]) <= 30) for x in tut['alto']), **tut}; muestra('tutorial_movil')
+    # retos: más juntos, barra de rayitas (una por cada cosa, o 10 tramos), primero lo que se puede recoger y lo recogido al final y en gris
+    re_ = P.evaluate("""()=>{ POOL.slice(0,60).forEach(t=>COL.cartas[t.id]=1); RETOS.slice(0,3).forEach(r=>COL.retos[r.id]=_hoy()); M7.pila=['inicio']; M7.ir('retos');
+      const H=innerHeight, f=[...document.querySelectorAll('#menu7 .m7-reto')], est=x=>['listo','curso','prox','cobrado'].find(c=>x.classList.contains(c));
+      const seg=x=>{ const m=(x.querySelector('small')||{}).textContent||''; const r=m.match(/(\\d+)\\s*\\/\\s*(\\d+)/); return r ? [+r[2], x.querySelectorAll('.m49-seg > i').length, x.querySelectorAll('.m49-seg > i.ok').length, +r[1]] : null; };
+      const orden=f.map(est), rk=['listo','curso','prox','cobrado'];
+      const gris=f.filter(x=>est(x)==='cobrado').every(x=>getComputedStyle(x.querySelector('b')).color==='rgb(141, 133, 121)');
+      return { n: f.length, vistos: f.filter(x=>x.getBoundingClientRect().bottom<=H).length, ordenado: orden.every((e,i)=>!i || rk.indexOf(orden[i-1])<=rk.indexOf(e)),
+        segs: f.map(seg).filter(Boolean).slice(0,30), gris }; }""")
+    bien = all((s[1] == s[0] if s[0] <= 25 else s[1] == 10) and s[2] == (min(s[3], s[0]) if s[0] <= 25 else int(10 * min(s[3], s[0]) / s[0] + 1e-9)) for s in re_['segs'])
+    P.screenshot(path='/tmp/v49/t_retos.png')
+    res['retos'] = {'ok': re_['ordenado'] and re_['gris'] and bien and re_['vistos'] >= 9, **{k: re_[k] for k in ('n', 'vistos', 'ordenado', 'gris')}, 'segs': re_['segs'][:8], 'rayitas_bien': bien}; muestra('retos')
 
     # ── 6) Los carteles de la partida (fuera del menú) siguen como estaban ──
     P.set_viewport_size({'width': 412, 'height': 860})
