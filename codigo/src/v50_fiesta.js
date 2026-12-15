@@ -599,7 +599,7 @@ const V50 = (() => {
     return { ctl: !!CTL, fuego: FUEGO.L.length, humo: HUMO.L.length, llamas: LLAMA.L.filter(o => o.h > 0.01 && o.I > 0.01).length, tamLlamas: +LLAMA.L.reduce((t, o) => t + (o.I > 0.01 ? o.h * o.w * o.I : 0), 0).toFixed(2), brillo: BRILLO.L.filter(o => o.a > 0.003).length, marcas: MARCA.L.filter(o => o.a > 0.003).length,
       cascotes: ESC.L.length, cuervos: CUERVOS.ims[0].visible ? CUERVOS.ims[0].count : 0, posado: POSADO.cuerpo.visible, posadoEn: POSADO.cuerpo.visible ? new THREE.Vector3().setFromMatrixPosition(POSADO.cuerpo.matrix).project(cam).toArray().map(v => +v.toFixed(2)) : null, patas: POSADO.patas.visible, plumas: PLUMAS.im.visible ? PLUMAS.L.length : 0, velo: VELO.visible ? +VELO.material.uniforms.uA.value.toFixed(2) : 0 };
   }
-  return { explosion: _explosion, llamas: _llamas, cuervos: _cuervos, init, estado, get CTL() { return CTL; } };
+  return { explosion: _explosion, llamas: _llamas, cuervos: _cuervos, init, estado, oscurece: (a, c) => { init(); oscurece(a, c); }, get CTL() { return CTL; } };
 })();
 window.V50 = V50;
 

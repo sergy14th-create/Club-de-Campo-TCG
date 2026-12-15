@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v50 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v51 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -275,6 +275,12 @@ Tres celebraciones nuevas en 3D (v50):
 - **Premios:** en Celebraciones, con su botón «Ver».
 - **Código y pruebas:** `src/v50_fiesta.js` y `src/v50_sonidos.inc.js`, probados por `t50_fiesta50.py`. La prueba para el dibujo, avanza el reloj a mano, saca fotos y graba los sonidos.
 
+Dos celebraciones más (v51):
+- **Tu Personaje:** la carta del Personaje con el que juegas sale en grande en el centro, con rayos de luz detrás y un destello que la cruza. Luego te guiña un ojo (el ojo de la foto se cierra de verdad, con una estrellita) y se va. Si lleva gafas de sol, el destello sale en los cristales.
+- **Ferlaner loco:** el escudo de Ferlaner, como una moneda gorda, va de un lado a otro de la pantalla, da medias vueltas, rebota con un «boing», tirita y al final se planta de cara en el centro, brilla y se va de un salto.
+- **Los guiños:** los prepara `tools/guino51.py` (MediaPipe, con Python 3.12) a partir de las cartas, en `assets51/guino51.json`.
+- **Código y pruebas:** `src/v51_fiesta.js` y `src/v51_sonidos.inc.js`, probados por `t51_fiesta51.py`.
+
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
 
@@ -292,9 +298,9 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v50.py                      # crea codigo/club_de_campo_v50.html
-node tools/syn.js club_de_campo_v50.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v50.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v51.py                      # crea codigo/club_de_campo_v51.html
+node tools/syn.js club_de_campo_v51.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v51.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
@@ -302,8 +308,8 @@ Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sol
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
 - **`imagenes_v29.json`**: correcciones de las fotos de las cartas (qué carta usa la foto guardada con otra clave y qué fotos se quitan porque eran de otra carta). `build_v29.py` y `build_v30.py` las aplican al construir; `t30_fotos.py` lo comprueba.
-- **`src/`**: un módulo por cada mejora (v6 a v50), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v51), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v50.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v51.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.
