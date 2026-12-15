@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v48 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v49 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -238,6 +238,30 @@ El mazo general o cada uno el suyo (v48):
 - **Cómo funciona:** cada mazo lleva el Elemento y el Lugar de su Personaje, las cartas especiales van a mazos al azar y la partida acaba cuando a alguien se le acaba el suyo.
 - **Código y pruebas:** `src/v48_mazos.js` y `src/v48.css`, probados por `t48_mazos.py` y `t48_mazos_red.py`.
 
+Los menús, con más personalidad (v49):
+- **Estilo:**
+  - pergamino con marco de oro y adornos pequeños en las esquinas;
+  - cintas rojas para los títulos;
+  - letra Crimson Pro con la romana Cinzel;
+  - iconos dibujados en vez de emojis;
+  - todo centrado y simétrico.
+- **Portada:**
+  - el escudo al lado del título;
+  - el evento y «Cómo se juega» con su barra;
+  - JUGAR, con Un jugador y Multijugador sobre su mesa de fieltro;
+  - TU CLUB, con Sobres, Colección, Retos y Premios.
+  - En el PC, todo en una pantalla.
+- **Modo historia:**
+  - tiene su propia página, con una fila por capítulo con la foto de su sitio;
+  - el cartel de cada capítulo lleva los rivales en medallones con laurel.
+- **Pantallas rediseñadas:** Multijugador (escenarios en foto), Sobres, Mi perfil, el tutorial y Retos.
+  - El resto del menú hereda la letra, el marco y los botones.
+  - La partida no cambia.
+- **Código y pruebas:**
+  - `src/v49_menu.js` y `src/v49.css`;
+  - en `codigo/assets49/`: la letra, el marco, la cinta, los iconos y el fondo desenfocado, generados por `tools/iconos49.py` y `tools/fondo49.py`;
+  - probado por `t49_menu49.py`.
+
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
 
@@ -255,9 +279,9 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v48.py                      # crea codigo/club_de_campo_v48.html
-node tools/syn.js club_de_campo_v48.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v48.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v49.py                      # crea codigo/club_de_campo_v49.html
+node tools/syn.js club_de_campo_v49.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v49.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
@@ -265,8 +289,8 @@ Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sol
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
 - **`imagenes_v29.json`**: correcciones de las fotos de las cartas (qué carta usa la foto guardada con otra clave y qué fotos se quitan porque eran de otra carta). `build_v29.py` y `build_v30.py` las aplican al construir; `t30_fotos.py` lo comprueba.
-- **`src/`**: un módulo por cada mejora (v6 a v48), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v49), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v48.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v49.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.

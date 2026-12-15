@@ -1,0 +1,102 @@
+# Club de Campo · v49 · Los menús, con más personalidad
+
+**Juego:** `index.html` + `cartas.js` (en la web) · `codigo/club_de_campo_v49.html` al construirlo
+**Base:** v48
+
+Rediseño de las pantallas del menú a partir de las imágenes de referencia. Solo cambia cómo se ven: los botones hacen lo mismo que antes y los datos son los de siempre. La mesa y los carteles de la partida no cambian.
+
+## El estilo
+- **Pergamino con marco de oro:**
+  - esquinas mordidas, doble filete y, en cada esquina, un rombo pequeño con dos volutas;
+  - una sombra suave para dar profundidad.
+- **Cintas rojas para los títulos:**
+  - placa con las puntas en ángulo y filete de oro;
+  - letra romana (Cinzel) en mayúsculas;
+  - van montadas sobre el borde de cada sección, centradas.
+- **Letra:**
+  - Crimson Pro (licencia OFL, en `codigo/assets49/`) para títulos y texto, con cursiva en las explicaciones;
+  - Cinzel en las cintas y en el título.
+- **Botones:** de oro para lo principal, de cuero oscuro para lo demás y rojos para borrar.
+- **Iconos dibujados en un mismo estilo en vez de emojis:**
+  - libro, copo de nieve, copa, cofre, rayo, casa, llave, wifi, móviles, mapa, cartas, luna, alfiler, candado y laurel;
+  - salen en la portada, en Multijugador, en el modo historia, en el perfil y en el tutorial.
+- **Fondo de las páginas:** el paisaje de la catedral desenfocado y más oscuro, para que el pergamino destaque. La portada y la pantalla de entrar lo llevan nítido.
+- **Barra de arriba:** volver, el título centrado y las ClubCamperas, todo simétrico.
+
+## La portada
+- **Arriba:** el escudo al lado de «CLVB DE CAMPO · EL JUEGO», también en el móvil en vertical. «CLVB DE CAMPO» va en oro.
+- **Evento de diciembre:** franja morada con el copo.
+- **Cómo se juega:** el libro, cuántos temas llevas y una barra de progreso.
+- **JUGAR:** dos tarjetas grandes.
+  - **Un jugador:** una mesa de fieltro verde con una carta.
+  - **Multijugador:** una mesa azul con dos cartas.
+- **TU CLUB:** Sobres, Colección y mazos, Retos y recompensas, y Premios.
+  - Sobres lleva el sobre; Colección, tres cartas en abanico (las más raras que tengas); Retos, la copa; Premios, el cofre.
+  - Siguen los avisos con número.
+- **En el PC o la tableta en horizontal:** todo cabe en una pantalla.
+  - Arriba, el evento y el tutorial.
+  - A la izquierda, JUGAR con sus dos tarjetas altas.
+  - A la derecha, TU CLUB en dos filas.
+
+## Un jugador y el modo historia
+- **El modo historia tiene ahora su propia página.**
+- **En Un jugador queda una tarjeta** con la foto del capítulo que te toca, cuántos llevas y el botón «Empezar la historia» o «Seguir la historia». Debajo siguen la partida rápida y tus personajes.
+- **La página del modo historia:**
+  - el título «La gran noche del Club»;
+  - capítulos y personajes, con sus iconos;
+  - «Juegas con».
+  - Cada capítulo va en una fila:
+    - el número, o una marca verde si ya está superado;
+    - la foto del sitio, en sepia si aún está cerrado;
+    - el nombre;
+    - el premio, o el candado.
+  - El capítulo que te toca va recuadrado en rojo.
+- **El cartel de cada capítulo:**
+  - cinta con la luna y el sitio;
+  - la foto del escenario;
+  - el relato;
+  - los rivales en medallones con laurel, con su lugar;
+  - lo que ganas;
+  - «Volver» y «¡A jugar!».
+
+## Las demás pantallas
+- **Multijugador:**
+  - En línea, Local, Escenario y Tu mazo, cada una con su cinta y su icono.
+  - Las opciones llevan su icono dibujado. En el PC van en columnas.
+  - **Escenarios:** casillas con la foto de cada sitio, cuatro por fila. Los que no tienes salen en sepia y con candado; el elegido, con borde de oro y una marca.
+- **Sobres:** el sobre a la izquierda; el precio y «Abrir un sobre» a la derecha. Debajo, «Qué puede salir» con la tabla en pergamino.
+- **Mi perfil** (antes «Mi cuenta»):
+  - tu avatar en un medallón con laurel;
+  - Google con su logo y una marca si está vinculada;
+  - cambiar la contraseña;
+  - «Cerrar sesión» y «Borrar la cuenta», con su icono.
+- **Cómo se juega:**
+  - cabecera con cerrar, el libro y «Temas»;
+  - barra de progreso roja;
+  - cinta con el tema;
+  - título centrado;
+  - volutas a los lados de la carta, que sale más grande.
+- **Retos y recompensas:** la recompensa diaria y la lista de retos, en pergamino.
+- **Entrar o crear cuenta, Colección, Premios, el evento y los carteles del menú:**
+  - la misma letra, el mismo marco y los mismos botones;
+  - en los carteles, el antetítulo va en cinta.
+- **Modo ahorro** (Ajustes → gráficos): quita las sombras del pergamino.
+
+## Pruebas
+- **`t49_menu49.py`:**
+  - la portada en el móvil: el orden, el escudo al lado del título, la letra cargada, el marco, los iconos, el tutorial con su barra, las mesas, los avisos y el abanico;
+  - cada casilla sigue llevando a su página;
+  - Un jugador con su tarjeta y la página del modo historia: 10 filas con foto, 9 candados y el primer capítulo abierto;
+  - el cartel del capítulo con los rivales y su botón de jugar;
+  - Multijugador con sus iconos y escenarios en foto;
+  - Sobres con el precio al lado;
+  - Mi perfil como invitado y con cuenta y Google;
+  - el tutorial y su pregunta;
+  - que nada se sale de la pantalla en un móvil de 360 px en ninguna página del menú;
+  - que los carteles de la partida siguen como estaban;
+  - la portada en el PC: todo en una pantalla, JUGAR a la izquierda y TU CLUB a la derecha.
+- **`t49_v38inicio.py`:** ahora espera el escudo al lado del título también en vertical.
+- **El resto:** la batería de la v48, repetida sobre la v49.
+  - Las referencias de habilidades y cartas siguen idénticas (44/44 y 41/41).
+  - `t49_v46sonrisas.py` y `t49_mirar_trueque.py` fallaron en la batería por el ritmo de la máquina (los deslizamientos y la conexión de mentira) y salieron bien al repetirlas solas.
+  - El bot (`t49r_bot.py`) no dio el mismo resultado en dos vueltas, igual que el de la v48 probado ahora en esta máquina. Una de las partidas de la v49 salió idéntica a una de la v48 (mismo resumen), así que el juego no ha cambiado.

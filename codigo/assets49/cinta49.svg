@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="40" viewBox="0 0 120 40">
+<!-- Cinta roja de la v49, para border-image (trozos de 22 a cada lado): placa con las puntas en ángulo, filete de oro
+     y un segundo filete fino por dentro. En el centro todo es horizontal, así que se estira sin deformarse. -->
+<defs>
+  <linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8352b"/><stop offset=".5" stop-color="#84231c"/><stop offset="1" stop-color="#5e1510"/></linearGradient>
+  <linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc93"/><stop offset=".5" stop-color="#d0a24c"/><stop offset="1" stop-color="#8f6221"/></linearGradient>
+</defs>
+<path d="M1 20L13 2H107L119 20 107 38H13Z" fill="url(#o)"/>
+<path d="M4.2 20L14.6 4.4H105.4L115.8 20 105.4 35.6H14.6Z" fill="url(#r)"/>
+<path d="M8.2 20L16.6 7.2H103.4L111.8 20 103.4 32.8H16.6Z" fill="none" stroke="#e4bd69" stroke-width=".8" opacity=".85"/>
+<path d="M14.6 5.3H105.4" stroke="#ffffff" stroke-width=".8" opacity=".18"/>
+</svg>
