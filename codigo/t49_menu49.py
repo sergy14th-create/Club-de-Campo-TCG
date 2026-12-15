@@ -159,6 +159,16 @@ with sync_playwright() as p:
         alto.add(Math.round(el.querySelector('.t16-top > b').getBoundingClientRect().height)); alto.add('c'+Math.round(el.querySelector('.t16-kick').getBoundingClientRect().height));
         const m=el.querySelector('.t16-meld .t16-x'); if (m) meld=Math.round(m.getBoundingClientRect().width); } }
       T16.cerrar(); return { malos, vol: [...new Set(vol)], alto: [...alto], meld }; }""")
+    dib = P.evaluate("""()=>{ T16.abrir(); const r={};
+      T16.ir(TUTO16.findIndex(x=>x.id==='final')); T16.sig(); T16.sig(); let el=document.getElementById('tuto16');
+      r.abanico=[...el.querySelectorAll('.t49-abanico .t16-c')].map(f=>f.dataset.c); r.emojis=/👤🏠✨/.test(el.innerHTML);
+      const fila=el.querySelector('.t49-abanico').closest('.t16-pts > div').getBoundingClientRect(), ab=[...el.querySelectorAll('.t49-abanico img')].map(i=>i.getBoundingClientRect());
+      r.abDentro=ab.length===3 && ab.every(q=>q.left>=fila.left-1 && q.right<=fila.right+1);
+      T16.ir(TUTO16.findIndex(x=>x.id==='corrupta')); T16.sig(); el=document.getElementById('tuto16');
+      const c=el.querySelector('.t49-lc .t16-c').getBoundingClientRect(), m=el.querySelector('.t49-mazo').getBoundingClientRect(), a=el.querySelector('.t49-la').getBoundingClientRect();
+      r.mazo=!!el.querySelector('.t49-mazo img[src^="data:image"]'); r.texto=(el.querySelector('.t49-lm b')||{}).textContent; r.recuadro=!!el.querySelector('.t16-res');
+      r.debajo=m.top > c.top + c.height*0.6 && m.right <= a.left + 4 && a.top >= c.bottom - 4; T16.cerrar(); return r; }""")
+    res['dibujos_nuevos'] = {'ok': dib['abanico'] == ['personaje', 'elemento', 'lugar'] and not dib['emojis'] and dib['abDentro'] and dib['mazo'] and dib['texto'] == 'Vuelve al mazo' and not dib['recuadro'] and dib['debajo'], **dib}; muestra('dibujos_nuevos')
     res['tutorial_movil'] = {'ok': not tut['malos'] and tut['vol'] == [1] and tut['meld'] and tut['meld'] > 120 and all((isinstance(x, int) and x <= 30) or (isinstance(x, str) and int(x[1:]) <= 30) for x in tut['alto']), **tut}; muestra('tutorial_movil')
     # retos: más juntos, barra de rayitas (una por cada cosa, o 10 tramos), primero lo que se puede recoger y lo recogido al final y en gris
     re_ = P.evaluate("""()=>{ POOL.slice(0,60).forEach(t=>COL.cartas[t.id]=1); RETOS.slice(0,3).forEach(r=>COL.retos[r.id]=_hoy()); M7.pila=['inicio']; M7.ir('retos');

@@ -617,3 +617,23 @@ body.m7-on #modal .m48-op b{font-family:var(--f49);font-weight:700;font-size:20p
   #menu7 .m7-reto > .btn,#menu7 .m7-diaria > .btn{font-size:15px;min-height:34px;padding:5px 11px 4px;}
   #menu7 .m7-diaria > div > b{white-space:nowrap;}
 }
+/* ══ Tutorial: la Afinidad con sus tres cartas en abanico ══ */
+#tuto16 .t49-abanico{position:relative;display:block;flex:none;width:112px;height:80px;margin:0 2px 0 10px;}
+#tuto16 .t49-abanico .t16-c{position:absolute;left:50%;bottom:0;margin:0;transform-origin:50% 100%;}
+#tuto16 .t49-abanico .t16-c span{width:46px;border-radius:4px;box-shadow:0 3px 7px rgba(0,0,0,.4);}
+#tuto16 .t49-abanico .t16-c:nth-child(1){transform:translateX(-50%) translateX(-26px) rotate(-15deg);}
+#tuto16 .t49-abanico .t16-c:nth-child(2){transform:translateX(-50%) translateY(-4px);z-index:1;}
+#tuto16 .t49-abanico .t16-c:nth-child(3){transform:translateX(-50%) translateX(26px) rotate(15deg);z-index:2;}
+/* ══ Tutorial: cómo librarte de la Corrupta, con el mazo boca abajo y la flecha que gira hacia él ══ */
+#tuto16 .t49-librarte{display:grid;grid-template-columns:auto auto auto;grid-template-areas:"f o c" "m m a";justify-content:center;align-items:center;column-gap:8px;}
+#tuto16 .t49-lf{grid-area:f;} #tuto16 .t49-lo{grid-area:o;} #tuto16 .t49-lc{grid-area:c;}
+#tuto16 .t49-lm{grid-area:m;justify-self:end;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:-4px;}
+#tuto16 .t49-lm b{font-family:var(--f-ui);font-weight:400;font-size:21px;line-height:1;color:var(--almagre);letter-spacing:.02em;}
+#tuto16 .t49-la{grid-area:a;align-self:start;width:100%;max-width:124px;height:auto;margin-top:-2px;overflow:visible;}
+#tuto16 .t49-mazo{position:relative;display:block;width:62px;aspect-ratio:512/716;margin:6px 8px 0 0;}
+#tuto16 .t49-mazo i,#tuto16 .t49-mazo img{position:absolute;inset:0;border-radius:5px;}
+#tuto16 .t49-mazo i{background:linear-gradient(135deg,#1d3b78,#0f2148);border:1px solid #f0d48a;box-shadow:0 2px 3px rgba(0,0,0,.35);}
+#tuto16 .t49-mazo i:nth-child(1){transform:translate(7px,-6px);}
+#tuto16 .t49-mazo i:nth-child(2){transform:translate(4.5px,-4px);}
+#tuto16 .t49-mazo i:nth-child(3){transform:translate(2px,-2px);}
+#tuto16 .t49-mazo img{width:100%;height:100%;object-fit:cover;box-shadow:0 5px 10px rgba(0,0,0,.45);}

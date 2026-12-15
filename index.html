@@ -2741,6 +2741,26 @@ body.m7-on #modal .m48-op b{font-family:var(--f49);font-weight:700;font-size:20p
   #menu7 .m7-reto > .btn,#menu7 .m7-diaria > .btn{font-size:15px;min-height:34px;padding:5px 11px 4px;}
   #menu7 .m7-diaria > div > b{white-space:nowrap;}
 }
+/* ══ Tutorial: la Afinidad con sus tres cartas en abanico ══ */
+#tuto16 .t49-abanico{position:relative;display:block;flex:none;width:112px;height:80px;margin:0 2px 0 10px;}
+#tuto16 .t49-abanico .t16-c{position:absolute;left:50%;bottom:0;margin:0;transform-origin:50% 100%;}
+#tuto16 .t49-abanico .t16-c span{width:46px;border-radius:4px;box-shadow:0 3px 7px rgba(0,0,0,.4);}
+#tuto16 .t49-abanico .t16-c:nth-child(1){transform:translateX(-50%) translateX(-26px) rotate(-15deg);}
+#tuto16 .t49-abanico .t16-c:nth-child(2){transform:translateX(-50%) translateY(-4px);z-index:1;}
+#tuto16 .t49-abanico .t16-c:nth-child(3){transform:translateX(-50%) translateX(26px) rotate(15deg);z-index:2;}
+/* ══ Tutorial: cómo librarte de la Corrupta, con el mazo boca abajo y la flecha que gira hacia él ══ */
+#tuto16 .t49-librarte{display:grid;grid-template-columns:auto auto auto;grid-template-areas:"f o c" "m m a";justify-content:center;align-items:center;column-gap:8px;}
+#tuto16 .t49-lf{grid-area:f;} #tuto16 .t49-lo{grid-area:o;} #tuto16 .t49-lc{grid-area:c;}
+#tuto16 .t49-lm{grid-area:m;justify-self:end;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:-4px;}
+#tuto16 .t49-lm b{font-family:var(--f-ui);font-weight:400;font-size:21px;line-height:1;color:var(--almagre);letter-spacing:.02em;}
+#tuto16 .t49-la{grid-area:a;align-self:start;width:100%;max-width:124px;height:auto;margin-top:-2px;overflow:visible;}
+#tuto16 .t49-mazo{position:relative;display:block;width:62px;aspect-ratio:512/716;margin:6px 8px 0 0;}
+#tuto16 .t49-mazo i,#tuto16 .t49-mazo img{position:absolute;inset:0;border-radius:5px;}
+#tuto16 .t49-mazo i{background:linear-gradient(135deg,#1d3b78,#0f2148);border:1px solid #f0d48a;box-shadow:0 2px 3px rgba(0,0,0,.35);}
+#tuto16 .t49-mazo i:nth-child(1){transform:translate(7px,-6px);}
+#tuto16 .t49-mazo i:nth-child(2){transform:translate(4.5px,-4px);}
+#tuto16 .t49-mazo i:nth-child(3){transform:translate(2px,-2px);}
+#tuto16 .t49-mazo img{width:100%;height:100%;object-fit:cover;box-shadow:0 5px 10px rgba(0,0,0,.45);}
 </style>
 </head>
 <body>
@@ -25294,6 +25314,30 @@ T16.pinta = (o => function () {
   } catch (e) { console.warn('v49 tutorial', e); }
   return r;
 })(T16.pinta);
+
+// ── Dos dibujos del tutorial, rehechos ──
+// · «Para que no se te olvide»: la Afinidad ya no son tres emojis, sino las tres cartas de verdad de un personaje (su
+//   Personaje, su Elemento y su Lugar) en abanico.
+// · «Cómo librarte» (la Carta Corrupta): en vez del recuadro «Vuelve al mazo», un mazo boca abajo con nuestros dorsos y
+//   una flecha que sale de la Corrupta, baja y gira hacia el mazo.
+try {
+  F16.puntos = (o => function () {
+    const abanico = `<span class="t49-abanico" aria-label="Personaje, Elemento y Lugar del mismo personaje">${_c16('personaje', '', 'mini')}${_c16('elemento', '', 'mini')}${_c16('lugar', '', 'mini')}</span>`;
+    return o.apply(this, arguments).replace(/<span class="t16-big">👤🏠✨<\/span>/, abanico);
+  })(F16.puntos);
+} catch (e) { console.warn('v49 tutorial puntos', e); }
+try {
+  const T = TUTO16.find(x => x.id === 'corrupta'), p = T && T.pasos.find(x => x.t === 'Cómo librarte');
+  const dorso = () => { try { return CB_BLUE; } catch (e) { return ''; } };
+  if (p) p.f = () => `<div class="t49-librarte">
+      <div class="t33-fers t49-lf"><span>${_fer16()}${_fer16()}${_fer16()}</span><small>${PRECIO_CORRUPTA33} fichas Ferlaner</small></div>
+      <b class="t16-op t49-lo">+</b>
+      <div class="t49-lc">${_c16('corrupta', 'Carta Corrupta')}</div>
+      <div class="t49-lm"><span class="t49-mazo" aria-hidden="true"><i></i><i></i><i></i><img src="${dorso()}" alt=""></span><b>Vuelve al mazo</b></div>
+      <svg class="t49-la" viewBox="0 0 100 86" aria-hidden="true"><defs><marker id="t49fl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0302a"/></marker></defs>
+        <path d="M52 3C54 40 46 62 12 64" fill="none" stroke="#b0302a" stroke-width="6" stroke-linecap="round" marker-end="url(#t49fl)"/></svg>
+    </div>`;
+} catch (e) { console.warn('v49 tutorial corrupta', e); }
 
 // ══════════════ v5: GUARDADO, AJUSTES, TECLADO, SEGUNDO PLANO ══════════════
 const DEBUG = new URLSearchParams(location.search).get('debug') === '1';

@@ -136,6 +136,16 @@ Rediseño de las pantallas del menú a partir de las imágenes de referencia. So
   - los avisos de la prueba de confianza a lo ancho;
   - en Retos: el orden, el gris, cuántas rayitas lleva cada barra y cuántas están llenas.
 
+## Dos dibujos del tutorial, rehechos (cuarto arreglo del mismo día)
+- **«Para que no se te olvide»:** la Afinidad ya no son tres emojis. Son las tres cartas de verdad de Naiara en abanico: su Personaje, su Elemento (el Patito Soviético) y su Lugar (Bender).
+- **«Cómo librarte» (la Carta Corrupta):**
+  - el recuadro «Vuelve al mazo» pasa a ser un mazo boca abajo con nuestros dorsos azules, con «Vuelve al mazo» debajo;
+  - la flecha sale de la Corrupta, baja y gira hacia la izquierda hasta el mazo.
+- **`t49_menu49.py` lo comprueba:**
+  - las tres cartas del abanico, dentro de su recuadro;
+  - el mazo con su dorso;
+  - la flecha entre la Corrupta y el mazo.
+
 ## Pruebas
 - **`t49_menu49.py`:**
   - la portada en el móvil: el orden, el escudo al lado del título, la letra cargada, el marco, los iconos, el tutorial con su barra, las mesas, los avisos y el abanico;

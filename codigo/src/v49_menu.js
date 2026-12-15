@@ -280,3 +280,27 @@ T16.pinta = (o => function () {
   } catch (e) { console.warn('v49 tutorial', e); }
   return r;
 })(T16.pinta);
+
+// ── Dos dibujos del tutorial, rehechos ──
+// · «Para que no se te olvide»: la Afinidad ya no son tres emojis, sino las tres cartas de verdad de un personaje (su
+//   Personaje, su Elemento y su Lugar) en abanico.
+// · «Cómo librarte» (la Carta Corrupta): en vez del recuadro «Vuelve al mazo», un mazo boca abajo con nuestros dorsos y
+//   una flecha que sale de la Corrupta, baja y gira hacia el mazo.
+try {
+  F16.puntos = (o => function () {
+    const abanico = `<span class="t49-abanico" aria-label="Personaje, Elemento y Lugar del mismo personaje">${_c16('personaje', '', 'mini')}${_c16('elemento', '', 'mini')}${_c16('lugar', '', 'mini')}</span>`;
+    return o.apply(this, arguments).replace(/<span class="t16-big">👤🏠✨<\/span>/, abanico);
+  })(F16.puntos);
+} catch (e) { console.warn('v49 tutorial puntos', e); }
+try {
+  const T = TUTO16.find(x => x.id === 'corrupta'), p = T && T.pasos.find(x => x.t === 'Cómo librarte');
+  const dorso = () => { try { return CB_BLUE; } catch (e) { return ''; } };
+  if (p) p.f = () => `<div class="t49-librarte">
+      <div class="t33-fers t49-lf"><span>${_fer16()}${_fer16()}${_fer16()}</span><small>${PRECIO_CORRUPTA33} fichas Ferlaner</small></div>
+      <b class="t16-op t49-lo">+</b>
+      <div class="t49-lc">${_c16('corrupta', 'Carta Corrupta')}</div>
+      <div class="t49-lm"><span class="t49-mazo" aria-hidden="true"><i></i><i></i><i></i><img src="${dorso()}" alt=""></span><b>Vuelve al mazo</b></div>
+      <svg class="t49-la" viewBox="0 0 100 86" aria-hidden="true"><defs><marker id="t49fl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b0302a"/></marker></defs>
+        <path d="M52 3C54 40 46 62 12 64" fill="none" stroke="#b0302a" stroke-width="6" stroke-linecap="round" marker-end="url(#t49fl)"/></svg>
+    </div>`;
+} catch (e) { console.warn('v49 tutorial corrupta', e); }
