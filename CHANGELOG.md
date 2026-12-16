@@ -63,6 +63,14 @@ En el capítulo 1 del modo historia el rival es ahora el modelo `Zurdo_Club_de_C
   - que rodillas y pies no se ven.
 - **No repetido:** la batería entera. El cambio solo toca la escala y la posición del modelo; se han repetido `t53_zurdo53.py` y `t53_web53.py`.
 
+## Arreglo del mismo día: los cascos, más arriba cuando van al cuello
+- **Qué cambia:** cuando lleva los cascos al cuello quedan un poco más arriba, bajo la mandíbula y alrededor del cuello. Antes parecía que le salían de los hombros.
+- **Cuánto:** 0,07 unidades del modelo (un tercio de la altura de una carta).
+- **Cómo:** las tres piezas de los cascos van dentro de un grupo que sube solo mientras están al cuello. Su animación no se toca.
+- **Puestos, igual que antes:** al ponérselos la subida se va quitando poco a poco, así que en la cabeza quedan exactamente donde los pone el GLB. Al quitárselos vuelve igual de suave.
+- **Único retoque dentro del modelo:** lo demás sigue tal cual viene en el GLB.
+- **Pruebas:** `t53_zurdo53.py` comprueba la subida al cuello (segundos 10, 40 y 170), que es cero con los cascos puestos (segundo 100) y que el paso entre una y otra no da saltos.
+
 ## Archivos
 - **`modelos/zurdo.glb`:** el modelo.
 - **`codigo/src/v53_gltfloader.js`:** el GLTFLoader de three.js r128 (licencia MIT).

@@ -88,7 +88,10 @@ with sync_playwright() as p:
     res['recorrido'] = {'ok': rec['frente'] == 0 and rec['fuera'] == 0 and rec['nan'] == 0 and abs(rec['esc'] / rec['base'] - 1.35) < 0.01 and rec['tapadas'] == 0 and rec['manosTapadas'] == 0 and rec['piesVistos'] == 0 and rec['maxArriba'] > rec['techo'] - 40,
                         'cartas_de_frente': rec['frente'], 'fuera': rec['fuera'], 'aumento': round(rec['esc'] / rec['base'], 3), 'cartas_tapadas_por_la_mesa': rec['tapadas'], 'manos_tapadas': rec['manosTapadas'], 'pies_a_la_vista': rec['piesVistos'], 'cabeza_px': round(rec['maxArriba']), 'barra_px': rec['techo']}
     puestos = [i * 0.5 for i, y in enumerate(cas) if y > 0.7]
-    res['cascos'] = {'ok': max(cas[:118]) < 0.5 and puestos and 60 < puestos[0] < 66 and 130 < puestos[-1] < 140 and max(cas[290:]) < 0.5, 'se_los_pone': puestos[0] if puestos else None, 'se_los_quita': puestos[-1] if puestos else None}
+    sube = P.evaluate("()=>{ const g = Z53.nodos.Cascos.parent, o = {}; for (const t of [10, 40, 62, 100, 136, 170]) { Z53.ir(t); o[t] = [+g.position.y.toFixed(4), +Z53.nodos.Cascos.position.y.toFixed(3)]; } return { o, nombre: g.name, hijos: g.children.map(c => c.name) }; }")
+    saltos = max(abs(a - b2) for a, b2 in zip(cas, cas[1:]))
+    res['cascos'] = {'ok': max(cas[:118]) < 0.56 and min(cas[:118]) > 0.49 and puestos and 60 < puestos[0] < 66 and 130 < puestos[-1] < 140 and max(cas[290:]) < 0.56 and sube['nombre'] == 'Cascos_al_cuello' and sorted(sube['hijos']) == ['Casco_L', 'Casco_R', 'Cascos']
+                     and abs(sube['o']['10'][0] - 0.07) < 1e-3 and sube['o']['100'][0] == 0 and abs(sube['o']['170'][0] - 0.07) < 1e-3 and 0 < sube['o']['62'][0] < 0.07 and saltos < 0.15, 'al_cuello': round(cas[20], 3), 'puestos': round(cas[200], 3), 'subida': sube['o'], 'mayor_paso': round(saltos, 3), 'se_los_pone': puestos[0] if puestos else None, 'se_los_quita': puestos[-1] if puestos else None}
     sale = [i * 0.5 for i, k in enumerate(kan) if k[0] > 0.5]
     res['canguro'] = {'ok': bool(sale) and 150 < sale[0] < 154 and 160 < sale[-1] < 164 and all(abs(k[1]) < 0.95 and abs(k[2]) < 0.95 for k in kan if k[0] > 0.5) and all(k[0] < 0.01 for k in kan[:300]), 'desde': sale[0] if sale else None, 'hasta': sale[-1] if sale else None}
 

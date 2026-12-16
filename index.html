@@ -30354,6 +30354,8 @@ const Z53 = (() => {
   let HOLD = null, MODELO = null, mixer = null, accion = null, clip = null, nodos = {}, slots53 = [], pid = -1, esc = 0, escObj = 0, techo = -1, cuadro = 0, prev = 0, pausa = false;
   // luz frontal suave y cálida para la cara: existe siempre (apagada) para no recompilar materiales al encenderla
   const LUZ = new THREE.PointLight(lin(0xffe2bd), 0, 8, 2); LUZ.position.set(0, 3, 0); scene.add(LUZ);
+  let CUELLO = null;
+  function subeCascos() { if (!CUELLO) return; const y = nodos.Cascos.position.y, k = Math.max(0, Math.min(1, (y - 0.46) / 0.16)); CUELLO.position.y = Z53.subeCascos * (1 - k * k * (3 - 2 * k)); }
   const _v = new THREE.Vector3(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _m = new THREE.Matrix4(), _mi = new THREE.Matrix4(), _qa = new THREE.Quaternion(), _pa = new THREE.Vector3();
   const GIRA = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);   // el dorso de la carta del juego, hacia el jugador
 
@@ -30385,6 +30387,9 @@ const Z53 = (() => {
       });
       slots53 = CARTAS.map(n => nodos[n]); if (slots53.some(x => !x)) throw new Error('faltan las cartas del GLB');
       slots53.forEach(c => { c.visible = false; });   // sus cartas no se dibujan: en su sitio van las de verdad
+      // Arreglo: los cascos, cuando van al cuello, un poco más arriba (parecía que le salían de los hombros). Sus tres piezas
+      // se meten en un grupo que solo sube mientras están al cuello; su animación no se toca y, puestos, quedan donde estaban.
+      if (nodos.Cascos && nodos.Casco_R && nodos.Casco_L) { CUELLO = new THREE.Group(); CUELLO.name = 'Cascos_al_cuello'; nodos.Cascos.parent.add(CUELLO); CUELLO.add(nodos.Cascos, nodos.Casco_R, nodos.Casco_L); }
       mixer = new THREE.AnimationMixer(MODELO); E.mezcladores++;
       accion = mixer.clipAction(clip); accion.setLoop(THREE.LoopRepeat, Infinity); accion.timeScale = 1; mixer.timeScale = 1; accion.play();
       E.estado = 'listo'; E.dur = clip.duration; prev = 0;
@@ -30474,6 +30479,7 @@ const Z53 = (() => {
     cuadro++;
     const ahora = performance.now(), dt = prev ? (ahora - prev) / 1000 : 0; prev = ahora;
     if (!pausa) mixer.update(dt);
+    subeCascos();
     if (nodos.Canguro) nodos.Canguro.visible = nodos.Canguro.scale.x > 0.001;   // mientras no ha salido (escala 0 en la animación) no se manda a dibujar
     LUZ.intensity = Z53.luz;
     cartas();
@@ -30502,8 +30508,8 @@ const Z53 = (() => {
       manos: [W('Mano_R'), W('Mano_L')].map(v => v.toArray().map(x => +x.toFixed(3))), cascos: +S('Cascos').toFixed(3), cascosY: +((W('Cascos').y - HOLD.position.y) / esc).toFixed(3), canguro: +S('Canguro').toFixed(3), canguroP: pr(W('Canguro')),
       cartasP: rh.map(m => m.getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(3))), sitiosGLB: slots53.map(c => c.getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(3))), luz: LUZ.intensity });
   }
-  function ir(t) { if (accion) { accion.time = ((t % clip.duration) + clip.duration) % clip.duration; mixer.update(0); if (nodos.Canguro) nodos.Canguro.visible = nodos.Canguro.scale.x > 0.001; MODELO.updateMatrixWorld(true); cartas(); shadowsDirty = true; } }
-  return { estado, ir, cargar, sitios, luz: 1.1, url: null, get pausa() { return pausa; }, set pausa(v) { pausa = !!v; prev = 0; }, get nodos() { return nodos; }, get HOLD() { return HOLD; }, get _d() { return { esc, escObj, techo, cuadro }; }, get mixer() { return mixer; }, _reintenta() { if (E.estado === 'error') { E.estado = 'sin_cargar'; E.error = null; Z52.cedido = true; } } };
+  function ir(t) { if (accion) { accion.time = ((t % clip.duration) + clip.duration) % clip.duration; mixer.update(0); subeCascos(); if (nodos.Canguro) nodos.Canguro.visible = nodos.Canguro.scale.x > 0.001; MODELO.updateMatrixWorld(true); cartas(); shadowsDirty = true; } }
+  return { estado, ir, cargar, sitios, luz: 1.1, subeCascos: 0.07, url: null, get pausa() { return pausa; }, set pausa(v) { pausa = !!v; prev = 0; }, get nodos() { return nodos; }, get HOLD() { return HOLD; }, get _d() { return { esc, escObj, techo, cuadro }; }, get mixer() { return mixer; }, _reintenta() { if (E.estado === 'error') { E.estado = 'sin_cargar'; E.error = null; Z52.cedido = true; } } };
 })();
 window.Z53 = Z53;
 Z52.cedido = true;   // el muñeco de la v52 solo sale si el GLB falla
