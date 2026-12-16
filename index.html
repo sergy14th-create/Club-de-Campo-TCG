@@ -30344,7 +30344,8 @@ window.Z52 = Z52;
 //   las cartas DE VERDAD de la mano del rival (dorso azul del juego, las que roba, juega y descarta), colocadas cada
 //   fotograma donde el GLB dice que van. Así el número es el real, no hay cartas duplicadas flotando delante y siguen
 //   las animaciones del juego. Como no van pegadas a los huesos de las manos, cuando las suelta se quedan en el aire.
-// · Tamaño: lo más grande que cabe sin meterse debajo de los paneles de arriba, hasta el 60 % del ancho del respaldo.
+// · Tamaño: un 35 % más de lo que cabría sin meterse debajo de los paneles de arriba (así lo pidió Ser: el pelo puede
+//   quedar un poco por detrás de ellos), bajado hasta que el canto de la mesa le queda por la cintura.
 
 const Z53 = (() => {
   const URL53 = 'modelos/zurdo.glb', CARTAS = ['Carta_01', 'Carta_02', 'Carta_03', 'Carta_04', 'Carta_05', 'Carta_06'];
@@ -30403,7 +30404,16 @@ const Z53 = (() => {
       techo = y;
     } catch (e) { }
   }
-  const radio = s => 5.06 + 0.42 * s, suelo = s => 0.24 - 0.14 * s;
+  const radio = s => 5.06 + 0.42 * s, suelo0 = s => 0.24 - 0.14 * s;
+  // Arreglo del mismo día: un 35 % más grande que lo que cabría bajo los paneles, y más abajo. El borde de la mesa le
+  // queda por la cintura: se baja hasta que el canto de la mesa (visto desde el jugador) tapa justo hasta el pie de las
+  // cartas, así que piernas y pantalón quedan detrás de la mesa y las manos y las cartas asoman por encima.
+  const FACTOR = 1.35, PIE_CARTAS = 0.145;   // altura del modelo (en sus unidades) que queda a ras del canto
+  let suelo = suelo0;
+  function tapaMesa(r, uc, yc) {   // hasta qué altura tapa la mesa (canto de cuero y tablero) a esa distancia del centro
+    let m = -9; const P = [[5.0, 0.008]]; for (let i = 0; i <= 40; i++) { const t = i / 40 * Math.PI; P.push([4.68 + 0.3 * Math.cos(t), 0.112 + 0.18 * Math.sin(t)]); }
+    for (const [rp, yp] of P) if (rp < r) m = Math.max(m, yc + (yp - yc) * (r - uc) / (rp - uc)); return m;
+  }
   // Se mide con la cámara en su sitio de reposo (la del jugador), no con la del momento: así no cambia de tamaño cuando
   // la cámara se balancea, tiembla o hace un plano de duelo. Solo se recalcula si cambia la pantalla o los paneles.
   let camRef = null, clave = '';
@@ -30417,8 +30427,10 @@ const Z53 = (() => {
       // tope: la cabeza, el 60 % del ancho con que se ve el respaldo (que está más lejos que él)
       const dC = Math.hypot(camRef.position.x - Math.sin(a) * 6.3, camRef.position.z - Math.cos(a) * 6.3), dR = Math.hypot(camRef.position.x - Math.sin(a) * 8.9, camRef.position.z - Math.cos(a) * 8.9);
       let s = 0.6 * 5.3 * (dC / dR) / ANCHO_CABEZA;
-      for (; s > 0.8; s -= 0.025) { _v.set(Math.sin(a) * radio(s), suelo(s) + (ALTO + 0.07) * s, Math.cos(a) * radio(s)).project(camRef); if ((1 - _v.y) / 2 * H >= lim) break; }
-      escObj = s; E.relRespaldo = 5.3 * dC / dR;
+      for (; s > 0.8; s -= 0.025) { _v.set(Math.sin(a) * radio(s), suelo0(s) + (ALTO + 0.07) * s, Math.cos(a) * radio(s)).project(camRef); if ((1 - _v.y) / 2 * H >= lim) break; }
+      E.escBase = +s.toFixed(3); s *= FACTOR;
+      const uc = camRef.position.x * Math.sin(a) + camRef.position.z * Math.cos(a), y0 = tapaMesa(radio(s) - 0.36 * s, uc, camRef.position.y) - PIE_CARTAS * s; suelo = () => y0;
+      escObj = s; E.relRespaldo = 5.3 * dC / dR; E.factor = FACTOR;
     }
     esc = ya || !esc ? escObj : esc + (escObj - esc) * 0.35;
     HOLD.position.set(Math.sin(a) * radio(esc), suelo(esc), Math.cos(a) * radio(esc)); HOLD.rotation.y = a + Math.PI; HOLD.scale.setScalar(esc); HOLD.updateMatrixWorld(true);

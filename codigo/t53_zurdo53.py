@@ -71,16 +71,22 @@ with sync_playwright() as p:
     res['no_se_reinicia'] = {'ok': a < b1 < c['t'] < d['t'] and d['cargas'] == 1 and d['mezcladores'] == 1 and c['n'] == c['cj'], 'tiempos': [a, b1, c['t'], d['t']], 'tras_turno': c, 'cargas': d['cargas'], 'mezcladores': d['mezcladores']}
 
     # recorrido entero de la animación: cartas siempre de espaldas, dentro de la pantalla, cabeza por debajo de la barra
-    rec = P.evaluate("""()=>{ let frente = 0, fuera = 0, maxArriba = 1e9, nan = 0; const cas = [], kan = [];
+    rec = P.evaluate("""()=>{ let frente = 0, fuera = 0, maxArriba = 1e9, nan = 0, tapadas = 0, manosTapadas = 0, piesVistos = 0; const cas = [], kan = [];
       for (let t = 0; t < 180; t += 0.5) { Z53.ir(t); const e = Z53.estado();
         for (const m of cardG.children) if (m.userData.role === 'rhand') { m.position.copy(m.userData.base.p); m.quaternion.copy(m.userData.base.q); m.updateMatrixWorld(true);
           const z = new THREE.Vector3(0, 0, 1).applyQuaternion(m.getWorldQuaternion(new THREE.Quaternion())), w = m.getWorldPosition(new THREE.Vector3()), c = cam.position.clone().sub(w); if (z.dot(c) >= 0) frente++;
           const q = w.project(cam); if (Math.abs(q.x) > 1 || Math.abs(q.y) > 1) fuera++; if (!Number.isFinite(q.x)) nan++; }
         const top = new THREE.Vector3(); Z53.nodos.Cabeza.getWorldPosition(top); top.y += 0.6 * e.esc; top.project(cam); maxArriba = Math.min(maxArriba, (1 - top.y) / 2 * innerHeight);
+        // el pie de las cartas y las manos, por encima del canto de la mesa visto desde el jugador (rayo de la cámara a ese punto: no cruza el canto de cuero)
+        const libre = w => { const c = cam.position, d = w.clone().sub(c); for (let i = 1; i < 200; i++) { const q = c.clone().addScaledVector(d, i / 200), r = Math.hypot(q.x, q.z); if (r < 5.0 && q.y < 0.008) return false; const dr = (r - 4.68) / 0.3, dy = (q.y - 0.112) / 0.18; if (dr * dr + dy * dy < 1) return false; } return true; };
+        for (const n of ['Carta_01', 'Carta_03', 'Carta_06']) { if (!libre(Z53.nodos[n].localToWorld(new THREE.Vector3(0, -0.07, 0)))) tapadas++; }
+        for (const n of ['Mano_R', 'Mano_L']) if (!libre(Z53.nodos[n].getWorldPosition(new THREE.Vector3()))) manosTapadas++;
+        { const rod = Z53.nodos.Pierna_R.getWorldPosition(new THREE.Vector3()); if (libre(rod) && libre(Z53.nodos.Pie_R.getWorldPosition(new THREE.Vector3()))) piesVistos++; }
         cas.push(e.cascosY); kan.push([e.canguro, e.canguroP[0], e.canguroP[1]]); }
-      return { frente, fuera, nan, maxArriba, cas, kan, techo: Z53.estado().techo }; }""")
+      return { frente, fuera, nan, maxArriba, cas, kan, techo: Z53.estado().techo, tapadas, manosTapadas, piesVistos, esc: Z53.estado().esc, base: Z53.estado().escBase }; }""")
     cas = rec['cas']; kan = rec['kan']
-    res['recorrido'] = {'ok': rec['frente'] == 0 and rec['fuera'] == 0 and rec['nan'] == 0 and rec['maxArriba'] >= rec['techo'], 'cartas_de_frente': rec['frente'], 'fuera': rec['fuera'], 'cabeza_px': round(rec['maxArriba']), 'barra_px': rec['techo']}
+    res['recorrido'] = {'ok': rec['frente'] == 0 and rec['fuera'] == 0 and rec['nan'] == 0 and abs(rec['esc'] / rec['base'] - 1.35) < 0.01 and rec['tapadas'] == 0 and rec['manosTapadas'] == 0 and rec['piesVistos'] == 0 and rec['maxArriba'] > rec['techo'] - 40,
+                        'cartas_de_frente': rec['frente'], 'fuera': rec['fuera'], 'aumento': round(rec['esc'] / rec['base'], 3), 'cartas_tapadas_por_la_mesa': rec['tapadas'], 'manos_tapadas': rec['manosTapadas'], 'pies_a_la_vista': rec['piesVistos'], 'cabeza_px': round(rec['maxArriba']), 'barra_px': rec['techo']}
     puestos = [i * 0.5 for i, y in enumerate(cas) if y > 0.7]
     res['cascos'] = {'ok': max(cas[:118]) < 0.5 and puestos and 60 < puestos[0] < 66 and 130 < puestos[-1] < 140 and max(cas[290:]) < 0.5, 'se_los_pone': puestos[0] if puestos else None, 'se_los_quita': puestos[-1] if puestos else None}
     sale = [i * 0.5 for i, k in enumerate(kan) if k[0] > 0.5]
@@ -129,7 +135,7 @@ with sync_playwright() as p:
     em = P.evaluate("()=>Z53.estado()")
     P.evaluate("()=>Z53.ir(157)"); P.wait_for_timeout(500); P.screenshot(path=f'{OUT}/movil_canguro.png'); ek = P.evaluate("()=>Z53.estado()")
     P.evaluate("()=>Z53.ir(100)"); P.wait_for_timeout(500); P.screenshot(path=f'{OUT}/movil_cascos.png')
-    res['movil'] = {'ok': em['estado'] == 'listo' and em['arriba'] >= em['techo'] and em['esc'] > 1.8 and abs(ek['canguroP'][0]) < 0.95 and ek['canguro'] > 0.5 and em['cartasJuego'] == em['n'] and not em.get('fallo'),
+    res['movil'] = {'ok': em['estado'] == 'listo' and em['arriba'] >= em['techo'] - 40 and abs(em['esc'] / em['escBase'] - 1.35) < 0.01 and em['esc'] > 2.2 and abs(ek['canguroP'][0]) < 0.95 and ek['canguro'] > 0.5 and em['cartasJuego'] == em['n'] and not em.get('fallo'),
                     'esc': em['esc'], 'cabeza_px': round(em['arriba']), 'paneles_px': round(em['techo']), 'cabeza_respaldo': em['cabezaRespaldo'], 'canguro': ek['canguroP']}
     errs += [l for l in logs2 if 'PAGEERROR' in l or ('[error]' in l and 'favicon' not in l and 'net::' not in l)]
     b.close()

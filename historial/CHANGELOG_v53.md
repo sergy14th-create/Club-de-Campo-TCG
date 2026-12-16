@@ -49,6 +49,20 @@ En el capítulo 1 del modo historia el rival es ahora el modelo `Zurdo_Club_de_C
 ## Si el GLB no carga
 - Sale el muñeco de la v52 y las cartas van como antes.
 
+## Arreglo del mismo día: un 35 % más grande y más abajo
+- **Tamaño:** el Zurdo es un 35 % más grande que antes (escala uniforme de 1,35 sobre el grupo que contiene el GLB). Por dentro no se toca nada: proporciones, materiales, luz, sombras y los 180 segundos siguen igual.
+- **Más abajo:** el borde de la mesa le queda por la cintura. Se baja hasta que el canto, visto desde el jugador, tapa justo hasta el pie de las cartas.
+- **Qué se ve:** cabeza, torso, brazos, manos y cartas. Rodillas, piernas y pies quedan detrás de la mesa.
+- **Lo que cede:** con el 35 % no cabe entero bajo los paneles de arriba. Lo eligió Ser sabiéndolo.
+  - Bajarlo solo liberaba sitio para un 5 % en móvil y un 11 % en PC, porque las piernas ya estaban casi tapadas.
+  - En el peor momento (cascos puestos, hacia el segundo 110) la cabeza se mete bajo los paneles unos 9 px en móvil y hasta 28 px en una ventana grande de PC.
+- **El pantalón** puede asomar un poco entre las cartas cuando tiene menos de cuatro.
+- **Pruebas:** `t53_zurdo53.py` comprueba ahora, en los 180 segundos:
+  - que el aumento es de 1,35;
+  - que ni el pie de las cartas ni las manos quedan tapados por la mesa;
+  - que rodillas y pies no se ven.
+- **No repetido:** la batería entera. El cambio solo toca la escala y la posición del modelo; se han repetido `t53_zurdo53.py` y `t53_web53.py`.
+
 ## Archivos
 - **`modelos/zurdo.glb`:** el modelo.
 - **`codigo/src/v53_gltfloader.js`:** el GLTFLoader de three.js r128 (licencia MIT).
