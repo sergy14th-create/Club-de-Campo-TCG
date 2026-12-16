@@ -12,7 +12,8 @@
 //   quedar un poco por detrás de ellos), bajado hasta que el canto de la mesa le queda por la cintura.
 
 // v54: lo mismo sirve para cualquier rival con su GLB (el mismo esqueleto, las mismas seis cartas y un clip «Partida»):
-// cada uno es una instancia de rival53() con su archivo, su mezclador y su condición para salir. Solo sale uno a la vez.
+// cada uno es una instancia de rival53() con su archivo, su mezclador y su condición para salir. Si en la mesa hay dos
+// (v55: Alex y Guille en el capítulo 2), salen los dos, cada uno en su sitio; la luz frontal va con el que tiene el turno.
 const RIVALES53 = [];
 // luz frontal suave y cálida para la cara: existe siempre (apagada) para no recompilar materiales al encenderla
 const LUZ53 = new THREE.PointLight(lin(0xffe2bd), 0, 8, 2); LUZ53.position.set(0, 3, 0); scene.add(LUZ53);
@@ -29,7 +30,6 @@ function rival53(CFG) {
   function activo() {
     try {
       if (!G || !G.players || !slots.length) return -1;
-      for (const r of RIVALES53) { if (r === API) break; if (r.visible) return -1; }   // solo un rival en 3D a la vez
       const i = CFG.activo(); return i >= 0 && slots[i] ? i : -1;
     } catch (e) { return -1; }
   }
@@ -118,7 +118,7 @@ function rival53(CFG) {
     }
     // ¿cabe a lo ancho? (hombros, brazos y lo que lleve en las manos: medio metro del modelo a cada lado)
     let xm = 0; const px = Math.sin(a) * radio(s), pz = Math.cos(a) * radio(s);
-    for (const lx of [-0.5, 0.5]) { _v.set(px + lx * Math.cos(g) * s, y0 + 0.7 * s, pz - lx * Math.sin(g) * s).project(camRef); xm = Math.max(xm, Math.abs(_v.x)); }
+    for (const lx of (CFG.lados || [-0.5, 0.5])) { _v.set(px + lx * Math.cos(g) * s, y0 + 0.7 * s, pz - lx * Math.sin(g) * s).project(camRef); xm = Math.max(xm, Math.abs(_v.x)); }
     return { a, s, base, y0, g, cabe: xm <= 0.96, rel: 5.3 * dC / dR };
   }
   function coloca(ya) {
@@ -137,7 +137,7 @@ function rival53(CFG) {
     }
     esc = ya || !esc ? escObj : esc + (escObj - esc) * 0.35;
     HOLD.position.set(Math.sin(angulo) * radio(esc), suelo(esc), Math.cos(angulo) * radio(esc)); HOLD.rotation.y = giro; HOLD.scale.setScalar(esc); HOLD.updateMatrixWorld(true);
-    LUZ.position.set(HOLD.position.x + Math.sin(giro) * 1.5 * esc, suelo(esc) + 1.15 * esc, HOLD.position.z + Math.cos(giro) * 1.5 * esc); LUZ.distance = 5 * esc;
+    API.luzEn.set(HOLD.position.x + Math.sin(giro) * 1.5 * esc, suelo(esc) + 1.15 * esc, HOLD.position.z + Math.cos(giro) * 1.5 * esc); API.luzDist = 5 * esc;
     E.cabezaRespaldo = +(ANCHO_CABEZA * esc / E.relRespaldo).toFixed(3);
   }
 
@@ -169,7 +169,7 @@ function rival53(CFG) {
 
   function update() {
     const p = activo();
-    if (p < 0) { if (HOLD && HOLD.visible) { HOLD.visible = false; LUZ.intensity = 0; clave = ''; shadowsDirty = true; needRebuild = true; } pid = -1; return; }
+    if (p < 0) { if (HOLD && HOLD.visible) { HOLD.visible = false; clave = ''; shadowsDirty = true; needRebuild = true; } pid = -1; return; }
     if (E.estado === 'sin_cargar') cargar();   // mientras llega no sale el de respaldo: solo si falla
     if (E.estado !== 'listo') return;
     if (p !== pid || !HOLD.visible) { pid = p; HOLD.visible = true; coloca(true); prev = 0; }
@@ -179,7 +179,6 @@ function rival53(CFG) {
     if (!pausa) mixer.update(dt);
     subeCascos();
     if (nodos.Canguro) nodos.Canguro.visible = nodos.Canguro.scale.x > 0.001;   // mientras no ha salido (escala 0 en la animación) no se manda a dibujar
-    LUZ.intensity = API.luz;
     cartas();
     if (cuadro % (FXQ >= 1 ? 2 : 6) === 0) shadowsDirty = true;
   }
@@ -188,7 +187,7 @@ function rival53(CFG) {
     const o = Object.assign({ visible: !!(HOLD && HOLD.visible), pid }, E);
     if (!o.visible) return o;
     const pr = v => { const w = v.clone().project(cam); return [+w.x.toFixed(3), +w.y.toFixed(3)]; }, W = n => nodos[n].getWorldPosition(new THREE.Vector3()), S = n => nodos[n].getWorldScale(new THREE.Vector3()).x / esc;
-    const rh = cardG.children.filter(m => m.userData.role === 'rhand');
+    const mias = new Set(G.players[pid].hand.map(c => c.uid)), rh = cardG.children.filter(m => m.userData.role === 'rhand' && mias.has(m.userData.tk));
     return Object.assign(o, { t: +accion.time.toFixed(3), bucle: accion.loop === THREE.LoopRepeat && accion.repetitions === Infinity, vel: accion.timeScale * mixer.timeScale, corriendo: accion.isRunning(), esc: +esc.toFixed(3),
       n: G.players[pid].hand.length, cartasJuego: rh.length, cartasGLBvisibles: slots53.filter(c => c.visible).length, lote: RB.on,
       cabeza: pr(W('Cabeza')), arriba: (1 - _v.set(0, ALTO, 0).applyMatrix4(HOLD.matrixWorld).project(cam).y) / 2 * innerHeight, techo,
@@ -196,11 +195,21 @@ function rival53(CFG) {
       cartasP: rh.map(m => m.getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(3))), sitiosGLB: slots53.map(c => c.getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(3))), luz: LUZ.intensity });
   }
   function ir(t) { if (accion) { accion.time = ((t % clip.duration) + clip.duration) % clip.duration; mixer.update(0); subeCascos(); if (nodos.Canguro) nodos.Canguro.visible = nodos.Canguro.scale.x > 0.001; MODELO.updateMatrixWorld(true); cartas(); shadowsDirty = true; } }
-  const API = { nombre: CFG.nombre, get visible() { return !!(HOLD && HOLD.visible); }, update, cartas, fallo: e => { if (!E.fallo) { E.fallo = String(e && e.stack || e); console.error('Z53 ' + CFG.nombre, e); } }, estado, ir, cargar, sitios, luz: 1.1, subeCascos: 0.07, url: null, get pausa() { return pausa; }, set pausa(v) { pausa = !!v; prev = 0; }, get nodos() { return nodos; }, get HOLD() { return HOLD; }, get _d() { return { esc, escObj, techo, cuadro }; }, get mixer() { return mixer; }, _reintenta() { if (E.estado === 'error') { E.estado = 'sin_cargar'; E.error = null; if (CFG.respaldo) Z52.cedido = true; } } };
+  const API = { nombre: CFG.nombre, luzEn: new THREE.Vector3(), luzDist: 8, get pid() { return pid; }, get visible() { return !!(HOLD && HOLD.visible); }, update, cartas, fallo: e => { if (!E.fallo) { E.fallo = String(e && e.stack || e); console.error('Z53 ' + CFG.nombre, e); } }, estado, ir, cargar, sitios, luz: 1.1, subeCascos: 0.07, url: null, get pausa() { return pausa; }, set pausa(v) { pausa = !!v; prev = 0; }, get nodos() { return nodos; }, get HOLD() { return HOLD; }, get _d() { return { esc, escObj, techo, cuadro }; }, get mixer() { return mixer; }, _reintenta() { if (E.estado === 'error') { E.estado = 'sin_cargar'; E.error = null; if (CFG.respaldo) Z52.cedido = true; } } };
   RIVALES53.push(API); return API;
 }
 // una sola vez para todos: avanzar cada fotograma, recolocar sus cartas al rehacerlas y no «congelarlas» en un lote
-fxUpdate = (o => function (dt) { o.apply(this, arguments); for (const r of RIVALES53) { try { r.update(); } catch (e) { r.fallo(e); } } })(fxUpdate);
+// La luz frontal es una sola: va con el rival en 3D que tiene el turno (o con el único que haya). Al cambiar, se apaga,
+// salta y se enciende, en vez de cruzar la mesa.
+const LZ53 = { de: null, k: 0, prev: 0 };
+function luz53() {
+  const vis = RIVALES53.filter(r => r.visible), ahora = performance.now(), dt = Math.min(0.1, LZ53.prev ? (ahora - LZ53.prev) / 1000 : 0); LZ53.prev = ahora;
+  let quiere = null; if (vis.length) { quiere = vis.find(r => G && r.pid === G.turn) || (vis.includes(LZ53.de) ? LZ53.de : vis[0]); }
+  if (LZ53.de !== quiere) { LZ53.k = Math.max(0, LZ53.k - dt / 0.25); if (LZ53.k <= 0 || !vis.includes(LZ53.de)) { LZ53.de = quiere; LZ53.k = vis.length <= 1 ? 1 : 0; } }
+  else if (quiere) LZ53.k = Math.min(1, LZ53.k + dt / 0.25);
+  if (LZ53.de && LZ53.de.visible) { LUZ53.position.copy(LZ53.de.luzEn); LUZ53.distance = LZ53.de.luzDist; LUZ53.intensity = LZ53.de.luz * LZ53.k; } else LUZ53.intensity = 0;
+}
+fxUpdate = (o => function (dt) { o.apply(this, arguments); for (const r of RIVALES53) { try { r.update(); } catch (e) { r.fallo(e); } } try { luz53(); } catch (e) { } })(fxUpdate);
 window.fxUpdate = fxUpdate;
 buildCards = (o => function () { const r = o.apply(this, arguments); for (const x of RIVALES53) { try { x.cartas(); } catch (e) { } } return r; })(buildCards);
 window.buildCards = buildCards;
