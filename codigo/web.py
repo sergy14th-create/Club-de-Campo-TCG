@@ -3,10 +3,11 @@ Añade lo necesario para el móvil: manifest (instalar en la pantalla de inicio)
 modo sin conexión (sw.js) y que no salga en los buscadores. El juego en sí no cambia.
 También saca las imágenes de las cartas (CARD_IMAGES, unos 24 MB) a ../cartas.js, que se carga justo antes
 del juego: así ningún archivo pasa de 25 MB y se pueden subir arrastrándolos en github.com.
-Uso:  python3 web.py club_de_campo_v52.html"""
+El modelo 3D del Zurdo (v53) tampoco va dentro: la página lo pide a ../modelos/zurdo.glb cuando hace falta.
+Uso:  python3 web.py club_de_campo_v53.html"""
 import sys, re, pathlib
 HERE = pathlib.Path(__file__).parent
-src = HERE / (sys.argv[1] if len(sys.argv) > 1 else 'club_de_campo_v52.html')
+src = HERE / (sys.argv[1] if len(sys.argv) > 1 else 'club_de_campo_v53.html')
 s = src.read_text(encoding='utf-8')
 s, n = re.subn(r'<link rel="apple-touch-icon" href="data:[^"]*">', '', s, count=1)
 extra = ('<meta name="robots" content="noindex,nofollow">'
@@ -34,6 +35,10 @@ fin = s.index(';', j) + 1
 (HERE.parent / 'cartas.js').write_text(s[a:fin] + '\n', encoding='utf-8')
 s = s[:a] + '/* CARD_IMAGES: en cartas.js */' + s[fin:]
 k = s.rindex('<script>', 0, a); s = s[:k] + '<script src="cartas.js"></script>' + s[k:]
+# v53: el modelo del Zurdo no va dentro de la página: se carga de modelos/zurdo.glb la primera vez que hace falta
+a = s.index('const ZURDO53_B64 = "'); fin = s.index('";', a) + 2
+s = s[:a] + '/* el GLB del Zurdo: en modelos/zurdo.glb */' + s[fin:]
+assert (HERE.parent / 'modelos' / 'zurdo.glb').exists()
 out = HERE.parent / 'index.html'; out.write_text(s, encoding='utf-8')
 print('cartas.js', round((fin - a) / 1e6, 2), 'MB')
 print('OK', out, round(len(s) / 1e6, 2), 'MB', '(icono de datos sustituido)' if n else '')

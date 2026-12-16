@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v52 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v53 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -288,6 +288,14 @@ El Zurdo, sentado enfrente (v52):
 - **El canguro:** asoma por detrás de la mesa en cuatro escenas distintas.
 - **Código y pruebas:** `src/v52_zurdo.js`, probado por `t52_zurdo52.py`.
 
+El Zurdo de verdad, con su modelo GLB (v53):
+- **Qué cambia:** en el capítulo 1 el rival es el modelo `modelos/zurdo.glb`, tal cual viene, con su animación «Partida» de 180 segundos (cascos y canguro incluidos). El muñeco de la v52 queda solo de respaldo por si el GLB no carga.
+- **Carga y animación:** `GLTFLoader` de three.js r128, una sola vez; `AnimationMixer` en bucle infinito, a velocidad 1 y con tiempo real. No se reinicia con los turnos.
+- **Cartas:** las seis del GLB no se dibujan. En sus sitios van las cartas reales de la mano del rival, tantas como tenga.
+- **Tamaño:** lo que cabe bajo los paneles de arriba, sin cambiar con el balanceo de la cámara.
+- **En la web:** la página pide el GLB aparte (`web.py` lo saca de la copia de trabajo) y `sw.js` lo guarda para jugar sin conexión.
+- **Código y pruebas:** `src/v53_zurdo_glb.js` y `src/v53_gltfloader.js`, probados por `t53_zurdo53.py` y `t53_web53.py` (este sirve la web por HTTP).
+
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
 
@@ -305,9 +313,9 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v52.py                      # crea codigo/club_de_campo_v52.html
-node tools/syn.js club_de_campo_v52.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v52.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v53.py                      # crea codigo/club_de_campo_v53.html
+node tools/syn.js club_de_campo_v53.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v53.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
@@ -315,8 +323,8 @@ Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sol
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
 - **`imagenes_v29.json`**: correcciones de las fotos de las cartas (qué carta usa la foto guardada con otra clave y qué fotos se quitan porque eran de otra carta). `build_v29.py` y `build_v30.py` las aplican al construir; `t30_fotos.py` lo comprueba.
-- **`src/`**: un módulo por cada mejora (v6 a v52), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v53), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v52.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v53.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.

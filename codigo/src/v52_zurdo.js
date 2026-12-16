@@ -249,6 +249,7 @@ const Z52 = (() => {
   }
   const _hA = new THREE.Vector3(), _hQ = new THREE.Quaternion(), _libre = new THREE.Vector3(), _qLibre = new THREE.Quaternion();
   function update(dt) {
+    if (Z52.cedido) { if (listo && ROOT.visible) { ROOT.visible = false; shadowsDirty = true; } pid = -1; return; }   // v53: manda el modelo GLB; este queda de respaldo
     const p = activo();
     if (p < 0) { if (listo && ROOT.visible) { ROOT.visible = false; shadowsDirty = true; } pid = -1; return; }
     init();
