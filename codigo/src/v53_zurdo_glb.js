@@ -11,34 +11,38 @@
 // · Tamaño: un 35 % más de lo que cabría sin meterse debajo de los paneles de arriba (así lo pidió Ser: el pelo puede
 //   quedar un poco por detrás de ellos), bajado hasta que el canto de la mesa le queda por la cintura.
 
-const Z53 = (() => {
-  const URL53 = 'modelos/zurdo.glb', CARTAS = ['Carta_01', 'Carta_02', 'Carta_03', 'Carta_04', 'Carta_05', 'Carta_06'];
-  const ANCHO_CABEZA = 0.723, ALTO = 1.22, ALTO_CARTA = 0.212;      // medidas del modelo, en sus unidades
+// v54: lo mismo sirve para cualquier rival con su GLB (el mismo esqueleto, las mismas seis cartas y un clip «Partida»):
+// cada uno es una instancia de rival53() con su archivo, su mezclador y su condición para salir. Solo sale uno a la vez.
+const RIVALES53 = [];
+// luz frontal suave y cálida para la cara: existe siempre (apagada) para no recompilar materiales al encenderla
+const LUZ53 = new THREE.PointLight(lin(0xffe2bd), 0, 8, 2); LUZ53.position.set(0, 3, 0); scene.add(LUZ53);
+function rival53(CFG) {
+  const URL53 = CFG.url, LUZ = LUZ53, CARTAS = ['Carta_01', 'Carta_02', 'Carta_03', 'Carta_04', 'Carta_05', 'Carta_06'];
+  const ANCHO_CABEZA = 0.723, ALTO = CFG.alto || 1.22, ALTO_CARTA = 0.212;      // medidas del modelo, en sus unidades
   const E = { estado: 'sin_cargar', error: null, cargas: 0, mezcladores: 0 };
   let HOLD = null, MODELO = null, mixer = null, accion = null, clip = null, nodos = {}, slots53 = [], pid = -1, esc = 0, escObj = 0, techo = -1, cuadro = 0, prev = 0, pausa = false;
-  // luz frontal suave y cálida para la cara: existe siempre (apagada) para no recompilar materiales al encenderla
-  const LUZ = new THREE.PointLight(lin(0xffe2bd), 0, 8, 2); LUZ.position.set(0, 3, 0); scene.add(LUZ);
   let CUELLO = null;
-  function subeCascos() { if (!CUELLO) return; const y = nodos.Cascos.position.y, k = Math.max(0, Math.min(1, (y - 0.46) / 0.16)); CUELLO.position.y = Z53.subeCascos * (1 - k * k * (3 - 2 * k)); }
+  function subeCascos() { if (!CUELLO) return; const y = nodos.Cascos.position.y, k = Math.max(0, Math.min(1, (y - 0.46) / 0.16)); CUELLO.position.y = API.subeCascos * (1 - k * k * (3 - 2 * k)); }
   const _v = new THREE.Vector3(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _m = new THREE.Matrix4(), _mi = new THREE.Matrix4(), _qa = new THREE.Quaternion(), _pa = new THREE.Vector3();
   const GIRA = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);   // el dorso de la carta del juego, hacia el jugador
 
   function activo() {
     try {
-      if (!G || !G.players || G.modo !== 'ia' || G.capitulo !== 'c1' || !slots.length) return -1;
-      const i = (G.personajesAsign || []).findIndex((p, k) => p && p.name === 'Zurdo' && k !== G.humano);
-      return i >= 0 && slots[i] ? i : -1;
+      if (!G || !G.players || !slots.length) return -1;
+      for (const r of RIVALES53) { if (r === API) break; if (r.visible) return -1; }   // solo un rival en 3D a la vez
+      const i = CFG.activo(); return i >= 0 && slots[i] ? i : -1;
     } catch (e) { return -1; }
   }
-  function falla(e) { E.estado = 'error'; E.error = String(e && (e.message || e.type) || e); Z52.cedido = false; console.warn('Z53: no se pudo cargar el modelo; se usa el de respaldo.', E.error); }
+  function falla(e) { E.estado = 'error'; E.error = String(e && (e.message || e.type) || e); if (CFG.respaldo) Z52.cedido = false; console.warn('Z53: no se pudo cargar el modelo de ' + CFG.nombre + '.', E.error); }
   function cargar() {
     if (E.estado !== 'sin_cargar') return; E.estado = 'cargando'; E.cargas++;
     try {
       const L = new THREE.GLTFLoader();
-      if (Z53.url == null && typeof ZURDO53_B64 === 'string') {   // copia de trabajo (un solo archivo .html): el GLB va dentro
-        const bin = atob(ZURDO53_B64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const b64 = API.url == null ? CFG.b64() : null;
+      if (typeof b64 === 'string') {   // copia de trabajo (un solo archivo .html): el GLB va dentro
+        const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
         L.parse(u8.buffer, '', monta, falla);
-      } else L.load(Z53.url || URL53, monta, undefined, falla);
+      } else L.load(API.url || URL53, monta, undefined, falla);
     } catch (e) { falla(e); }
   }
   function monta(gltf) {
@@ -47,7 +51,11 @@ const Z53 = (() => {
       MODELO = gltf.scene; HOLD = new THREE.Group(); HOLD.visible = false; HOLD.add(MODELO); scene.add(HOLD);
       MODELO.traverse(o => {
         if (o.name) nodos[o.name] = o;
-        if (o.isMesh) { o.frustumCulled = false; o.castShadow = true; o.receiveShadow = false; o.raycast = () => { }; }
+        if (o.isMesh) {
+          o.frustumCulled = false; o.castShadow = true; o.receiveShadow = false; o.raycast = () => { };
+          // el humo: transparente como viene (BLEND), sin escribir profundidad y sin sombra
+          for (const m of [].concat(o.material)) if (m && m.name === 'Humo') { m.transparent = true; m.depthWrite = false; m.depthTest = true; o.castShadow = false; o.renderOrder = 8; E.humo = (E.humo || 0) + 1; }
+        }
       });
       slots53 = CARTAS.map(n => nodos[n]); if (slots53.some(x => !x)) throw new Error('faltan las cartas del GLB');
       slots53.forEach(c => { c.visible = false; });   // sus cartas no se dibujan: en su sitio van las de verdad
@@ -63,17 +71,19 @@ const Z53 = (() => {
   // Tamaño y sitio. El modelo está sentado con el asiento en y=0 y las cartas 0,36 por delante, a la altura del regazo:
   // se pone justo por fuera del borde de la mesa (rodillas y pies no la tocan; las piernas quedan tapadas por ella) y a la
   // altura en que las cartas asoman por encima del canto.
-  function mideTecho() {   // hasta dónde bajan los paneles de arriba en la franja central de la pantalla
+  let fxc = 0.5;   // en qué parte del ancho de la pantalla cae (0,5 = centrado, enfrente del jugador)
+  function mideTecho() {   // hasta dónde bajan los paneles de arriba en la franja de la pantalla donde está él
     try {
       const W = innerWidth; let y = 0;
       for (const id of ['topbar', 'stepbar', 'rivals', 'ia18', 'log']) {
         const el = document.getElementById(id); if (!el) continue; const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') continue;
-        for (const x of (id === 'rivals' ? el.children : [el])) { const r = x.getBoundingClientRect(); if (r.width > 20 && r.height > 8 && r.left < W * 0.62 && r.right > W * 0.38 && r.top < innerHeight * 0.3) y = Math.max(y, r.bottom); }
+        for (const x of (id === 'rivals' ? el.children : [el])) { const r = x.getBoundingClientRect(); if (r.width > 20 && r.height > 8 && r.left < W * (fxc + 0.12) && r.right > W * (fxc - 0.12) && r.top < innerHeight * 0.3) y = Math.max(y, r.bottom); }
       }
       techo = y;
     } catch (e) { }
   }
-  const radio = s => 5.06 + 0.42 * s, suelo0 = s => 0.24 - 0.14 * s;
+  let enfrente = true;
+  const radio = s => 5.06 + (enfrente ? 0.42 : 0.5) * s, suelo0 = s => 0.24 - 0.14 * s;
   // Arreglo del mismo día: un 35 % más grande que lo que cabría bajo los paneles, y más abajo. El borde de la mesa le
   // queda por la cintura: se baja hasta que el canto de la mesa (visto desde el jugador) tapa justo hasta el pie de las
   // cartas, así que piernas y pantalón quedan detrás de la mesa y las manos y las cartas asoman por encima.
@@ -83,27 +93,51 @@ const Z53 = (() => {
     let m = -9; const P = [[5.0, 0.008]]; for (let i = 0; i <= 40; i++) { const t = i / 40 * Math.PI; P.push([4.68 + 0.3 * Math.cos(t), 0.112 + 0.18 * Math.sin(t)]); }
     for (const [rp, yp] of P) if (rp < r) m = Math.max(m, yc + (yp - yc) * (r - uc) / (rp - uc)); return m;
   }
+  // Si no está justo enfrente (partidas de tres o más): lo mismo, pero con el rayo de verdad desde la cámara hasta el punto
+  function libre(P) { const c = camRef.position; for (let i = 1; i < 160; i++) { const k = i / 160, x = c.x + (P.x - c.x) * k, y = c.y + (P.y - c.y) * k, z = c.z + (P.z - c.z) * k, r = Math.hypot(x, z); if (r < 5.0 && y < 0.008 && y > -0.24) return false; const dr = (r - 4.68) / 0.3, dy = (y - 0.112) / 0.18; if (dr * dr + dy * dy < 1) return false; } return true; }
+  function tapaMesa3D(x, z) { let a = -2, b = 2; for (let i = 0; i < 16; i++) { const m = (a + b) / 2; libre(_v.set(x, m, z)) ? b = m : a = m; } return b; }
   // Se mide con la cámara en su sitio de reposo (la del jugador), no con la del momento: así no cambia de tamaño cuando
   // la cámara se balancea, tiembla o hace un plano de duelo. Solo se recalcula si cambia la pantalla o los paneles.
   let camRef = null, clave = '';
+  let giro = 0, angulo = 0;
+  function ajusta(a, H) {   // tamaño, altura y giro para sentarlo en esa dirección de la mesa
+    _v.set(Math.sin(a) * 6, 1.5, Math.cos(a) * 6).project(camRef); const f = enfrente ? 0.5 : (_v.x + 1) / 2; if (Math.abs(f - fxc) > 0.005) { fxc = f; mideTecho(); }
+    const lim = techo + 14;
+    // tope: la cabeza, el 60 % del ancho con que se ve el respaldo (que está más lejos que él)
+    const dC = Math.hypot(camRef.position.x - Math.sin(a) * 6.3, camRef.position.z - Math.cos(a) * 6.3), dR = Math.hypot(camRef.position.x - Math.sin(a) * 8.9, camRef.position.z - Math.cos(a) * 8.9);
+    let s = 0.6 * 5.3 * (dC / dR) / ANCHO_CABEZA;
+    for (; s > 0.8; s -= 0.025) { _v.set(Math.sin(a) * radio(s), suelo0(s) + (ALTO + 0.07) * s, Math.cos(a) * radio(s)).project(camRef); if ((1 - _v.y) / 2 * H >= lim) break; }
+    const base = s; s *= FACTOR;
+    let y0, g;
+    if (enfrente) { g = a + Math.PI; const uc = camRef.position.x * Math.sin(a) + camRef.position.z * Math.cos(a); y0 = tapaMesa(radio(s) - 0.36 * s, uc, camRef.position.y) - PIE_CARTAS * s; }
+    else {   // mira al jugador; se baja hasta que el canto tapa justo hasta el pie de la carta que más tapada queda
+      const px = Math.sin(a) * radio(s), pz = Math.cos(a) * radio(s); g = Math.atan2(camRef.position.x - px, camRef.position.z - pz);
+      const cg = Math.cos(g), sg = Math.sin(g); let m = -9;
+      for (const lx of [-0.2, 0, 0.2]) { const lz = 0.36; m = Math.max(m, tapaMesa3D(px + (lx * cg + lz * sg) * s, pz + (-lx * sg + lz * cg) * s)); }
+      y0 = m - PIE_CARTAS * s;
+    }
+    // ¿cabe a lo ancho? (hombros, brazos y lo que lleve en las manos: medio metro del modelo a cada lado)
+    let xm = 0; const px = Math.sin(a) * radio(s), pz = Math.cos(a) * radio(s);
+    for (const lx of [-0.5, 0.5]) { _v.set(px + lx * Math.cos(g) * s, y0 + 0.7 * s, pz - lx * Math.sin(g) * s).project(camRef); xm = Math.max(xm, Math.abs(_v.x)); }
+    return { a, s, base, y0, g, cabe: xm <= 0.96, rel: 5.3 * dC / dR };
+  }
   function coloca(ya) {
     mideTecho();
     const a = slots[pid].angle, ah = slots[G.humano >= 0 ? G.humano : 0].angle, H = innerHeight, k = VIEW.k, c = [a, ah, innerWidth, H, cam.fov.toFixed(2), cam.aspect.toFixed(3), k.toFixed(3), Math.round(techo)].join('|');
     if (c !== clave || ya) {
       clave = c; camRef = camRef || cam.clone(); camRef.fov = cam.fov; camRef.aspect = cam.aspect; camRef.near = cam.near; camRef.far = cam.far; camRef.updateProjectionMatrix();
       camRef.position.set(Math.sin(ah) * CAM_D * k, CAM_Y * Math.pow(k, 0.9), Math.cos(ah) * CAM_D * k); camRef.lookAt(0, .1 - BOARD_VERTICAL_SCREEN_OFFSET + VIEW.lookY, 0); camRef.updateMatrixWorld(true); camRef.matrixWorldInverse.copy(camRef.matrixWorld).invert();
-      const lim = techo + 14;
-      // tope: la cabeza, el 60 % del ancho con que se ve el respaldo (que está más lejos que él)
-      const dC = Math.hypot(camRef.position.x - Math.sin(a) * 6.3, camRef.position.z - Math.cos(a) * 6.3), dR = Math.hypot(camRef.position.x - Math.sin(a) * 8.9, camRef.position.z - Math.cos(a) * 8.9);
-      let s = 0.6 * 5.3 * (dC / dR) / ANCHO_CABEZA;
-      for (; s > 0.8; s -= 0.025) { _v.set(Math.sin(a) * radio(s), suelo0(s) + (ALTO + 0.07) * s, Math.cos(a) * radio(s)).project(camRef); if ((1 - _v.y) / 2 * H >= lim) break; }
-      E.escBase = +s.toFixed(3); s *= FACTOR;
-      const uc = camRef.position.x * Math.sin(a) + camRef.position.z * Math.cos(a), y0 = tapaMesa(radio(s) - 0.36 * s, uc, camRef.position.y) - PIE_CARTAS * s; suelo = () => y0;
-      escObj = s; E.relRespaldo = 5.3 * dC / dR; E.factor = FACTOR;
+      const da = Math.atan2(Math.sin(a - ah), Math.cos(a - ah)); enfrente = Math.abs(Math.abs(da) - Math.PI) < 0.02;
+      let r = ajusta(a, H); E.corrido = 0;
+      // Con varios rivales su silla puede caer fuera de la pantalla (móvil en vertical): entonces se le corre por el borde
+      // de la mesa hacia el fondo, lo justo para que se le vea entero.
+      if (!enfrente && !r.cabe) { const hasta = Math.atan2(Math.sin(ah + Math.PI - a), Math.cos(ah + Math.PI - a)); for (let t = 0.04; t <= 0.9001; t += 0.04) { r = ajusta(a + hasta * t, H); if (r.cabe) break; } E.corrido = +Math.abs(Math.atan2(Math.sin(r.a - a), Math.cos(r.a - a)) * 180 / Math.PI).toFixed(1); }
+      angulo = r.a; giro = r.g; const y0 = r.y0; suelo = () => y0; E.escBase = +r.base.toFixed(3);
+      escObj = r.s; E.relRespaldo = r.rel; E.factor = FACTOR; clave = [a, ah, innerWidth, H, cam.fov.toFixed(2), cam.aspect.toFixed(3), k.toFixed(3), Math.round(techo)].join('|');
     }
     esc = ya || !esc ? escObj : esc + (escObj - esc) * 0.35;
-    HOLD.position.set(Math.sin(a) * radio(esc), suelo(esc), Math.cos(a) * radio(esc)); HOLD.rotation.y = a + Math.PI; HOLD.scale.setScalar(esc); HOLD.updateMatrixWorld(true);
-    LUZ.position.set(Math.sin(a) * (radio(esc) - 1.5 * esc), suelo(esc) + 1.15 * esc, Math.cos(a) * (radio(esc) - 1.5 * esc)); LUZ.distance = 5 * esc;
+    HOLD.position.set(Math.sin(angulo) * radio(esc), suelo(esc), Math.cos(angulo) * radio(esc)); HOLD.rotation.y = giro; HOLD.scale.setScalar(esc); HOLD.updateMatrixWorld(true);
+    LUZ.position.set(HOLD.position.x + Math.sin(giro) * 1.5 * esc, suelo(esc) + 1.15 * esc, HOLD.position.z + Math.cos(giro) * 1.5 * esc); LUZ.distance = 5 * esc;
     E.cabezaRespaldo = +(ANCHO_CABEZA * esc / E.relRespaldo).toFixed(3);
   }
 
@@ -135,7 +169,7 @@ const Z53 = (() => {
 
   function update() {
     const p = activo();
-    if (p < 0) { if (HOLD && HOLD.visible) { HOLD.visible = false; LUZ.intensity = 0; shadowsDirty = true; needRebuild = true; } pid = -1; return; }
+    if (p < 0) { if (HOLD && HOLD.visible) { HOLD.visible = false; LUZ.intensity = 0; clave = ''; shadowsDirty = true; needRebuild = true; } pid = -1; return; }
     if (E.estado === 'sin_cargar') cargar();   // mientras llega no sale el de respaldo: solo si falla
     if (E.estado !== 'listo') return;
     if (p !== pid || !HOLD.visible) { pid = p; HOLD.visible = true; coloca(true); prev = 0; }
@@ -145,21 +179,10 @@ const Z53 = (() => {
     if (!pausa) mixer.update(dt);
     subeCascos();
     if (nodos.Canguro) nodos.Canguro.visible = nodos.Canguro.scale.x > 0.001;   // mientras no ha salido (escala 0 en la animación) no se manda a dibujar
-    LUZ.intensity = Z53.luz;
+    LUZ.intensity = API.luz;
     cartas();
     if (cuadro % (FXQ >= 1 ? 2 : 6) === 0) shadowsDirty = true;
   }
-  fxUpdate = (o => function (dt) { o.apply(this, arguments); try { update(); } catch (e) { if (!E.fallo) { E.fallo = String(e && e.stack || e); console.error('Z53', e); } } })(fxUpdate);
-  window.fxUpdate = fxUpdate;
-  // al rehacer las cartas (robar, jugar, descartar), las del Zurdo van directas a su sitio del GLB
-  buildCards = (o => function () { const r = o.apply(this, arguments); try { cartas(); } catch (e) { } return r; })(buildCards);
-  window.buildCards = buildCards;
-  // sus cartas se mueven todo el rato: no se pueden «congelar» en un lote como las de los rivales quietos
-  updateRivalBatch = (o => function () {
-    if (E.estado === 'listo' && pid >= 0 && HOLD.visible) { if (RB.on) { for (const m of cardG.children) if (m.userData.role === 'rhand') m.visible = true; rbG.visible = false; RB.on = false; shadowsDirty = true; } return; }
-    return o.apply(this, arguments);
-  })(updateRivalBatch);
-
   // para las pruebas
   function estado() {
     const o = Object.assign({ visible: !!(HOLD && HOLD.visible), pid }, E);
@@ -169,11 +192,25 @@ const Z53 = (() => {
     return Object.assign(o, { t: +accion.time.toFixed(3), bucle: accion.loop === THREE.LoopRepeat && accion.repetitions === Infinity, vel: accion.timeScale * mixer.timeScale, corriendo: accion.isRunning(), esc: +esc.toFixed(3),
       n: G.players[pid].hand.length, cartasJuego: rh.length, cartasGLBvisibles: slots53.filter(c => c.visible).length, lote: RB.on,
       cabeza: pr(W('Cabeza')), arriba: (1 - _v.set(0, ALTO, 0).applyMatrix4(HOLD.matrixWorld).project(cam).y) / 2 * innerHeight, techo,
-      manos: [W('Mano_R'), W('Mano_L')].map(v => v.toArray().map(x => +x.toFixed(3))), cascos: +S('Cascos').toFixed(3), cascosY: +((W('Cascos').y - HOLD.position.y) / esc).toFixed(3), canguro: +S('Canguro').toFixed(3), canguroP: pr(W('Canguro')),
+      manos: [W('Mano_R'), W('Mano_L')].map(v => v.toArray().map(x => +x.toFixed(3))), cascos: nodos.Cascos ? +S('Cascos').toFixed(3) : null, cascosY: nodos.Cascos ? +((W('Cascos').y - HOLD.position.y) / esc).toFixed(3) : null, canguro: nodos.Canguro ? +S('Canguro').toFixed(3) : null, canguroP: nodos.Canguro ? pr(W('Canguro')) : null, giro: +giro.toFixed(3), enfrente, fxc: +fxc.toFixed(3),
       cartasP: rh.map(m => m.getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(3))), sitiosGLB: slots53.map(c => c.getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(3))), luz: LUZ.intensity });
   }
   function ir(t) { if (accion) { accion.time = ((t % clip.duration) + clip.duration) % clip.duration; mixer.update(0); subeCascos(); if (nodos.Canguro) nodos.Canguro.visible = nodos.Canguro.scale.x > 0.001; MODELO.updateMatrixWorld(true); cartas(); shadowsDirty = true; } }
-  return { estado, ir, cargar, sitios, luz: 1.1, subeCascos: 0.07, url: null, get pausa() { return pausa; }, set pausa(v) { pausa = !!v; prev = 0; }, get nodos() { return nodos; }, get HOLD() { return HOLD; }, get _d() { return { esc, escObj, techo, cuadro }; }, get mixer() { return mixer; }, _reintenta() { if (E.estado === 'error') { E.estado = 'sin_cargar'; E.error = null; Z52.cedido = true; } } };
-})();
+  const API = { nombre: CFG.nombre, get visible() { return !!(HOLD && HOLD.visible); }, update, cartas, fallo: e => { if (!E.fallo) { E.fallo = String(e && e.stack || e); console.error('Z53 ' + CFG.nombre, e); } }, estado, ir, cargar, sitios, luz: 1.1, subeCascos: 0.07, url: null, get pausa() { return pausa; }, set pausa(v) { pausa = !!v; prev = 0; }, get nodos() { return nodos; }, get HOLD() { return HOLD; }, get _d() { return { esc, escObj, techo, cuadro }; }, get mixer() { return mixer; }, _reintenta() { if (E.estado === 'error') { E.estado = 'sin_cargar'; E.error = null; if (CFG.respaldo) Z52.cedido = true; } } };
+  RIVALES53.push(API); return API;
+}
+// una sola vez para todos: avanzar cada fotograma, recolocar sus cartas al rehacerlas y no «congelarlas» en un lote
+fxUpdate = (o => function (dt) { o.apply(this, arguments); for (const r of RIVALES53) { try { r.update(); } catch (e) { r.fallo(e); } } })(fxUpdate);
+window.fxUpdate = fxUpdate;
+buildCards = (o => function () { const r = o.apply(this, arguments); for (const x of RIVALES53) { try { x.cartas(); } catch (e) { } } return r; })(buildCards);
+window.buildCards = buildCards;
+updateRivalBatch = (o => function () {
+  if (RIVALES53.some(r => r.visible)) { if (RB.on) { for (const m of cardG.children) if (m.userData.role === 'rhand') m.visible = true; rbG.visible = false; RB.on = false; shadowsDirty = true; } return; }
+  return o.apply(this, arguments);
+})(updateRivalBatch);
+
+// El Zurdo: solo en el capítulo 1 del modo historia (si su GLB falla, sale el muñeco de la v52)
+const Z53 = rival53({ nombre: 'Zurdo', url: 'modelos/zurdo.glb', respaldo: true, b64: () => (typeof ZURDO53_B64 === 'string' ? ZURDO53_B64 : null),
+  activo: () => (G.modo === 'ia' && G.capitulo === 'c1') ? (G.personajesAsign || []).findIndex((p, k) => p && p.name === 'Zurdo' && k !== G.humano) : -1 });
 window.Z53 = Z53;
 Z52.cedido = true;   // el muñeco de la v52 solo sale si el GLB falla

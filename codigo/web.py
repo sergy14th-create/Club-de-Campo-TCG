@@ -4,10 +4,10 @@ modo sin conexión (sw.js) y que no salga en los buscadores. El juego en sí no 
 También saca las imágenes de las cartas (CARD_IMAGES, unos 24 MB) a ../cartas.js, que se carga justo antes
 del juego: así ningún archivo pasa de 25 MB y se pueden subir arrastrándolos en github.com.
 El modelo 3D del Zurdo (v53) tampoco va dentro: la página lo pide a ../modelos/zurdo.glb cuando hace falta.
-Uso:  python3 web.py club_de_campo_v53.html"""
+Uso:  python3 web.py club_de_campo_v54.html"""
 import sys, re, pathlib
 HERE = pathlib.Path(__file__).parent
-src = HERE / (sys.argv[1] if len(sys.argv) > 1 else 'club_de_campo_v53.html')
+src = HERE / (sys.argv[1] if len(sys.argv) > 1 else 'club_de_campo_v54.html')
 s = src.read_text(encoding='utf-8')
 s, n = re.subn(r'<link rel="apple-touch-icon" href="data:[^"]*">', '', s, count=1)
 extra = ('<meta name="robots" content="noindex,nofollow">'
@@ -39,6 +39,10 @@ k = s.rindex('<script>', 0, a); s = s[:k] + '<script src="cartas.js"></script>' 
 a = s.index('const ZURDO53_B64 = "'); fin = s.index('";', a) + 2
 s = s[:a] + '/* el GLB del Zurdo: en modelos/zurdo.glb */' + s[fin:]
 assert (HERE.parent / 'modelos' / 'zurdo.glb').exists()
+# v54: lo mismo con el de Alex (modelos/alex.glb)
+a = s.index('const ALEX54_B64 = "'); fin = s.index('";', a) + 2
+s = s[:a] + '/* el GLB de Alex: en modelos/alex.glb */' + s[fin:]
+assert (HERE.parent / 'modelos' / 'alex.glb').exists()
 out = HERE.parent / 'index.html'; out.write_text(s, encoding='utf-8')
 print('cartas.js', round((fin - a) / 1e6, 2), 'MB')
 print('OK', out, round(len(s) / 1e6, 2), 'MB', '(icono de datos sustituido)' if n else '')
