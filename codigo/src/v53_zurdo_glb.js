@@ -62,6 +62,8 @@ function rival53(CFG) {
       // Arreglo: los cascos, cuando van al cuello, un poco más arriba (parecía que le salían de los hombros). Sus tres piezas
       // se meten en un grupo que solo sube mientras están al cuello; su animación no se toca y, puestos, quedan donde estaban.
       if (nodos.Cascos && nodos.Casco_R && nodos.Casco_L) { CUELLO = new THREE.Group(); CUELLO.name = 'Cascos_al_cuello'; nodos.Cascos.parent.add(CUELLO); CUELLO.add(nodos.Cascos, nodos.Casco_R, nodos.Casco_L); }
+      // (v57) retoques de color por nombre de material (el pelo del Zurdo, más rubio): solo cambia el color, no el modelo
+      if (CFG.colores) { const hechos = new Set(); MODELO.traverse(o => { for (const m of (o.isMesh ? [].concat(o.material) : [])) if (m && CFG.colores[m.name] !== undefined && !hechos.has(m)) { hechos.add(m); m.color.copy(lin(CFG.colores[m.name])); } }); E.colores = [...hechos].map(m => m.name); }
       mixer = new THREE.AnimationMixer(MODELO); E.mezcladores++;
       accion = mixer.clipAction(clip); accion.setLoop(THREE.LoopRepeat, Infinity); accion.timeScale = 1; mixer.timeScale = 1; accion.play();
       E.estado = 'listo'; E.dur = clip.duration; prev = 0;
@@ -97,7 +99,16 @@ function rival53(CFG) {
   // queda por la cintura: se baja hasta que el canto de la mesa (visto desde el jugador) tapa justo hasta el pie de las
   // cartas, así que piernas y pantalón quedan detrás de la mesa y las manos y las cartas asoman por encima.
   const FACTOR = 1.35, PIE_CARTAS = 0.145;   // altura del modelo (en sus unidades) que queda a ras del canto
-  let suelo = suelo0;
+  let suelo = suelo0, radioPos = radio;
+  // (v57) Modelos con algo apoyado en la mesa (CFG.apoyo: la firma de Vir): en vez de sentarlos donde a los demás, se
+  // arrima y se baja el contenedor entero lo justo para que ese punto del modelo caiga sobre el tapete, a «radio» del
+  // centro (por dentro del canto de cuero). No se toca nada de dentro del modelo.
+  const TAPETE = 0.008;
+  let AP = null;
+  function radioApoyo(s, a, g) {   // a qué distancia del centro va el origen del modelo para que el punto de apoyo quede a CFG.apoyo.radio
+    const cg = Math.cos(g), sg = Math.sin(g), dx = (AP.x * cg + AP.z * sg) * s, dz = (-AP.x * sg + AP.z * cg) * s, sa = Math.sin(a), ca = Math.cos(a);
+    let lo = 0, hi = CFG.apoyo.radio + 3 * s; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; Math.hypot(sa * m + dx, ca * m + dz) < CFG.apoyo.radio ? lo = m : hi = m; } return hi;
+  }
   function tapaMesa(r, uc, yc) {   // hasta qué altura tapa la mesa (canto de cuero y tablero) a esa distancia del centro
     let m = -9; const P = [[5.0, 0.008]]; for (let i = 0; i <= 40; i++) { const t = i / 40 * Math.PI; P.push([4.68 + 0.3 * Math.cos(t), 0.112 + 0.18 * Math.sin(t)]); }
     for (const [rp, yp] of P) if (rp < r) m = Math.max(m, yc + (yp - yc) * (r - uc) / (rp - uc)); return m;
@@ -141,11 +152,12 @@ function rival53(CFG) {
       // Con varios rivales su silla puede caer fuera de la pantalla (móvil en vertical): entonces se le corre por el borde
       // de la mesa hacia el fondo, lo justo para que se le vea entero.
       if (!enfrente && !r.cabe) { const hasta = Math.atan2(Math.sin(ah + Math.PI - a), Math.cos(ah + Math.PI - a)); for (let t = 0.04; t <= 0.9001; t += 0.04) { r = ajusta(a + hasta * t, H); if (r.cabe) break; } E.corrido = +Math.abs(Math.atan2(Math.sin(r.a - a), Math.cos(r.a - a)) * 180 / Math.PI).toFixed(1); }
-      angulo = r.a; giro = r.g; const y0 = r.y0; suelo = () => y0; E.escBase = +r.base.toFixed(3);
+      angulo = r.a; giro = r.g; const y0 = r.y0; suelo = () => y0; radioPos = radio; E.escBase = +r.base.toFixed(3);
+      if (CFG.apoyo && nodos[CFG.apoyo.nodo]) { AP = AP || nodos[CFG.apoyo.nodo].position.clone(); suelo = s => TAPETE + 0.006 * s - AP.y * s; radioPos = s => radioApoyo(s, angulo, giro); E.apoyo = { sin_arrimar: [+radio(r.s).toFixed(3), +y0.toFixed(3)], arrimada: [+radioPos(r.s).toFixed(3), +suelo(r.s).toFixed(3)] }; }
       escObj = r.s; E.relRespaldo = r.rel; E.factor = FACTOR; clave = [a, ah, innerWidth, H, cam.fov.toFixed(2), cam.aspect.toFixed(3), k.toFixed(3), Math.round(techo)].join('|');
     }
     esc = ya || !esc ? escObj : esc + (escObj - esc) * 0.35;
-    HOLD.position.set(Math.sin(angulo) * radio(esc), suelo(esc), Math.cos(angulo) * radio(esc)); HOLD.rotation.y = giro; HOLD.scale.setScalar(esc); HOLD.updateMatrixWorld(true);
+    { const R = radioPos(esc); HOLD.position.set(Math.sin(angulo) * R, suelo(esc), Math.cos(angulo) * R); } HOLD.rotation.y = giro; HOLD.scale.setScalar(esc); HOLD.updateMatrixWorld(true);
     API.luzEn.set(HOLD.position.x + Math.sin(giro) * 1.5 * esc, suelo(esc) + 1.15 * esc, HOLD.position.z + Math.cos(giro) * 1.5 * esc); API.luzDist = 5 * esc;
     E.cabezaRespaldo = +(ANCHO_CABEZA * esc / E.relRespaldo).toFixed(3);
   }
@@ -228,7 +240,7 @@ updateRivalBatch = (o => function () {
 })(updateRivalBatch);
 
 // El Zurdo: solo en el capítulo 1 del modo historia (si su GLB falla, sale el muñeco de la v52)
-const Z53 = rival53({ nombre: 'Zurdo', url: 'modelos/zurdo.glb', respaldo: true, b64: () => (typeof ZURDO53_B64 === 'string' ? ZURDO53_B64 : null),
+const Z53 = rival53({ nombre: 'Zurdo', url: 'modelos/zurdo.glb', respaldo: true, colores: { Castano: 0xb89152 }, b64: () => (typeof ZURDO53_B64 === 'string' ? ZURDO53_B64 : null),
   activo: () => (G.modo === 'ia' && G.capitulo === 'c1') ? (G.personajesAsign || []).findIndex((p, k) => p && p.name === 'Zurdo' && k !== G.humano) : -1 });
 window.Z53 = Z53;
 Z52.cedido = true;   // el muñeco de la v52 solo sale si el GLB falla

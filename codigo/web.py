@@ -4,10 +4,10 @@ modo sin conexión (sw.js) y que no salga en los buscadores. El juego en sí no 
 También saca las imágenes de las cartas (CARD_IMAGES, unos 24 MB) a ../cartas.js, que se carga justo antes
 del juego: así ningún archivo pasa de 25 MB y se pueden subir arrastrándolos en github.com.
 El modelo 3D del Zurdo (v53) tampoco va dentro: la página lo pide a ../modelos/zurdo.glb cuando hace falta.
-Uso:  python3 web.py club_de_campo_v56.html"""
+Uso:  python3 web.py club_de_campo_v57.html"""
 import sys, re, pathlib
 HERE = pathlib.Path(__file__).parent
-src = HERE / (sys.argv[1] if len(sys.argv) > 1 else 'club_de_campo_v56.html')
+src = HERE / (sys.argv[1] if len(sys.argv) > 1 else 'club_de_campo_v57.html')
 s = src.read_text(encoding='utf-8')
 s, n = re.subn(r'<link rel="apple-touch-icon" href="data:[^"]*">', '', s, count=1)
 extra = ('<meta name="robots" content="noindex,nofollow">'
@@ -47,6 +47,10 @@ assert (HERE.parent / 'modelos' / 'alex.glb').exists()
 a = s.index('const GUILLE55_B64 = "'); fin = s.index('";', a) + 2
 s = s[:a] + '/* el GLB de Guille: en modelos/guille.glb */' + s[fin:]
 assert (HERE.parent / 'modelos' / 'guille.glb').exists()
+# v57: y con el de Vir (modelos/vir.glb)
+a = s.index('const VIR57_B64 = "'); fin = s.index('";', a) + 2
+s = s[:a] + '/* el GLB de Vir: en modelos/vir.glb */' + s[fin:]
+assert (HERE.parent / 'modelos' / 'vir.glb').exists()
 out = HERE.parent / 'index.html'; out.write_text(s, encoding='utf-8')
 print('cartas.js', round((fin - a) / 1e6, 2), 'MB')
 print('OK', out, round(len(s) / 1e6, 2), 'MB', '(icono de datos sustituido)' if n else '')
