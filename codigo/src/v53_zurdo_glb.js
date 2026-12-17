@@ -71,15 +71,24 @@ function rival53(CFG) {
   // Tamaño y sitio. El modelo está sentado con el asiento en y=0 y las cartas 0,36 por delante, a la altura del regazo:
   // se pone justo por fuera del borde de la mesa (rodillas y pies no la tocan; las piernas quedan tapadas por ella) y a la
   // altura en que las cartas asoman por encima del canto.
+  let claveT = '', techoMin = 1e9;
   let fxc = 0.5;   // en qué parte del ancho de la pantalla cae (0,5 = centrado, enfrente del jugador)
   function mideTecho() {   // hasta dónde bajan los paneles de arriba en la franja de la pantalla donde está él
     try {
       const W = innerWidth; let y = 0;
-      for (const id of ['topbar', 'stepbar', 'rivals', 'ia18', 'log']) {
+      // El panel de lo que va pasando (ia18) no cuenta: crece y encoge con cada jugada y le cambiaba el tamaño al rival.
+      // El tamaño se fija con los paneles que no se mueven, que es el tamaño grande del principio.
+      for (const id of ['topbar', 'stepbar', 'rivals', 'log']) {
         const el = document.getElementById(id); if (!el) continue; const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') continue;
         for (const x of (id === 'rivals' ? el.children : [el])) { const r = x.getBoundingClientRect(); if (r.width > 20 && r.height > 8 && r.left < W * (fxc + 0.12) && r.right > W * (fxc - 0.12) && r.top < innerHeight * 0.3) y = Math.max(y, r.bottom); }
       }
-      techo = y;
+      // A los rivales de los lados ese panel les cae justo encima: para ellos cuenta siempre igual: su cabecera más dos renglones (46 px), tenga los que tenga.
+      if (!enfrente) { let el = document.getElementById('ia18'); if (!el) { try { el = narrador18.el(); } catch (e) { } }
+        if (el && el.offsetWidth > 20) { const cab = el.querySelector('.ia18-cab'), l = el.offsetLeft, t = el.offsetTop; if (l < W * (fxc + 0.12) && l + el.offsetWidth > W * (fxc - 0.12)) y = Math.max(y, t + (cab && cab.offsetHeight > 8 ? cab.offsetHeight : 36) + 46); } }
+      // La ficha del rival también crece (le sale otro renglón al poner criatura): se toma la medida más baja que se
+      // haya visto con esta pantalla y este sitio, que es la del principio, y ya no se le encoge.
+      const kt = [pid, W, innerHeight, fxc.toFixed(2), enfrente].join('|'); if (kt !== claveT) { claveT = kt; techoMin = 1e9; }
+      if (y > 0) techoMin = Math.min(techoMin, y); techo = techoMin < 1e9 ? techoMin : y;
     } catch (e) { }
   }
   let enfrente = true;
@@ -122,8 +131,8 @@ function rival53(CFG) {
     return { a, s, base, y0, g, cabe: xm <= 0.96, rel: 5.3 * dC / dR };
   }
   function coloca(ya) {
-    mideTecho();
-    const a = slots[pid].angle, ah = slots[G.humano >= 0 ? G.humano : 0].angle, H = innerHeight, k = VIEW.k, c = [a, ah, innerWidth, H, cam.fov.toFixed(2), cam.aspect.toFixed(3), k.toFixed(3), Math.round(techo)].join('|');
+    const a = slots[pid].angle, ah = slots[G.humano >= 0 ? G.humano : 0].angle; enfrente = Math.abs(Math.abs(Math.atan2(Math.sin(a - ah), Math.cos(a - ah))) - Math.PI) < 0.02; mideTecho();
+    const H = innerHeight, k = VIEW.k, c = [a, ah, innerWidth, H, cam.fov.toFixed(2), cam.aspect.toFixed(3), k.toFixed(3), Math.round(techo)].join('|');
     if (c !== clave || ya) {
       clave = c; camRef = camRef || cam.clone(); camRef.fov = cam.fov; camRef.aspect = cam.aspect; camRef.near = cam.near; camRef.far = cam.far; camRef.updateProjectionMatrix();
       camRef.position.set(Math.sin(ah) * CAM_D * k, CAM_Y * Math.pow(k, 0.9), Math.cos(ah) * CAM_D * k); camRef.lookAt(0, .1 - BOARD_VERTICAL_SCREEN_OFFSET + VIEW.lookY, 0); camRef.updateMatrixWorld(true); camRef.matrixWorldInverse.copy(camRef.matrixWorld).invert();

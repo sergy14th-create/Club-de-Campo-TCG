@@ -49,6 +49,14 @@ Cuando Guille es tu rival contra la máquina, en su sitio está su modelo `Guill
 - **Referencias de reglas:** habilidades 44 de 44 y cartas 41 de 41, idénticas.
 - **A ojo:** capturas en móvil y PC, y un vídeo de muestra de los tramos 3–9, 17–27 y 76–90 s.
 
+## Arreglo · el rival ya no cambia de tamaño durante la partida
+- **Qué pasaba:** el Zurdo, Alex y Guille encogían y crecían al robar, jugar o activar cartas. Su tamaño se medía contra los paneles de arriba, y el panel de lo que va pasando (y la ficha del rival) cambian de alto con cada jugada.
+- **Ahora:** el tamaño se fija con la medida del principio, la grande, y no vuelve a cambiar durante la partida. Solo se recalcula si cambia la pantalla (girar el móvil, cambiar el tamaño de la ventana).
+- **Enfrente (uno contra uno):** el panel de lo que va pasando ya no cuenta. Cuando se despliega, tapa un poco el pelo.
+- **A los lados (capítulo 2):** ese panel cuenta siempre igual (su cabecera más dos renglones), tenga los que tenga.
+- **Prueba nueva:** `t55_tamano.py` juega un rato en móvil, uno contra uno y en el capítulo 2, y comprueba que el panel cambia y el tamaño no. Pasan también las pruebas de Guille, Alex y el Zurdo.
+- **Caché:** `club-de-campo-v52`.
+
 ## Sin comprobar
 - En un móvil Android real y en la propia página de GitHub Pages (desde aquí no se puede abrir).
 - El rendimiento con dos modelos a la vez: la máquina de pruebas no tiene tarjeta gráfica y no sirve para medirlo.
