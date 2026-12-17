@@ -1,6 +1,6 @@
 # Prepara la foto de 360° del estudio (v56), igual que tools/pano21.py pero con su propia lista de cosas a borrar:
 #  1) borra lo que hay a los pies de la cámara (el tablero donde estaba apoyada, los cojines) y la silla de mimbre,
-#     que al estar tan cerca saldrían «tumbados» en el suelo; en el juego esa zona la tapan la mesa y la alfombra
+#     que al estar tan cerca saldrían «tumbados» en el suelo, y el columpio, que cuelga donde va la mesa de juego
 #  2) la cuadruplica con superresolución EDSR ×4 (si está el modelo), cerrando bien la vuelta
 #  3) la deja en 4096×2048 (webp) y saca la miniatura del menú
 # Uso: python3 tools/pano56.py      (lee assets56/fuentes/estudio360.png → assets56/estudio_360.webp y esc_estudio.jpg)
@@ -8,9 +8,14 @@ import cv2, numpy as np, os, time
 AQUI = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.join(AQUI, '..', 'assets56'); MOD = os.path.join(AQUI, 'modelos')
 im = cv2.imread(os.path.join(BASE, 'fuentes', 'estudio360.png'))
 H, W = im.shape[:2]; k = W / 1408
-m = np.zeros((H, W), np.uint8); m[int(598 * k):] = 255
+m = np.zeros((H, W), np.uint8); m[int(590 * k):] = 255
 cv2.ellipse(m, (int(303 * k), int(520 * k)), (int(88 * k), int(82 * k)), 0, 0, 360, 255, -1)          # la silla de mimbre
 cv2.fillPoly(m, [(np.array([[330, 560], [400, 520], [420, 600], [330, 600]]) * k).astype(np.int32)], 255)   # su pata
+# el columpio (las dos cuerdas y la tabla): cuelga en medio del local, justo donde va la mesa de juego
+for pts in ([[616, 55], [617, 300], [618, 505]], [[708, 78], [706, 300], [705, 470]]):
+    cv2.polylines(m, [(np.array(pts) * k).astype(np.int32)], False, 255, max(3, int(9 * k)))
+cv2.fillPoly(m, [(np.array([[604, 462], [722, 444], [724, 470], [624, 494], [624, 510], [606, 510]]) * k).astype(np.int32)], 255)
+cv2.circle(m, (int(616 * k), int(66 * k)), int(8 * k), 255, -1); cv2.circle(m, (int(708 * k), int(86 * k)), int(8 * k), 255, -1)
 P = 48
 ancho = lambda a: np.hstack([a[:, -P:], a, a[:, :P]])
 lim = cv2.inpaint(ancho(im), ancho(m), 14, cv2.INPAINT_TELEA)[:, P:-P]

@@ -34,8 +34,8 @@ with sync_playwright() as p:
     P.evaluate("()=>{ try { document.querySelectorAll('.poster,#modal').forEach(x => x.style.display = 'none'); } catch (e) {} }"); P.wait_for_timeout(800); P.screenshot(path=f'{OUT}/pc.png')
     P.evaluate("()=>introEscenario(true)"); P.wait_for_timeout(1200); P.screenshot(path=f'{OUT}/pc_plano_general.png')
     s = P.evaluate("""()=>{ const g = ESC8.grupos.estudio, m = g.getObjectByName('pano21_estudio'), U = m.material.uniforms, im = U.uMap.value.image; let alf = 0, sombras = 0; g.traverse(o => { if (o.isMesh && o.geometry.type === 'CircleGeometry') { if (o.material.type === 'ShadowMaterial') sombras++; else alf++; } });
-      return { actual: ESC8.actual, visible: g.visible, otros: Object.entries(ESC8.grupos).filter(([k, v]) => k !== 'estudio' && v.visible).length, terraza: envG.visible, tex: [im.width, im.height], discos: alf, sombras, techo: U.uTecho.value, ojo: U.uOjo.value, juego: G.escenario }; }""")
-    res['en_3d'] = {'ok': s['actual'] == 'estudio' and s['visible'] and s['otros'] == 0 and not s['terraza'] and s['tex'] == [4096, 2048] and s['discos'] == 2 and s['sombras'] == 1 and s['juego'] == 'estudio', **s}
+      return { actual: ESC8.actual, visible: g.visible, otros: Object.entries(ESC8.grupos).filter(([k, v]) => k !== 'estudio' && v.visible).length, terraza: envG.visible, tex: [im.width, im.height], discos: alf, sombras, techo: U.uTecho.value, ojo: U.uOjo.value, paredes: (U.uPar ? U.uPar.value.length : 0), juego: G.escenario }; }""")
+    res['en_3d'] = {'ok': s['actual'] == 'estudio' and s['visible'] and s['otros'] == 0 and not s['terraza'] and s['tex'] == [4096, 2048] and s['discos'] == 2 and s['sombras'] == 1 and s['juego'] == 'estudio' and s['paredes'] == 4 and s['techo'] > 40, **s}
     # se puede cambiar a otro y volver sin montar nada dos veces
     v = P.evaluate("()=>{ const n = scene.children.length; aplicarEscenario('rural'); const r = ESC8.grupos.rural.visible && !ESC8.grupos.estudio.visible; aplicarEscenario('estudio'); aplicarEscenario('terraza'); const t = envG.visible && !ESC8.grupos.estudio.visible; aplicarEscenario('estudio'); return { r, t, v: ESC8.grupos.estudio.visible, mas: scene.children.length - n }; }")
     res['cambiar_y_volver'] = {'ok': v['r'] and v['t'] and v['v'] and v['mas'] <= 1, **v}
@@ -48,6 +48,10 @@ with sync_playwright() as p:
     P.wait_for_function("(() => { const g = ESC8.grupos.estudio; if (!g) return false; const m = g.getObjectByName('pano21_estudio'); return m && m.material.uniforms.uListo.value === 1; })()", timeout=60000)
     P.wait_for_function("Z55.estado().estado === 'listo' && Z55.visible", timeout=120000); P.wait_for_timeout(1500); P.screenshot(path=f'{OUT}/movil.png')
     m = P.evaluate("()=>{ const im = ESC8.grupos.estudio.getObjectByName('pano21_estudio').material.uniforms.uMap.value.image; return { tex: [im.width, im.height], guille: Z55.visible }; }")
+    d = P.evaluate("""()=>{ const U = ESC8.grupos.estudio.getObjectByName('pano21_estudio').material.uniforms, off = U.uOff.value, c = Math.cos(off), s = Math.sin(off), r = 12.5 * VIEW.k; let min = 1e9;
+      for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, x = Math.sin(a) * r, z = Math.cos(a) * r, qx = -x * c + z * s + U.uMesa.value.x, qz = z * c + x * s + U.uMesa.value.y; for (const p of U.uPar.value) min = Math.min(min, p.z - (p.x * qx + p.y * qz)); }
+      return { radio_camara: +r.toFixed(1), margen_a_la_pared_mas_cercana: +min.toFixed(1) }; }""")
+    res['camara_dentro_de_la_sala'] = {'ok': d['margen_a_la_pared_mas_cercana'] > 2, **d}
     errs = [l for l in logs if 'PAGEERROR' in l]
     res['movil'] = {'ok': m['tex'] == [2048, 1024] and m['guille'] and not errs, **m, 'errores': errs[:3]}
     b.close()
