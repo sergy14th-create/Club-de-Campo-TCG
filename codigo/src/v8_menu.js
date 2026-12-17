@@ -114,8 +114,8 @@ Object.assign(M7, {
     const selEsc = (id, val) => `<select id="${id}">${Object.entries(ESCENARIOS).map(([k, e]) => `<option value="${k}"${k === val ? ' selected' : ''}>${e.emoji} ${esc(e.nombre)}</option>`).join('')}</select>`;
     return `<div class="m7-sec">
       <h2>Modo historia · La gran noche del Club</h2>
-      <p class="m7-p">Eres nuevo en la pandilla y quieres ser socio de honor del Club. Gánate a cada grupo en su sitio: cada capítulo que superas desbloquea a los personajes que has vencido, con su Lugar y su Elemento.</p>
-      <div class="m8-hprog"><span>${hechos} de ${HISTORIA.caps.length} capítulos</span><span>${d.length} de ${PERSONAJES_CARTAS.length} personajes</span></div>
+      <p class="m7-p">Eres nuevo en la pandilla y quieres ser socio de honor del Club. Gánate a los veinte, uno a uno: cada nivel que superas desbloquea a ese personaje, con su Lugar y su Elemento, y su escenario si lo tiene.</p>
+      <div class="m8-hprog"><span>${hechos} de ${HISTORIA.caps.length} niveles</span><span>${d.length} de ${PERSONAJES_CARTAS.length} personajes</span></div>
       <div class="m7-form"><label>Juegas con${selPer('m8yo', yo, 'HISTORIA.elegirYo(this.value)')}</label></div>
       <div class="m7-caps">${HISTORIA.caps.map((c, i) => { const ok = HISTORIA.hecho(c.id), disp = HISTORIA.disponible(i), E = ESCENARIOS[c.escenario];
         return `<button class="m7-cap ${ok ? 'hecho' : disp ? 'disp' : 'off'}" ${disp ? `onclick="M7.capitulo('${c.id}')"` : 'disabled'}><span class="n">${ok ? '✔' : i + 1}</span>
@@ -139,10 +139,10 @@ Object.assign(M7, {
   },
   capitulo(id) {
     const c = HISTORIA.porId(id), E = ESCENARIOS[c.escenario], i = HISTORIA.caps.indexOf(c);
-    openPoster(`<div class="pk">Capítulo ${i + 1} · ${E.emoji} ${esc(E.nombre)}</div><h2>${esc(c.titulo)}</h2>
+    openPoster(`<div class="pk">Nivel ${i + 1} · ${E.emoji} ${esc(E.nombre)}</div><h2>${esc(c.titulo)}</h2>
       <p class="m8-relato">${esc(c.texto)}</p>
       <div class="m8-rivales">${c.rivales.map(n => { const p = PERSONAJES_CARTAS.find(x => x.name === n); return `<span>${p.emoji} ${esc(n)}<small>${p.luEmoji} ${esc(p.lugar)}</small></span>`; }).join('')}</div>
-      <p class="pnote">Juegas con ${PERSONAJES_CARTAS.find(x => x.name === HISTORIA.yo()).emoji} ${esc(HISTORIA.yo())} · Premio: +${c.puntos} 🏅${c.personajes.length ? ` y ${c.personajes.map(esc).join(' y ')}` : c.legendaria ? ' y una carta legendaria' : ''}${HISTORIA.hecho(c.id) ? ' (ya superado: ahora da 50 🏅)' : ''}</p>
+      <p class="pnote">Juegas con ${PERSONAJES_CARTAS.find(x => x.name === HISTORIA.yoPara(c.id)).emoji} ${esc(HISTORIA.yoPara(c.id))} · Premio: +${c.puntos} 🏅${c.personajes.length ? ` y ${c.personajes.map(esc).join(' y ')}` : c.legendaria ? ' y una carta legendaria' : ''}${HISTORIA.hecho(c.id) ? ' (ya superado: ahora da 50 🏅)' : ''}</p>
       <button class="btn" onclick="closePoster()">Volver</button> <button class="btn primary big" onclick="closePoster();HISTORIA.jugar('${c.id}')">¡A jugar!</button>`);
   },
   rapida() {
@@ -171,7 +171,7 @@ M7.p_coleccion = (o => function () {
   return tabs + `<p class="m7-p" style="color:var(--marfil2)">Los personajes principales: cada uno con su Personaje, su Lugar y su Elemento. Tienes ${d.length} de ${PERSONAJES_CARTAS.length}.</p>
     <div class="m8-pers">${PERSONAJES_CARTAS.map(p => { const ok = d.includes(p.name), cap = HISTORIA.capituloDe(p.name);
       return `<div class="m8-per${ok ? '' : ' no'}">${ok ? `<div class="m8-pcara" data-per="${p.id}"></div>` : '<div class="m8-pcara"><span>?</span></div>'}
-        <b>${p.emoji} ${esc(p.name)}</b>${ok ? `<small>${p.luEmoji} ${esc(p.lugar)}<br>${p.elEmoji} ${esc(p.elemento)}</small>` : `<small>🔒 ${cap ? `Capítulo ${cap}` : 'Modo historia'}</small>`}</div>`; }).join('')}</div>`;
+        <b>${p.emoji} ${esc(p.name)}</b>${ok ? `<small>${p.luEmoji} ${esc(p.lugar)}<br>${p.elEmoji} ${esc(p.elemento)}</small>` : `<small>🔒 ${cap ? `Nivel ${cap}` : 'Modo historia'}</small>`}</div>`; }).join('')}</div>`;
 })(M7.p_coleccion);
 // el perfil arriba a la izquierda del inicio
 M7.p_inicio = (o => function () { return o.call(this).replace('<div class="m7-head"><span></span>', `<div class="m7-head">${this.perfilChip()}`); })(M7.p_inicio);

@@ -5,5 +5,5 @@
 // Sale siempre que Alex sea uno de tus rivales contra la máquina: en el capítulo 2 del modo historia y en las partidas
 // sueltas en las que te toque contra él. El Zurdo sigue como estaba (solo en el capítulo 1).
 const Z54 = rival53({ nombre: 'Alex', url: 'modelos/alex.glb', alto: 1.245, b64: () => (typeof ALEX54_B64 === 'string' ? ALEX54_B64 : null),
-  activo: () => G.modo === 'ia' ? (G.personajesAsign || []).findIndex((p, k) => p && p.name === 'Alex' && k !== G.humano) : -1 });
+  activo: () => enfrente53('Alex') });
 window.Z54 = Z54;

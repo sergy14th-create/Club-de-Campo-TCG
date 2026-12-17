@@ -4,7 +4,7 @@ const M9 = {
   salirPartida() {
     if (!G || !G.players) { M7.abrir(); return; }
     const cap = G.modo === 'ia' && G.capitulo ? HISTORIA.porId(G.capitulo) : null;
-    const k = cap ? `Capítulo ${HISTORIA.caps.indexOf(cap) + 1} · ${esc(cap.titulo)}` : G.modo === 'ia' ? 'Partida contra la IA' : 'Modo prueba';
+    const k = cap ? `Nivel ${HISTORIA.caps.indexOf(cap) + 1} · ${esc(cap.titulo)}` : G.modo === 'ia' ? 'Partida contra la IA' : 'Modo prueba';
     openPoster(`<div class="pk">${k}</div><h2>¿Volver al menú principal?</h2>
       <p>La partida se guarda tal como está. Desde el menú puedes seguirla con <b>«Continuar»</b>.</p>
       <button class="btn" onclick="closePoster()">Seguir jugando</button> <button class="btn primary" onclick="closePoster();M9.salirCuandoPueda()">Salir al menú</button>`);
@@ -85,7 +85,7 @@ M7.p_inicio = (o => function () {
   const sv = typeof readSave === 'function' && readSave();
   if (sv && sv.G && sv.G.modo === 'ia') {
     const cap = sv.G.capitulo && HISTORIA.porId(sv.G.capitulo), E = ESCENARIOS[sv.G.escenario] || ESCENARIOS.terraza;
-    h = h.replace(/▶ Continuar la partida de prueba<small>[^<]*<\/small>/, `▶ ${cap ? `Continuar el capítulo ${HISTORIA.caps.indexOf(cap) + 1}: ${esc(cap.titulo)}` : 'Continuar la partida contra la IA'}<small>Ronda ${sv.G.round} · ${E.emoji} ${esc(E.nombre)}</small>`);
+    h = h.replace(/▶ Continuar la partida de prueba<small>[^<]*<\/small>/, `▶ ${cap ? `Continuar el nivel ${HISTORIA.caps.indexOf(cap) + 1}: ${esc(cap.titulo)}` : 'Continuar la partida contra la IA'}<small>Ronda ${sv.G.round} · ${E.emoji} ${esc(E.nombre)}</small>`);
   }
   return h;
 })(M7.p_inicio);

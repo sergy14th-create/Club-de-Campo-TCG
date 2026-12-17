@@ -16,7 +16,7 @@ Object.assign(C9, {
 
 // ── Un solo requisito por premio, y más variedad ──
 const REQ18 = {
-  esc_bar: [C9.cap('c2')], esc_montana: [C9.cap('c3')], esc_rural: [C9.cap('c4')], esc_cerveceria: [C9.cap('c5')], esc_playa: [C9.cap('c6')],
+  esc_bar: [C9.cap('n2')], esc_montana: [C9.cap('n5')], esc_rural: [C9.cap('n7')], esc_cerveceria: [C9.cap('n9')], esc_playa: [C9.cap('n12')],
   ja_estrella: [C9.multi(3)],      // antes: capítulo 3
   ta_picnic: [C9.multi(5)],        // antes: jugar 5 partidas
   fu_scout: [C9.tutorial(TUTO16.length)],   // antes: capítulo 3

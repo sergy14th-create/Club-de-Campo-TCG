@@ -2,8 +2,8 @@
 // Cada premio se consigue de dos formas: avanzando (capítulos, cartas, puntos ganados, victorias…) o comprándolo con 🏅.
 // Lo elegido se guarda en la cuenta: COL.premios = { comprados, vistos, usar: { avatar, jarra, tapete } }.
 
-const _capHecho = id => !!(COL.historia && COL.historia.hechos && COL.historia.hechos[id]);
-const _capNum = id => HISTORIA.caps.findIndex(c => c.id === id) + 1;
+const _capHecho = id => { try { return HISTORIA.hecho(id); } catch (e) { return false; } };
+const _capNum = id => HISTORIA.caps.findIndex(c => c.id === (HISTORIA.AHORA[id] || id)) + 1;
 const _cuantas = {
   cartas: () => colDistintas(),
   ganados: () => COL.stats.ganados || 0,
@@ -14,7 +14,7 @@ const _cuantas = {
 };
 // condiciones: [texto, se cumple, [llevas, meta]]
 const C9 = {
-  cap: id => [`Supera el capítulo ${_capNum(id)} del modo historia`, () => _capHecho(id)],
+  cap: id => { const c = HISTORIA.porId(HISTORIA.AHORA[id] || id); return [`Gana a ${c ? c.rivales[0] : '…'} en el modo historia (nivel ${_capNum(id)})`, () => _capHecho(id)]; },
   cartas: n => [`Consigue ${n} cartas distintas`, () => _cuantas.cartas() >= n, () => [_cuantas.cartas(), n]],
   ganados: n => [`Gana ${n.toLocaleString('es-ES')} ClubCamperas en total`, () => _cuantas.ganados() >= n, () => [_cuantas.ganados(), n]],
   ia: n => [`Gana ${n} partida${n > 1 ? 's' : ''} contra la IA`, () => _cuantas.ia() >= n, () => [_cuantas.ia(), n]],
@@ -33,11 +33,11 @@ const TAPETES = {
 const PREMIOS = [
   // ── Escenarios (la terraza es de todos) ──
   { id: 'esc_terraza', tipo: 'escenario', ref: 'terraza', gratis: true },
-  { id: 'esc_bar', tipo: 'escenario', ref: 'bar', precio: 300, cond: [C9.cap('c2'), C9.cartas(40)] },
-  { id: 'esc_montana', tipo: 'escenario', ref: 'montana', precio: 400, cond: [C9.cap('c3'), C9.cartas(80)] },
-  { id: 'esc_rural', tipo: 'escenario', ref: 'rural', precio: 400, cond: [C9.cap('c4'), C9.ganados(1500)] },
-  { id: 'esc_cerveceria', tipo: 'escenario', ref: 'cerveceria', precio: 500, cond: [C9.cap('c5'), C9.ganados(3000)] },
-  { id: 'esc_playa', tipo: 'escenario', ref: 'playa', precio: 600, cond: [C9.cap('c6'), C9.cartas(120)] },
+  { id: 'esc_bar', tipo: 'escenario', ref: 'bar', precio: 300, cond: [C9.cap('n2'), C9.cartas(40)] },
+  { id: 'esc_montana', tipo: 'escenario', ref: 'montana', precio: 400, cond: [C9.cap('n5'), C9.cartas(80)] },
+  { id: 'esc_rural', tipo: 'escenario', ref: 'rural', precio: 400, cond: [C9.cap('n7'), C9.ganados(1500)] },
+  { id: 'esc_cerveceria', tipo: 'escenario', ref: 'cerveceria', precio: 500, cond: [C9.cap('n9'), C9.ganados(3000)] },
+  { id: 'esc_playa', tipo: 'escenario', ref: 'playa', precio: 600, cond: [C9.cap('n12'), C9.cartas(120)] },
   // ── Avatares dibujados ──
   { id: 'av_farol', tipo: 'avatar', nombre: 'Farolillo', gratis: true },
   { id: 'av_ficha', tipo: 'avatar', nombre: 'Ficha Ferlaner', gratis: true },

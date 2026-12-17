@@ -14,6 +14,12 @@
 // v54: lo mismo sirve para cualquier rival con su GLB (el mismo esqueleto, las mismas seis cartas y un clip «Partida»):
 // cada uno es una instancia de rival53() con su archivo, su mezclador y su condición para salir. Si en la mesa hay dos
 // (v55: Alex y Guille en el capítulo 2), salen los dos, cada uno en su sitio; la luz frontal va con el que tiene el turno.
+// (v58) Los rivales en 3D solo salen cuando sois dos en la mesa: el que tienes enfrente. Con tres o más jugadores, las
+// sillas se quedan vacías, se elija el personaje que se elija. «Quién mira»: contra la máquina (y en línea), tú; en una
+// partida en el mismo dispositivo, el jugador al que le toca (la cámara se sienta en su sitio).
+function visor53() { try { if (G.modo === 'ia') return G.humano >= 0 ? G.humano : 0; return (typeof camPrev === 'number' && camPrev >= 0) ? camPrev : (G.turn || 0); } catch (e) { return 0; } }
+function enfrente53(nombre) { try { if (!G || !G.players || G.players.length !== 2 || !slots.length) return -1; const o = 1 - visor53(), p = (G.personajesAsign || [])[o]; return p && p.name === nombre && slots[o] ? o : -1; } catch (e) { return -1; } }
+window.visor53 = visor53; window.enfrente53 = enfrente53;
 const RIVALES53 = [];
 // luz frontal suave y cálida para la cara: existe siempre (apagada) para no recompilar materiales al encenderla
 const LUZ53 = new THREE.PointLight(lin(0xffe2bd), 0, 8, 2); LUZ53.position.set(0, 3, 0); scene.add(LUZ53);
@@ -142,7 +148,7 @@ function rival53(CFG) {
     return { a, s, base, y0, g, cabe: xm <= 0.96, rel: 5.3 * dC / dR };
   }
   function coloca(ya) {
-    const a = slots[pid].angle, ah = slots[G.humano >= 0 ? G.humano : 0].angle; enfrente = Math.abs(Math.abs(Math.atan2(Math.sin(a - ah), Math.cos(a - ah))) - Math.PI) < 0.02; mideTecho();
+    const a = slots[pid].angle, ah = slots[visor53()].angle; enfrente = Math.abs(Math.abs(Math.atan2(Math.sin(a - ah), Math.cos(a - ah))) - Math.PI) < 0.02; mideTecho();
     const H = innerHeight, k = VIEW.k, c = [a, ah, innerWidth, H, cam.fov.toFixed(2), cam.aspect.toFixed(3), k.toFixed(3), Math.round(techo)].join('|');
     if (c !== clave || ya) {
       clave = c; camRef = camRef || cam.clone(); camRef.fov = cam.fov; camRef.aspect = cam.aspect; camRef.near = cam.near; camRef.far = cam.far; camRef.updateProjectionMatrix();
@@ -241,6 +247,6 @@ updateRivalBatch = (o => function () {
 
 // El Zurdo: solo en el capítulo 1 del modo historia (si su GLB falla, sale el muñeco de la v52)
 const Z53 = rival53({ nombre: 'Zurdo', url: 'modelos/zurdo.glb', respaldo: true, colores: { Castano: 0xb89152 }, b64: () => (typeof ZURDO53_B64 === 'string' ? ZURDO53_B64 : null),
-  activo: () => (G.modo === 'ia' && G.capitulo === 'c1') ? (G.personajesAsign || []).findIndex((p, k) => p && p.name === 'Zurdo' && k !== G.humano) : -1 });
+  activo: () => enfrente53('Zurdo') });
 window.Z53 = Z53;
 Z52.cedido = true;   // el muñeco de la v52 solo sale si el GLB falla

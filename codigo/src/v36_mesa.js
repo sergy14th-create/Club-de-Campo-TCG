@@ -54,7 +54,7 @@ function opcionesCasita36() {
   const h2 = m.querySelector('h2'); if (!h2) return;
   const red = typeof enRed25 === 'function' && enRed25(), ia = modoIA();
   let b = '';
-  if (ia && !red) b += `<button class="btn" onclick="M9.reiniciarIA()">${ic('reset')}${G.capitulo ? 'Empezar de nuevo el capítulo' : 'Empezar de nuevo la partida'}</button>`;
+  if (ia && !red) b += `<button class="btn" onclick="M9.reiniciarIA()">${ic('reset')}${G.capitulo ? 'Empezar de nuevo el nivel' : 'Empezar de nuevo la partida'}</button>`;
   if (!ia) b += `<button class="btn" onclick="closePoster();showJoinModal()">${ic('userplus')}Añadir un jugador</button><button class="btn" onclick="askReset()">${ic('reset')}Reiniciar la partida</button>`;
   b += `<button class="btn" onclick="closePoster();verCementerio()">${ic('trash')}Ver el cementerio (${(G.cementerio || []).length})</button>`;
   h2.textContent = 'Menú de la partida';

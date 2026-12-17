@@ -8,7 +8,7 @@
 M9.salirPartida = function () {
   if (!G || !G.players) { M7.abrir(); return; }
   const cap = G.modo === 'ia' && G.capitulo ? HISTORIA.porId(G.capitulo) : null;
-  const k = cap ? `Capítulo ${HISTORIA.caps.indexOf(cap) + 1} · ${esc(cap.titulo)}` : G.modo === 'ia' ? 'Partida contra la IA' : 'Modo prueba';
+  const k = cap ? `Nivel ${HISTORIA.caps.indexOf(cap) + 1} · ${esc(cap.titulo)}` : G.modo === 'ia' ? 'Partida contra la IA' : 'Modo prueba';
   openPoster(`<div class="pk">${k}</div><h2>¿Salir de la partida?</h2>
     <p>Si sales al menú, la partida se guarda tal como está y puedes seguirla con <b>«Continuar»</b>.</p>
     <div class="m18-salir"><button class="btn" onclick="closePoster()">Seguir jugando</button> <button class="btn primary" onclick="closePoster();M9.salirCuandoPueda()">Guardar y salir al menú</button></div>
@@ -19,7 +19,7 @@ const M18 = {
     if (!G || !G.players) { closePoster(); M7.abrir(); return; }
     const cap = G.modo === 'ia' && G.capitulo ? HISTORIA.porId(G.capitulo) : null;
     openPoster(`<div class="pk">Abandonar</div><h2>¿Seguro que la abandonas?</h2>
-      <p>${cap ? `El capítulo <b>${esc(cap.titulo)}</b> queda sin superar; puedes volver a jugarlo cuando quieras.` : 'La partida no se guarda.'} Nadie gana ni pierde y no se reparten ClubCamperas.</p>
+      <p>${cap ? `El nivel <b>${esc(cap.titulo)}</b> queda sin superar; puedes volver a jugarlo cuando quieras.` : 'La partida no se guarda.'} Nadie gana ni pierde y no se reparten ClubCamperas.</p>
       <button class="btn" onclick="M9.salirPartida()">No, volver</button> <button class="btn danger" onclick="closePoster();M18.abandonarYa()">Sí, abandonar</button>`);
   },
   // como al guardar, se espera a que acabe lo que esté en marcha (una jugada de la IA, un combate) para no dejar nada a medias

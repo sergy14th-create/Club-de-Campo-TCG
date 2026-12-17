@@ -140,8 +140,8 @@ Object.assign(_CONSTRUYE, { lucky: g => _construirPano19(g, 'lucky'), plaza: g =
 // ── Premios: los dos escenarios nuevos (después de la playa) ──
 {
   const nuevos = [
-    { id: 'esc_lucky', tipo: 'escenario', ref: 'lucky', precio: 700, cond: [C9.cap('c7')] },
-    { id: 'esc_plaza', tipo: 'escenario', ref: 'plaza', precio: 800, cond: [C9.cap('c8')] },
+    { id: 'esc_lucky', tipo: 'escenario', ref: 'lucky', precio: 700, cond: [C9.cap('n14')] },
+    { id: 'esc_plaza', tipo: 'escenario', ref: 'plaza', precio: 800, cond: [C9.cap('n16')] },
   ].map(x => Object.assign(x, { nombre: ESCENARIOS[x.ref].nombre, desc: ESCENARIOS[x.ref].desc }));
   const i = PREMIOS.map(x => x.tipo).lastIndexOf('escenario'); PREMIOS.splice(i + 1, 0, ...nuevos);
   Object.assign(PREMIO, Object.fromEntries(PREMIOS.map(x => [x.id, x])));

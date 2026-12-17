@@ -6,5 +6,5 @@
 // Sale siempre que Guille sea uno de tus rivales contra la máquina (capítulo 2 y partidas sueltas). En el capítulo 2
 // están los dos, Alex y Guille, cada uno en su sitio.
 const Z55 = rival53({ nombre: 'Guille', url: 'modelos/guille.glb', lados: [-0.62, 0.9], b64: () => (typeof GUILLE55_B64 === 'string' ? GUILLE55_B64 : null),
-  activo: () => G.modo === 'ia' ? (G.personajesAsign || []).findIndex((p, k) => p && p.name === 'Guille' && k !== G.humano) : -1 });
+  activo: () => enfrente53('Guille') });
 window.Z55 = Z55;

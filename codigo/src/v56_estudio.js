@@ -1,7 +1,7 @@
 // ══════════════ v56 · ESCENARIO NUEVO: EL ESTUDIO DE NAIR LEBLANC ══════════════
 // El estudio de tatuajes, hecho con la foto de 360° que mandó Ser, con el mismo sistema que el Bar Lucky y la Plaza
 // (v19–v21), pero con la sala medida: cuatro paredes rectas, suelo y techo planos, y la foto pintada en ellos.
-// Se desbloquea ganando contra la máquina una partida en la que esté Vir (de rival o llevándola tú).
+// Se desbloquea ganando a Vir en su nivel del modo historia (v58; antes, ganando una partida en la que estuviera Vir).
 // PANOS56 y ESC_FOTOS56 los mete la construcción (imágenes en codigo/assets56, preparadas con tools/pano56.py).
 
 Object.assign(PANOS19, PANOS56);
@@ -84,7 +84,9 @@ Object.assign(_CONSTRUYE, { estudio: g => { g.add(_fondo56()); SUELO19.estudio(g
 
 // ── Cómo se consigue: ganar contra la máquina una partida en la que esté Vir ──
 const _vir56 = () => (COL.stats && COL.stats.ganadasVir) || 0;
-C9.vir = () => ['Gana contra la máquina una partida en la que esté Vir', () => _vir56() >= 1, () => [_vir56(), 1]];
+// (v58) Ahora es el escenario de Vir en el modo historia: se gana venciéndola en su nivel (el 4). Quien ya lo tuviera
+// por la regla anterior (ganar una partida en la que estuviera Vir) lo conserva.
+C9.vir = () => ['Gana a Virginia en el modo historia (nivel 4)', () => HISTORIA.hecho('n4') || _vir56() >= 1];
 {
   const x = { id: 'esc_estudio', tipo: 'escenario', ref: 'estudio', cond: [C9.vir()], nombre: ESCENARIOS.estudio.nombre, desc: ESCENARIOS.estudio.desc };
   const i = PREMIOS.map(p => p.tipo).lastIndexOf('escenario'); PREMIOS.splice(i + 1, 0, x); PREMIO[x.id] = x;

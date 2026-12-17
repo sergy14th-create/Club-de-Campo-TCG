@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v57 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v58 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -300,23 +300,28 @@ Alex, con su modelo GLB (v54):
 - **Qué cambia:** cuando Alex es tu rival contra la máquina (capítulo 2 y partidas sueltas), en su sitio está el modelo `modelos/alex.glb`, con su clip «Partida» de 180 segundos: cigarro, humo, jarra y beso incluidos.
 - **Mismo sistema que el Zurdo:** `rival53()` (en `src/v53_zurdo_glb.js`) crea un rival por GLB, cada uno con su carga, su mezclador y su condición para salir. Solo sale uno a la vez.
 - **Con varios rivales:** se sienta en su silla mirando al jugador. Si la silla cae fuera de la pantalla (móvil en vertical), se le corre por el borde de la mesa lo justo para verlo entero.
-- **Código y pruebas:** `src/v54_alex.js`, probado por `t57_v54alex54.py` y `t57_web57.py`.
+- **Código y pruebas:** `src/v54_alex.js`, probado por `t58_v54alex54.py` y `t58_web58.py`.
 
 Guille, con su modelo GLB (v55):
 - **Qué cambia:** cuando Guille es tu rival contra la máquina (capítulo 2 y partidas sueltas), en su sitio está el modelo `modelos/guille.glb`, con su clip «Partida» de 180 segundos: locomotora, perrito y caricia incluidos.
 - **Alex y Guille a la vez:** en el capítulo 2 se ven los dos; la luz de los rivales acompaña al que tiene el turno.
-- **Código y pruebas:** `src/v55_guille.js`, probado por `t57_v55guille55.py` y `t57_web57.py`.
+- **Código y pruebas:** `src/v55_guille.js`, probado por `t58_v55guille55.py` y `t58_web58.py`.
 
 El estudio de Nair Leblanc (v56):
 - **Qué cambia:** un escenario nuevo, hecho con una foto de 360° del estudio (mismo sistema que el Bar Lucky y la Plaza Mayor).
 - **Cómo se consigue:** ganando contra la máquina una partida en la que esté Vir. No se puede comprar.
-- **Código y pruebas:** `src/v56_estudio.js` y `tools/pano56.py`, probado por `t57_v56estudio56.py`.
+- **Código y pruebas:** `src/v56_estudio.js` y `tools/pano56.py`, probado por `t58_v56estudio56.py`.
 
 Vir, con su modelo GLB (v57):
 - **Qué cambia:** cuando Vir es tu rival contra la máquina, en su sitio está el modelo `modelos/vir.glb`, con su clip de 180 segundos: la firma que se dibuja sobre el tapete y el perrito.
 - **Va más arrimada a la mesa** que los otros rivales, para que la firma caiga sobre el tapete.
 - **El Zurdo:** el pelo, más rubio.
-- **Código y pruebas:** `src/v57_vir.js`, probado por `t57_vir57.py` y `t57_web57.py`.
+- **Código y pruebas:** `src/v57_vir.js`, probado por `t58_v57vir57.py` y `t58_web58.py`.
+
+Modo historia de veinte niveles (v58):
+- **Qué cambia:** el modo historia son veinte niveles, cada uno contra un solo personaje (Zurdo, Alex, Guille, Virginia… y Sergy el último). Ganar desbloquea al personaje y, si lo tiene, su escenario. Se empieza con Sergy y se elige con quién jugar entre los desbloqueados.
+- **Rivales en 3D:** solo con dos jugadores en la mesa (el de enfrente); con tres o más, sillas vacías.
+- **Código y pruebas:** `src/v8_historia.js` y `src/v53_zurdo_glb.js`, probado por `t58_historia58.py`.
 
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
@@ -335,9 +340,9 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v57.py                      # crea codigo/club_de_campo_v57.html
-node tools/syn.js club_de_campo_v57.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v57.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v58.py                      # crea codigo/club_de_campo_v58.html
+node tools/syn.js club_de_campo_v58.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v58.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
@@ -345,8 +350,8 @@ Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sol
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
 - **`imagenes_v29.json`**: correcciones de las fotos de las cartas (qué carta usa la foto guardada con otra clave y qué fotos se quitan porque eran de otra carta). `build_v29.py` y `build_v30.py` las aplican al construir; `t30_fotos.py` lo comprueba.
-- **`src/`**: un módulo por cada mejora (v6 a v57), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v58), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v57.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v58.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.

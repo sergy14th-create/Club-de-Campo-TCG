@@ -105,11 +105,11 @@ const M49 = {
       <button class="m49-hcuerpo" onclick="M7.ir('historia')">
         <span class="m49-hfoto">${foto ? `<img src="${foto}" alt="">` : ''}<i>${fin ? i49('check') : iS + 1}</i></span>
         <span class="m49-htxt"><b>La gran noche del Club</b>
-          <small>${fin ? 'Historia completa: ya eres socio de honor' : `Capítulo ${iS + 1} · ${esc(sig ? sig.titulo : '')}`}</small>
-          <span class="m49-hprog"><i class="m49-barra"><i style="width:${caps.length ? (100 * hechos / caps.length).toFixed(1) : 0}%"></i></i><em>${hechos} de ${caps.length} capítulos · ${d.length} de ${PERSONAJES_CARTAS.length} personajes</em></span>
+          <small>${fin ? 'Historia completa: ya eres socio de honor' : `Nivel ${iS + 1} · ${esc(sig ? sig.titulo : '')}${sig ? ' · contra ' + esc(sig.rivales[0]) : ''}`}</small>
+          <span class="m49-hprog"><i class="m49-barra"><i style="width:${caps.length ? (100 * hechos / caps.length).toFixed(1) : 0}%"></i></i><em>${hechos} de ${caps.length} niveles · ${d.length} de ${PERSONAJES_CARTAS.length} personajes</em></span>
         </span>
       </button>
-      <button class="btn g big m49-hbtn" onclick="M7.ir('historia')">${hechos ? (fin ? 'Ver los capítulos' : 'Seguir la historia') : 'Empezar la historia'}</button>`;
+      <button class="btn g big m49-hbtn" onclick="M7.ir('historia')">${hechos ? (fin ? 'Ver los niveles' : 'Seguir la historia') : 'Empezar la historia'}</button>`;
     sec.replaceWith(tarjeta);
   },
   // ══ La página del modo historia (mismo contenido que tenía Un jugador, en filas con su foto) ══
@@ -241,7 +241,7 @@ M7.capitulo = (o => function (id) {
 })(M7.capitulo);
 function capitulo49(id) {
   const c = HISTORIA.porId(id), m = document.getElementById('modal'); if (!c || !m) return;
-  const E = ESCENARIOS[c.escenario] || {}, i = HISTORIA.caps.indexOf(c), yo = HISTORIA.yo();
+  const E = ESCENARIOS[c.escenario] || {}, i = HISTORIA.caps.indexOf(c), yo = HISTORIA.yoPara(c.id), cambio = yo !== HISTORIA.yo();
   const foto = (typeof ESC_FOTOS !== 'undefined' && ESC_FOTOS[c.escenario]) || '';
   const rivales = c.rivales.map(n => {
     const p = PERSONAJES_CARTAS.find(x => x.name === n) || { name: n };
@@ -251,12 +251,12 @@ function capitulo49(id) {
   }).join('');
   const premio = `+${c.puntos} 🏅${c.personajes.length ? ' + ' + c.personajes.map(esc).join(' + ') : c.legendaria ? ' + una carta legendaria' : ''}`;
   m.innerHTML = `<div class="m49-cap">
-    <div class="pk">${i49('luna')}<span>Capítulo ${i + 1} · ${esc(E.nombre || '')}</span></div>
+    <div class="pk">${i49('luna')}<span>Nivel ${i + 1} · ${esc(E.nombre || '')}</span></div>
     <h2>${esc(c.titulo)}</h2>
     ${foto ? `<div class="m49-capfoto"><img src="${foto}" alt=""></div>` : ''}
     <p class="m8-relato">${esc(c.texto)}</p>
     <div class="m49-rivales n${c.rivales.length}">${rivales}</div>
-    <p class="m49-capdatos">Juegas con <b>${esc(yo)}</b> · Premio: <b>${premio}</b></p>
+    <p class="m49-capdatos">Juegas con <b>${esc(yo)}</b>${cambio ? ` (${esc(HISTORIA.yo())} es tu rival)` : ''} · Premio: <b>${premio}</b></p>
     ${HISTORIA.hecho(c.id) ? '<p class="m49-capya">Ya superado: ahora da 50 🏅</p>' : ''}
     <div class="m49-botones"><button class="btn" onclick="closePoster()">Volver</button><button class="btn primary g big" onclick="closePoster();HISTORIA.jugar('${c.id}')">¡A jugar!</button></div>
   </div>`;

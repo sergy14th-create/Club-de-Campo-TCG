@@ -276,7 +276,7 @@ endGame = (o => function () {
   if (gana) {
     COL.stats.iaGanadas = (COL.stats.iaGanadas || 0) + 1;
     if (cap) {
-      const primera = !COL.historia.hechos[cap.id];
+      const primera = !HISTORIA.hecho(cap.id);
       COL.historia.hechos[cap.id] = Date.now();
       const pts = primera ? cap.puntos : 50; colGanar(pts); premios.push(`+${pts} 🏅`);
       if (primera) {

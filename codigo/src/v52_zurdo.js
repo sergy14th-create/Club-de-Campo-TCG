@@ -224,7 +224,7 @@ const Z52 = (() => {
 
   function activo() {
     try {
-      if (!G || !G.players || G.modo !== 'ia' || G.capitulo !== 'c1' || !slots.length) return -1;
+      if (!G || !G.players || G.modo !== 'ia' || G.players.length !== 2 || !slots.length) return -1;   // (v58) solo uno contra uno
       const i = (G.personajesAsign || []).findIndex((p, k) => p && p.name === 'Zurdo' && k !== G.humano);
       return i >= 0 && slots[i] ? i : -1;
     } catch (e) { return -1; }
