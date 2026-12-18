@@ -60,7 +60,7 @@ function rival53(CFG) {
         if (o.isMesh) {
           o.frustumCulled = false; o.castShadow = true; o.receiveShadow = false; o.raycast = () => { };
           // el humo: transparente como viene (BLEND), sin escribir profundidad y sin sombra
-          for (const m of [].concat(o.material)) if (m && m.name === 'Humo') { m.transparent = true; m.depthWrite = false; m.depthTest = true; o.castShadow = false; o.renderOrder = 8; E.humo = (E.humo || 0) + 1; }
+          for (const m of [].concat(o.material)) if (m && (m.name === 'Humo' || m.name === 'Vapor')) { m.transparent = true; m.depthWrite = false; m.depthTest = true; o.castShadow = false; o.renderOrder = 8; E.humo = (E.humo || 0) + 1; }
         }
       });
       slots53 = CARTAS.map(n => nodos[n]); if (slots53.some(x => !x)) throw new Error('faltan las cartas del GLB');
