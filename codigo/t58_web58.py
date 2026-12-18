@@ -45,7 +45,7 @@ try:
         eg = P.evaluate("()=>Z55.estado()"); P.wait_for_timeout(1500); P.screenshot(path='/tmp/v58/t/web_guille.png')
         tamg = (RAIZ / 'modelos' / 'guille.glb').stat().st_size; pg = [x for x in pedidos if x[0] == 'guille.glb']; pedidos[:] = [x for x in pedidos if x[0] != 'guille.glb']
         res['web_guille'] = {'ok': P.evaluate("()=>typeof GUILLE55_B64") == 'undefined' and len(pg) == 1 and pg[0][1] == 200 and int(pg[0][2] or 0) == tamg and eg['estado'] == 'listo' and eg['cargas'] == 1 and eg['mezcladores'] == 1 and eg['corriendo'] and eg['cartasJuego'] == eg['n'] and not P.evaluate("()=>Z53.estado().visible || Z54.estado().visible")
-                             and "'modelos/guille.glb'" in (RAIZ / 'sw.js').read_text() and "'club-de-campo-v56'" in (RAIZ / 'sw.js').read_text(), 'pedidos': pg, 'tamano': tamg, 'estado': eg['estado']}
+                             and "'modelos/guille.glb'" in (RAIZ / 'sw.js').read_text() and "'club-de-campo-v57'" in (RAIZ / 'sw.js').read_text(), 'pedidos': pg, 'tamano': tamg, 'estado': eg['estado']}
         # v57: Vir, igual
         for vez in range(2):
             P.evaluate("()=>{ IA8.ocupado = false; try{M7.invitado();}catch(e){} closePoster(); COL.bienvenida=true; M7.cerrar(); partidaIA({ rivales:['Virginia'], yo:'Sergy', mazo:56, escenario:'terraza' }); }")
@@ -55,7 +55,7 @@ try:
         ev = P.evaluate("()=>Z57.estado()"); P.wait_for_timeout(1500); P.screenshot(path='/tmp/v58/t/web_vir.png')
         tamv = (RAIZ / 'modelos' / 'vir.glb').stat().st_size; pv = [x for x in pedidos if x[0] == 'vir.glb']; pedidos[:] = [x for x in pedidos if x[0] != 'vir.glb']
         res['web_vir'] = {'ok': P.evaluate("()=>typeof VIR57_B64") == 'undefined' and len(pv) == 1 and pv[0][1] == 200 and int(pv[0][2] or 0) == tamv and ev['estado'] == 'listo' and ev['cargas'] == 1 and ev['mezcladores'] == 1 and ev['corriendo'] and ev['cartasJuego'] == ev['n'] and not P.evaluate("()=>Z53.estado().visible || Z54.estado().visible || Z55.estado().visible")
-                             and "'modelos/vir.glb'" in (RAIZ / 'sw.js').read_text() and "'club-de-campo-v56'" in (RAIZ / 'sw.js').read_text(), 'pedidos': pv, 'tamano': tamv, 'estado': ev['estado']}
+                             and "'modelos/vir.glb'" in (RAIZ / 'sw.js').read_text() and "'club-de-campo-v57'" in (RAIZ / 'sw.js').read_text(), 'pedidos': pv, 'tamano': tamv, 'estado': ev['estado']}
         tam = (RAIZ / 'modelos' / 'zurdo.glb').stat().st_size
         res['web'] = {'ok': dentro == 'undefined' and antes == 0 and len(pedidos) == 1 and pedidos[0][0] == 'zurdo.glb' and pedidos[0][1] == 200 and int(pedidos[0][2] or 0) == tam
                       and e['estado'] == 'listo' and e['cargas'] == 1 and e['mezcladores'] == 1 and e['corriendo'] and e['cartasJuego'] == e['n'] and e['cartasGLBvisibles'] == 0 and not e.get('fallo') and not P.evaluate("()=>Z52.estado().visible"),

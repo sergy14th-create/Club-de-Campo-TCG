@@ -53,6 +53,12 @@ Cada escenario es de un personaje y se desbloquea al ganarle (o comprándolo, co
 - **Una prueba que falla a ratos:** `t58_v52zurdo52.py`, en su parte de móvil. Es la figura de respaldo del Zurdo (la de antes del GLB, que solo sale si su GLB no carga): su tamaño depende del alto de un panel y unas veces pasa y otras no. Ya pasaba en la v56; no es de este cambio.
 - **Referencias de reglas:** habilidades 44 de 44 y cartas 41 de 41, idénticas.
 
+## Arreglo · el modelo del rival se descarga antes de sentarse
+- **Qué podía pasar:** el modelo del rival se empezaba a descargar al empezar la partida. Con la conexión lenta (o justo después de actualizarse el juego, que es cuando se descarga todo de nuevo), la silla se quedaba vacía un rato.
+- **Ahora:** se empieza a descargar al abrir el cartel del nivel, o al empezar cualquier partida de dos, para que ya esté cuando te sientas.
+- **Modelos que hay:** el Zurdo, Alex, Guille y Vir. En los otros dieciséis niveles la silla del rival está vacía hasta que tengan su modelo.
+- **Caché:** `club-de-campo-v57`.
+
 ## Sin comprobar
 - En un móvil Android real y en la propia página de GitHub Pages.
 - En línea uno contra uno con dos dispositivos de verdad: usa el mismo camino que contra la máquina, pero no lo he jugado.

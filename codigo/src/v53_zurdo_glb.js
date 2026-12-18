@@ -250,3 +250,13 @@ const Z53 = rival53({ nombre: 'Zurdo', url: 'modelos/zurdo.glb', respaldo: true,
   activo: () => enfrente53('Zurdo') });
 window.Z53 = Z53;
 Z52.cedido = true;   // el muñeco de la v52 solo sale si el GLB falla
+
+// (v58, arreglo) El modelo del rival se empieza a descargar en cuanto abres el cartel de su nivel (o empiezas una partida
+// de dos), y no al sentarse a la mesa: así ya está cuando empieza la partida, aunque la conexión vaya lenta.
+function precarga53(nombre) { try { const r = RIVALES53.find(x => x.nombre === nombre); if (r) r.cargar(); } catch (e) { } }
+window.precarga53 = precarga53;
+try {
+  M7.capitulo = (o => function (id) { try { const c = HISTORIA.porId(id); if (c) precarga53(c.rivales[0]); } catch (e) { } return o.apply(this, arguments); })(M7.capitulo);
+  partidaIA = (o => function (opts = {}) { try { if (opts.rivales && opts.rivales.length === 1) precarga53(opts.rivales[0]); } catch (e) { } return o.apply(this, arguments); })(partidaIA);
+  window.partidaIA = partidaIA;
+} catch (e) { console.warn('precarga53', e); }

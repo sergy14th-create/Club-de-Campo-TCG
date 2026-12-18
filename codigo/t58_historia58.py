@@ -24,6 +24,9 @@ with sync_playwright() as p:
       todos: PERSONAJES_CARTAS.filter(p => !p.t2).map(p => p.name).sort(), mios: HISTORIA.desbloqueados(), yo: HISTORIA.yo(), disp: HISTORIA.caps.map((c, i) => HISTORIA.disponible(i)), hechos: HISTORIA.caps.filter(c => HISTORIA.hecho(c.id)).length, final: HISTORIA.caps[19].legendaria === true })""")
     res['veinte_niveles'] = {'ok': d['ids'] == [f'n{i}' for i in range(1, 21)] and d['riv'] == [[n] for n in ORDEN] and d['per'] == [[n] for n in ORDEN] and all(d['esc']) and d['txt'] and sorted(ORDEN) == d['todos'] and d['final'], 'orden': [r[0] for r in d['riv']]}
     res['se_empieza_con_sergy'] = {'ok': d['mios'] == ['Sergy'] and d['yo'] == 'Sergy' and d['disp'] == [True] + [False] * 19 and d['hechos'] == 0, 'personajes': d['mios'], 'niveles_abiertos': sum(d['disp'])}
+    # al abrir el cartel de un nivel ya se empieza a descargar el modelo de ese rival
+    pre = P.evaluate("()=>{ const a = Z53.estado().estado; M7.abrir(); M7.capitulo('n1'); const b = Z53.estado().estado; closePoster(); return [a, b, Z54.estado().estado]; }"); P.wait_for_function("Z53.estado().estado === 'listo'", timeout=120000)
+    res['precarga'] = {'ok': pre[0] == 'sin_cargar' and pre[1] in ('cargando', 'listo') and pre[2] == 'sin_cargar' and P.evaluate("()=>Z53.estado().cargas") == 1, 'antes_y_despues_de_abrir_el_cartel': pre}
     # nivel 1: contra el Zurdo, solo y enfrente; al ganar se desbloquea
     p0 = P.evaluate("()=>COL.puntos || 0")
     P.evaluate("()=>{ M7.cerrar(); HISTORIA.jugar('n1'); }"); entra(P)
