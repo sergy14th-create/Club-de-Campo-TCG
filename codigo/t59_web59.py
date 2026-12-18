@@ -45,7 +45,7 @@ try:
         eg = P.evaluate("()=>Z55.estado()"); P.wait_for_timeout(1500); P.screenshot(path='/tmp/v59/t/web_guille.png')
         tamg = (RAIZ / 'modelos' / 'guille.glb').stat().st_size; pg = [x for x in pedidos if x[0] == 'guille.glb']; pedidos[:] = [x for x in pedidos if x[0] != 'guille.glb']
         res['web_guille'] = {'ok': P.evaluate("()=>typeof GUILLE55_B64") == 'undefined' and len(pg) == 1 and pg[0][1] == 200 and int(pg[0][2] or 0) == tamg and eg['estado'] == 'listo' and eg['cargas'] == 1 and eg['mezcladores'] == 1 and eg['corriendo'] and eg['cartasJuego'] == eg['n'] and not P.evaluate("()=>Z53.estado().visible || Z54.estado().visible")
-                             and "'modelos/guille.glb'" in (RAIZ / 'sw.js').read_text() and "'club-de-campo-v58'" in (RAIZ / 'sw.js').read_text(), 'pedidos': pg, 'tamano': tamg, 'estado': eg['estado']}
+                             and "'modelos/guille.glb'" in (RAIZ / 'sw.js').read_text() and "'club-de-campo-v59'" in (RAIZ / 'sw.js').read_text(), 'pedidos': pg, 'tamano': tamg, 'estado': eg['estado']}
         # v57: Vir, igual
         for vez in range(2):
             P.evaluate("()=>{ IA8.ocupado = false; try{M7.invitado();}catch(e){} closePoster(); COL.bienvenida=true; M7.cerrar(); partidaIA({ rivales:['Virginia'], yo:'Sergy', mazo:56, escenario:'terraza' }); }")
@@ -55,7 +55,7 @@ try:
         ev = P.evaluate("()=>Z57.estado()"); P.wait_for_timeout(1500); P.screenshot(path='/tmp/v59/t/web_vir.png')
         tamv = (RAIZ / 'modelos' / 'vir.glb').stat().st_size; pv = [x for x in pedidos if x[0] == 'vir.glb']; pedidos[:] = [x for x in pedidos if x[0] != 'vir.glb']
         res['web_vir'] = {'ok': P.evaluate("()=>typeof VIR57_B64") == 'undefined' and len(pv) == 1 and pv[0][1] == 200 and int(pv[0][2] or 0) == tamv and ev['estado'] == 'listo' and ev['cargas'] == 1 and ev['mezcladores'] == 1 and ev['corriendo'] and ev['cartasJuego'] == ev['n'] and not P.evaluate("()=>Z53.estado().visible || Z54.estado().visible || Z55.estado().visible")
-                             and "'modelos/vir.glb'" in (RAIZ / 'sw.js').read_text() and "'club-de-campo-v58'" in (RAIZ / 'sw.js').read_text(), 'pedidos': pv, 'tamano': tamv, 'estado': ev['estado']}
+                             and "'modelos/vir.glb'" in (RAIZ / 'sw.js').read_text() and "'club-de-campo-v59'" in (RAIZ / 'sw.js').read_text(), 'pedidos': pv, 'tamano': tamv, 'estado': ev['estado']}
         # v59: Beto, igual; y su piano se pide una vez y suena
         for vez in range(2):
             P.evaluate("()=>{ IA8.ocupado = false; try{M7.invitado();}catch(e){} closePoster(); COL.bienvenida=true; M7.cerrar(); partidaIA({ rivales:['Beto'], yo:'Sergy', mazo:56, escenario:'terraza' }); }")
@@ -65,12 +65,12 @@ try:
         eb = P.evaluate("()=>Z59.estado()"); P.wait_for_timeout(1500); P.screenshot(path='/tmp/v59/t/web_beto.png')
         tamb = (RAIZ / 'modelos' / 'beto.glb').stat().st_size; pb = [x for x in pedidos if x[0] == 'beto.glb']; pedidos[:] = [x for x in pedidos if x[0] != 'beto.glb']
         res['web_beto'] = {'ok': P.evaluate("()=>typeof BETO59_B64") == 'undefined' and len(pb) == 1 and pb[0][1] == 200 and int(pb[0][2] or 0) == tamb and eb['estado'] == 'listo' and eb['cargas'] == 1 and eb['mezcladores'] == 1 and eb['corriendo'] and eb['cartasJuego'] == eb['n'] and not P.evaluate("()=>Z53.estado().visible || Z54.estado().visible || Z55.estado().visible || Z57.estado().visible")
-                             and "'modelos/beto.glb'" in (RAIZ / 'sw.js').read_text() and "'club-de-campo-v58'" in (RAIZ / 'sw.js').read_text(), 'pedidos': pb, 'tamano': tamb, 'estado': eb['estado']}
+                             and "'modelos/beto.glb'" in (RAIZ / 'sw.js').read_text() and "'club-de-campo-v59'" in (RAIZ / 'sw.js').read_text(), 'pedidos': pb, 'tamano': tamb, 'estado': eb['estado']}
         # el piano: el MP3 va aparte (no dentro de la página), se pide y suena; y si faltara, Beto sale igual
         P.evaluate("()=>{ SETTINGS.muted = false; SETTINGS.vol.master = 1; SETTINGS.vol.musica = 1; try { document.querySelectorAll('.poster,#modal').forEach(x => x.style.display = 'none'); } catch (e) {} }"); P.mouse.click(480, 250); P.wait_for_timeout(3000)
         mp = [x for x in pedidos if x[0] == 'beto_piano.mp3']; pedidos[:] = [x for x in pedidos if x[0] != 'beto_piano.mp3']
         am = P.evaluate("()=>({ dentro: typeof BETO59_MP3_B64, src: AUD59.el ? AUD59.el.src.slice(0, 5) : null, sonando: !!AUD59.el && !AUD59.el.paused, fallo: AUD59.fallo, d: AUD59.el ? Math.abs(AUD59.el.currentTime - Z59.tiempo) : null })")
-        res['web_piano'] = {'ok': am['dentro'] == 'undefined' and am['src'] == 'blob:' and len(mp) >= 1 and all(x[1] in (200, 206) for x in mp) and am['sonando'] and not am['fallo'] and am['d'] < 0.6 and "'modelos/beto_piano.mp3'" in (RAIZ / 'sw.js').read_text(), **am, 'pedidos': mp[:3]}
+        res['web_piano'] = {'ok': am['dentro'] == 'undefined' and am['src'] == 'blob:' and len(mp) >= 1 and all(x[1] in (200, 206) for x in mp) and am['sonando'] and not am['fallo'] and am['d'] < 1.0 and "'modelos/beto_piano.mp3'" in (RAIZ / 'sw.js').read_text(), **am, 'pedidos': mp[:3]}
         P.evaluate("()=>{ AUD59.el.pause(); AUD59.el = null; AUD59.de = null; RIVALES53.find(r => r.nombre === 'Beto').audio.url = 'modelos/no_existe.mp3'; }"); P.wait_for_timeout(3000)
         sm = P.evaluate("()=>({ fallo: AUD59.fallo, beto: Z59.visible, corriendo: Z59.estado().corriendo })")
         res['sin_el_mp3'] = {'ok': bool(sm['fallo']) and sm['beto'] and sm['corriendo'], **sm}

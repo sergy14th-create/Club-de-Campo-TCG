@@ -49,6 +49,13 @@ Cuando Beto es tu rival y sois dos en la mesa, en su sitio está su modelo `Beto
 - **Referencias de reglas:** habilidades 44 de 44 y cartas 41 de 41, idénticas.
 - **A ojo:** capturas en móvil y PC y un vídeo de muestra con sonido (3–6, 17–32 y 79–89 s).
 
+## Arreglo · Beto: cuerpo un poco más ancho y visera más larga
+- **Cuerpo:** un 16 % más ancho (y un 8 % más de fondo). Se abre cada vértice según cuánto dependa del hueso del torso (y, la mitad, de la cadera), así que brazos, manos y cabeza se quedan donde estaban y la animación no cambia.
+- **Visera:** más larga y más ancha. Antes sobresalía 0,10 de la copa; ahora, 0,30. La punta va un poco levantada para que desde la cámara del juego no le tape los ojos.
+- **Cómo:** se retoca la malla al cargarla; el archivo `modelos/beto.glb` es el mismo. Solo afecta a Beto.
+- **Prueba:** `t59_beto59.py` comprueba que los dos retoques se aplican y que los otros cuatro rivales no cambian. Pasan `t59_beto59.py` y `t59_web59.py`.
+- **Caché:** `club-de-campo-v59`.
+
 ## Sin comprobar
 - En un móvil Android real y en la propia página de GitHub Pages. En especial, que el sonido arranque bien al primer toque en el móvil.
 - A oído: aquí se comprueba que la pista suena y va al compás, no cómo suena con la música del juego de fondo.

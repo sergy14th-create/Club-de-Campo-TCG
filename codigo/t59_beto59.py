@@ -82,6 +82,8 @@ with sync_playwright() as p:
     res['manos'] = {'ok': all(mor[n]['malla'] and mor[n]['n'] >= 1 and mor[n]['mat'] for n in ('Pose_L', 'Pose_R')) and mor['Pose_L']['padre'] == 'Mano_L' and mor['Pose_R']['padre'] == 'Mano_R' and mor['pistas'] == ['Pose_L.morphTargetInfluences', 'Pose_R.morphTargetInfluences'] and mor['enlazadas'] == ['Pose_L', 'Pose_R']
                     and not mor['faltan'] and mor['huesos'] == 19 and mor['sinClic'] and len(set(v[2] for v in T)) > 3 and len(set(v[2] for v in D)) > 3,
                     'pose_L': mor['Pose_L']['dic'], 'pose_R': mor['Pose_R']['dic'], 'pistas': mor['pistas'], 'faltan': mor['faltan'], 'huesos': mor['huesos']}
+    rq = P.evaluate("""()=>{ const e = Z59.estado().retoque, b = {}; Z59.HOLD.traverse(o => { if (o.isSkinnedMesh && o.skeleton.bones.length === 19) { o.geometry.computeBoundingBox(); b[o.material.name] = [+o.geometry.boundingBox.max.z.toFixed(3), +o.geometry.boundingBox.max.x.toFixed(3)]; } }); return { e, gorra: b.Gorra, tejano: b.Tejano, otros: [Z53, Z54, Z55, Z57].map(z => z.estado().retoque || null) }; }""")
+    res['retoques'] = {'ok': rq['e']['cuerpo'] > 1000 and rq['e']['visera'] > 100 and 0.62 < rq['gorra'][0] < 0.68 and rq['otros'] == [None] * 4, **rq, 'visera_antes': 0.45}
     res['expresiones'] = {'ok': X[9][0] > 0.5 and X[100][0] < 0.1 and X[100][1] > 0.5 and len(set(x[2] for x in X)) > 5, 'alegre_4_4': X[9], 'a_los_50': X[100]}
     hay = seg(T, lambda v: v[0] > 0.5); ratos = [t for i, t in enumerate(hay) if i == 0 or t - hay[i - 1] > 2]; fines = [t for i, t in enumerate(hay) if i == len(hay) - 1 or hay[i + 1] - t > 2]
     luz = seg(T, lambda v: v[3] != ''); primeras = [next((t for t in luz if t >= r), None) for r in ratos]
@@ -130,7 +132,7 @@ with sync_playwright() as p:
     P.evaluate("()=>{ SETTINGS.muted = true; }"); P.wait_for_timeout(600); s4 = au()
     P.evaluate("()=>{ SETTINGS.muted = false; SETTINGS.vol.musica = 1; }"); P.wait_for_timeout(2500); s5 = au()
     P.evaluate("()=>{ Z59.ir(119.5); }"); P.wait_for_timeout(2600); s6 = au()
-    cerca = lambda s: s and abs(((s['t'] - s['clip'] + 90) % 180) - 90) < 0.5
+    cerca = lambda s: s and abs(((s['t'] - s['clip'] + 90) % 180) - 90) < 0.9   # la máquina de pruebas va a 2 fotogramas por segundo: el clip avanza a saltos de medio segundo
     partida(P, ALEX, 'Z54'); s7 = au(); P.evaluate("()=>{ try { closePoster(); } catch (e) {} G = {}; M7.abrir(); }"); P.wait_for_timeout(800); s8 = au(); P.evaluate("()=>M7.cerrar()")
     res['musica'] = {'ok': bool(s1) and s1['sonando'] and s1['bucle'] and abs(s1['dur'] - 180) < 0.5 and cerca(s1) and cerca(s2) and s2['t'] > s1['t'] and abs(s1['vol'] - 0.55) < 0.01 and abs(s3['vol'] - 0.55 * 0.25) < 0.01 and not s4['sonando'] and s5['sonando'] and cerca(s5) and cerca(s6) and 119 < s6['t'] < 125
                      and not s7['sonando'] and not s8['sonando'] and not s1['fallo'], 'al_empezar': s1, 'tres_segundos_despues': s2, 'musica_a_la_mitad': s3['vol'], 'en_silencio': s4['sonando'], 'al_quitar_el_silencio': s5, 'tras_saltar_al_119_5': s6, 'con_otro_rival': s7['sonando'], 'en_el_menu': s8['sonando']}

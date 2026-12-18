@@ -70,6 +70,8 @@ function rival53(CFG) {
       if (nodos.Cascos && nodos.Casco_R && nodos.Casco_L) { CUELLO = new THREE.Group(); CUELLO.name = 'Cascos_al_cuello'; nodos.Cascos.parent.add(CUELLO); CUELLO.add(nodos.Cascos, nodos.Casco_R, nodos.Casco_L); }
       // (v57) retoques de color por nombre de material (el pelo del Zurdo, más rubio): solo cambia el color, no el modelo
       if (CFG.colores) { const hechos = new Set(); MODELO.traverse(o => { for (const m of (o.isMesh ? [].concat(o.material) : [])) if (m && CFG.colores[m.name] !== undefined && !hechos.has(m)) { hechos.add(m); m.color.copy(lin(CFG.colores[m.name])); } }); E.colores = [...hechos].map(m => m.name); }
+      // (v59) retoques de forma que pida Ser sobre el modelo ya cargado (Beto: cuerpo más ancho y visera más larga)
+      if (CFG.retoque) { try { E.retoque = CFG.retoque(MODELO, nodos); } catch (e) { console.warn('Z53 retoque ' + CFG.nombre, e); } }
       mixer = new THREE.AnimationMixer(MODELO); E.mezcladores++;
       accion = mixer.clipAction(clip); accion.setLoop(THREE.LoopRepeat, Infinity); accion.timeScale = 1; mixer.timeScale = 1; accion.play();
       E.estado = 'listo'; E.dur = clip.duration; prev = 0;
