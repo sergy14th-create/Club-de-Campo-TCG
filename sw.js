@@ -2,8 +2,8 @@
 // Con conexión, siempre se pide la versión más nueva al servidor (si no ha cambiado, solo contesta «igual» y no se descarga
 // otra vez). Sin conexión, se abre la última que se guardó. v27: se salta la caché del navegador («no-cache»), así un móvil
 // que vuelve al juego no se queda con la versión de hace un rato.
-const CACHE = 'club-de-campo-v63';
-const BASICOS = ['./', 'index.html', 'cartas.js', 'manifest.webmanifest', 'iconos/icono-180.png', 'iconos/icono-192.png', 'iconos/icono-512.png', 'modelos/zurdo.glb', 'modelos/alex.glb', 'modelos/guille.glb', 'modelos/vir.glb', 'modelos/beto.glb', 'modelos/beto_piano.mp3', 'modelos/roman.glb', 'modelos/eli.glb', 'modelos/laura.glb', 'modelos/jose_angel.glb'];
+const CACHE = 'club-de-campo-v64';
+const BASICOS = ['./', 'index.html', 'cartas.js', 'manifest.webmanifest', 'iconos/icono-180.png', 'iconos/icono-192.png', 'iconos/icono-512.png', 'modelos/zurdo.glb', 'modelos/alex.glb', 'modelos/guille.glb', 'modelos/vir.glb', 'modelos/beto.glb', 'modelos/beto_piano.mp3', 'modelos/roman.glb', 'modelos/eli.glb', 'modelos/laura.glb', 'modelos/jose_angel.glb', 'modelos/celes.glb'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASICOS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
