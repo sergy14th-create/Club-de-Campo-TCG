@@ -2,7 +2,7 @@
 
 Juego de cartas coleccionables en 3D de la pandilla: tratos, hechizos, combates, sobres, modo historia contra la IA y premios para desbloquear (escenarios, tapetes, fundas, jarras, fichas…).
 
-**Versión actual:** v65 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
+**Versión actual:** v66 · ver [CHANGELOG.md](CHANGELOG.md) y el [historial](historial/).
 
 ## Jugar
 Abre en el navegador del móvil o del ordenador:
@@ -300,58 +300,63 @@ Alex, con su modelo GLB (v54):
 - **Qué cambia:** cuando Alex es tu rival contra la máquina (capítulo 2 y partidas sueltas), en su sitio está el modelo `modelos/alex.glb`, con su clip «Partida» de 180 segundos: cigarro, humo, jarra y beso incluidos.
 - **Mismo sistema que el Zurdo:** `rival53()` (en `src/v53_zurdo_glb.js`) crea un rival por GLB, cada uno con su carga, su mezclador y su condición para salir. Solo sale uno a la vez.
 - **Con varios rivales:** se sienta en su silla mirando al jugador. Si la silla cae fuera de la pantalla (móvil en vertical), se le corre por el borde de la mesa lo justo para verlo entero.
-- **Código y pruebas:** `src/v54_alex.js`, probado por `t65_v54alex54.py` y `t65_web65.py`.
+- **Código y pruebas:** `src/v54_alex.js`, probado por `t66_v54alex54.py` y `t66_web66.py`.
 
 Guille, con su modelo GLB (v55):
 - **Qué cambia:** cuando Guille es tu rival contra la máquina (capítulo 2 y partidas sueltas), en su sitio está el modelo `modelos/guille.glb`, con su clip «Partida» de 180 segundos: locomotora, perrito y caricia incluidos.
 - **Alex y Guille a la vez:** en el capítulo 2 se ven los dos; la luz de los rivales acompaña al que tiene el turno.
-- **Código y pruebas:** `src/v55_guille.js`, probado por `t65_v55guille55.py` y `t65_web65.py`.
+- **Código y pruebas:** `src/v55_guille.js`, probado por `t66_v55guille55.py` y `t66_web66.py`.
 
 El estudio de Nair Leblanc (v56):
 - **Qué cambia:** un escenario nuevo, hecho con una foto de 360° del estudio (mismo sistema que el Bar Lucky y la Plaza Mayor).
 - **Cómo se consigue:** ganando contra la máquina una partida en la que esté Vir. No se puede comprar.
-- **Código y pruebas:** `src/v56_estudio.js` y `tools/pano56.py`, probado por `t65_v56estudio56.py`.
+- **Código y pruebas:** `src/v56_estudio.js` y `tools/pano56.py`, probado por `t66_v56estudio56.py`.
 
 Vir, con su modelo GLB (v57):
 - **Qué cambia:** cuando Vir es tu rival contra la máquina, en su sitio está el modelo `modelos/vir.glb`, con su clip de 180 segundos: la firma que se dibuja sobre el tapete y el perrito.
 - **Va más arrimada a la mesa** que los otros rivales, para que la firma caiga sobre el tapete.
 - **El Zurdo:** el pelo, más rubio.
-- **Código y pruebas:** `src/v57_vir.js`, probado por `t65_v57vir57.py` y `t65_web65.py`.
+- **Código y pruebas:** `src/v57_vir.js`, probado por `t66_v57vir57.py` y `t66_web66.py`.
 
 Modo historia de veinte niveles (v58):
 - **Qué cambia:** el modo historia son veinte niveles, cada uno contra un solo personaje (Zurdo, Alex, Guille, Virginia… y Sergy el último). Ganar desbloquea al personaje y, si lo tiene, su escenario. Se empieza con Sergy y se elige con quién jugar entre los desbloqueados.
 - **Rivales en 3D:** solo con dos jugadores en la mesa (el de enfrente); con tres o más, sillas vacías.
-- **Código y pruebas:** `src/v8_historia.js` y `src/v53_zurdo_glb.js`, probado por `t65_v58historia58.py`.
+- **Código y pruebas:** `src/v8_historia.js` y `src/v53_zurdo_glb.js`, probado por `t66_v58historia58.py`.
 
 Beto, con su modelo GLB y su piano (v59):
 - **Qué cambia:** cuando Beto es tu rival (nivel 10 y partidas de dos), en su sitio está el modelo `modelos/beto.glb`, con su clip de 180 segundos: el teclado sobre la mesa y el móvil.
 - **Sonido:** `modelos/beto_piano.mp3` suena al compás del clip y obedece al silencio y a los volúmenes del juego.
-- **Código y pruebas:** `src/v59_beto.js`, probado por `t65_v59beto59.py` y `t65_web65.py`.
+- **Código y pruebas:** `src/v59_beto.js`, probado por `t66_v59beto59.py` y `t66_web66.py`.
 
 Román, con su modelo GLB (v60):
 - **Qué cambia:** cuando Román es tu rival (nivel 17 y partidas de dos), en su sitio está el modelo `modelos/roman.glb`, con su clip de 180 segundos: las dos soldaduras y la caja de herramientas, sobre la mesa.
-- **Código y pruebas:** `src/v60_roman.js`, probado por `t65_v60roman60.py` y `t65_web65.py`.
+- **Código y pruebas:** `src/v60_roman.js`, probado por `t66_v60roman60.py` y `t66_web66.py`.
 
 Eli, con su modelo GLB (v61):
 - **Qué cambia:** en el combate contra Eli del evento de la 2.ª temporada (y en partidas de dos en las que sea la rival), en su sitio está el modelo `modelos/eli.glb`, con su clip de 180 segundos: el plato de pasta y las dos banderas.
-- **Código y pruebas:** `src/v61_eli.js`, probado por `t65_v61eli61.py` y `t65_web65.py`.
+- **Código y pruebas:** `src/v61_eli.js`, probado por `t66_v61eli61.py` y `t66_web66.py`.
 
 Laura, con su modelo GLB (v62):
 - **Qué cambia:** en el nivel 18 del modo historia (y en partidas de dos en las que Laura sea la rival), en su sitio está el modelo `modelos/laura.glb`, con su clip de 180 segundos: el gato siamés y el portátil.
-- **Código y pruebas:** `src/v62_laura.js`, probado por `t65_v62laura62.py` y `t65_web65.py`.
+- **Código y pruebas:** `src/v62_laura.js`, probado por `t66_v62laura62.py` y `t66_web66.py`.
 
 Jose Angel, con su modelo GLB (v63):
 - **Qué cambia:** en el nivel 11 del modo historia (y en partidas de dos en las que Jose Angel sea el rival), en su sitio está el modelo `modelos/jose_angel.glb`, con su clip de 180 segundos: el plátano, el antifaz y la bandera de Canarias.
-- **Código y pruebas:** `src/v63_jose_angel.js`, probado por `t65_v63jose_angel63.py` y `t65_web65.py`.
+- **Código y pruebas:** `src/v63_jose_angel.js`, probado por `t66_v63jose_angel63.py` y `t66_web66.py`.
 
 Celes, con su modelo GLB (v64):
 - **Qué cambia:** en el nivel 8 del modo historia (y en partidas de dos en las que Celes sea el rival), en su sitio está el modelo `modelos/celes.glb`, con su clip de 180 segundos: el móvil y la esfera de la que sale el mono.
 - **La esfera:** el GLB publicado sale de `tools/esfera64.py`, que la convierte en una cápsula propia del juego (otros colores, sin botón, nodo «Esfera»).
-- **Código y pruebas:** `src/v64_celes.js`, probado por `t65_v64celes64.py` y `t65_web65.py`.
+- **Código y pruebas:** `src/v64_celes.js`, probado por `t66_v64celes64.py` y `t66_web66.py`.
 
 Sergy, con su modelo GLB (v65):
 - **Qué cambia:** en el nivel 20 del modo historia (y en partidas de dos en las que Sergy sea el rival), en su sitio está el modelo `modelos/sergy.glb`, con su clip de 180 segundos: la guitarra y el cuadro de la bahía, que se va pintando.
-- **Código y pruebas:** `src/v65_sergy.js`, probado por `t65_sergy65.py` y `t65_web65.py`.
+- **Código y pruebas:** `src/v65_sergy.js`, probado por `t66_v65sergy65.py` y `t66_web66.py`.
+
+Kike, con su modelo GLB (v66):
+- **Qué cambia:** en el nivel 5 del modo historia (y en partidas de dos en las que Kike sea el rival), en su sitio está el modelo `modelos/kike.glb`, con su clip de 180 segundos: la bandera de Alemania y el avión turquesa.
+- **Código y pruebas:** `src/v66_kike.js`, probado por `t66_kike66.py` y `t66_web66.py`.
+- **Copia ligera:** desde la v66, `build_v66.py` escribe además `club_de_campo_v66_ligero.html`, sin los GLB dentro, para las pruebas que no miran a los rivales.
 
 ### Tu partida y tu colección
 Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan cada uno su propia colección.
@@ -370,9 +375,9 @@ Se guardan en el navegador de cada dispositivo. El móvil y el ordenador llevan 
 Desde `codigo/` (hace falta Python 3; para las pruebas, Node y Playwright):
 
 ```bash
-python3 build_v65.py                      # crea codigo/club_de_campo_v65.html
-node tools/syn.js club_de_campo_v65.html   # comprueba que no hay errores de sintaxis
-python3 web.py club_de_campo_v65.html      # crea ../index.html y ../cartas.js, listos para la web
+python3 build_v66.py                      # crea codigo/club_de_campo_v66.html
+node tools/syn.js club_de_campo_v66.html   # comprueba que no hay errores de sintaxis
+python3 web.py club_de_campo_v66.html      # crea ../index.html y ../cartas.js, listos para la web
 ```
 
 Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sola en uno o dos minutos. Si cambias `sw.js`, sube el número de `CACHE` para que los móviles cojan la versión nueva.
@@ -380,8 +385,8 @@ Después, sube `index.html` y `cartas.js` con un commit: la web se actualiza sol
 ### Estructura de `codigo/`
 - **`v5.html`**: la base, con las cartas y sus imágenes.
 - **`imagenes_v29.json`**: correcciones de las fotos de las cartas (qué carta usa la foto guardada con otra clave y qué fotos se quitan porque eran de otra carta). `build_v29.py` y `build_v30.py` las aplican al construir; `t30_fotos.py` lo comprueba.
-- **`src/`**: un módulo por cada mejora (v6 a v65), con su CSS.
+- **`src/`**: un módulo por cada mejora (v6 a v66), con su CSS.
 - **`assets9/`, `assets13/`, `assets15/`, `assets19/`, `assets20/`, `assets21/`**: caras, escenarios, botellas, logo, logos de los tapetes y fundas, y las fotos de 360° de los escenarios con sus originales (`assets21/fuentes`).
-- **`build_v65.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
+- **`build_v66.py`**: junta la base y los módulos en un único HTML (los `build_vN.py` anteriores construyen cada versión).
 - **`tools/`**: scripts auxiliares (recortes de botellas, logo, iconos, comprobador de sintaxis y `pano21.py`, que prepara las fotos de 360° de los escenarios).
 - **`t21_*.py` y `t21r_*.py`**: pruebas visuales y de regresión (las `t15_*` a `t20_*` son las de versiones anteriores). Las referencias de habilidades y cartas están en `pruebas_ref/`.
