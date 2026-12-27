@@ -171,7 +171,7 @@ function iniciarPantalla() {
         <p class="lob-txt">Escanea el código, di quién eres y hazte una foto: tu cara sale aquí.</p><div class="muro" id="jug"></div>
         <p class="lob-pres">Presentador: pulsa <b>F</b> para pantalla completa (así se activa también el sonido) y <b>M</b> para el panel y el mando.</p></div>
         <div class="lob-der">${red && red.indice != null ? `<div class="qr">${qrSvg(urlUnirse())}</div><p class="url">${esc(urlBase().replace(/^https?:\/\//, ''))}</p>
-        <p class="cod">Código <b>${codigo()}</b></p>` : '<p class="cod">Conectando…</p>'}
+        <p class="cod">Código <b>${codigo()}</b></p>` : `<p class="cod">Conectando…${red && red.intento > 1 ? `<br><small style="font-size:1.3rem">Probando otro servidor (intento ${red.intento})</small>` : ''}</p>`}
         ${sinWeb() ? '<p class="aviso">Estás abriendo la pantalla desde tu ordenador: los móviles no pueden entrar a esta dirección. Súbela a GitHub Pages, o escribe su dirección en el editor (General → Dirección pública).</p>' : ''}</div>`;
     },
     intro() {
@@ -685,7 +685,7 @@ function iniciarPantalla() {
     red = Red.conectar({
       sala: S.sala, anfitrion: true, indice: esLocal ? 'L' : brokerPropio ? 'X' : (typeof S.indice === 'number' ? S.indice : null),
       alMensaje: recibe,
-      alCambio(ok) { if (ok && typeof red.indice === 'number' && S.indice !== red.indice) { S.indice = red.indice; guardarS(); } if (ok && pasos[S.i].k === 'lobby') render(); vivo(); if (ok) pub(); },
+      alCambio(ok) { if (ok && typeof red.indice === 'number' && S.indice !== red.indice) { S.indice = red.indice; guardarS(); } if (pasos[S.i].k === 'lobby' && (ok || red.indice == null)) render(); vivo(); if (ok) pub(); },
     });
     if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => { });
     addEventListener('pointerdown', musica, { once: true }); addEventListener('keydown', () => setTimeout(musica, 50), { once: true });

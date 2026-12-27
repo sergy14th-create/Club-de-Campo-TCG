@@ -141,7 +141,9 @@ function ponerBokeh(n = 26) {
    La pantalla manda; los móviles le envían mensajes. Se usa un servidor MQTT público
    (no hace falta cuenta). Con ?local se usa el propio navegador, para ensayar sin internet. */
 const Red = {
-  SERVIDORES: ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'],
+  /* Los dos últimos van por el puerto 443, el de cualquier web: sirven en redes que cortan los demás puertos. No cambies el orden: el número va en el código de sala. */
+  SERVIDORES: ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://public:public@public.cloud.shiftr.io:443'],
+  ORDEN: [0, 3, 1, 4, 2],
   /* indice: número de servidor, 'L' (local), 'X' (el de ?broker=) o null para que la pantalla pruebe hasta dar con uno */
   conectar({ sala, anfitrion, indice, alMensaje, alCambio }) {
     const yo = { conectado: false, indice, enviar() { } };
@@ -153,13 +155,14 @@ const Red = {
       return yo;
     }
     const tema = 'ferlaner/v1/' + sala + '/';
-    const lista = indice == null ? this.SERVIDORES.map((_, i) => i) : [indice];
+    const lista = indice == null ? this.ORDEN : [indice];
     let c, n = 0;
     const intenta = () => {
       const i = lista[n % lista.length], fijo = yo.indice != null;
       const url = i === 'X' ? QS.get('broker') : this.SERVIDORES[i];
       let ok = false, muerto = false;
-      c = mqtt.connect(url, { clientId: 'fm_' + uid(12), clean: true, keepalive: 30, connectTimeout: 7000, reconnectPeriod: fijo ? 2000 : 0, queueQoSZero: false });
+      yo.intento = n + 1; if (!fijo) setTimeout(() => { if (!yo.conectado) alCambio(false); }, 0);
+      c = mqtt.connect(url, { clientId: 'fm_' + uid(12), clean: true, keepalive: 30, connectTimeout: fijo ? 8000 : 5000, reconnectPeriod: fijo ? 2000 : 0, queueQoSZero: false });
       c.on('connect', () => {
         ok = true; yo.indice = i; c.options.reconnectPeriod = 2000;
         c.subscribe(tema + (anfitrion ? 'in' : 'est'), { qos: 1 });

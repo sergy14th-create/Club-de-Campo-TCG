@@ -1,65 +1,25 @@
 # Premios Club de Campo 2026
 
-Gala de premios interactiva: se proyecta en una pantalla y cada invitado vota y juega desde su móvil entrando por un QR. No hay servidor propio ni cuentas: es una web estática que funciona en GitHub Pages.
+Gala de premios interactiva: se proyecta en una pantalla y cada invitado vota y juega desde su móvil entrando por un QR.
 
-## Las cuatro caras de la web
+## Enlaces
 
-Todo es la misma página, `index.html`, con distinta dirección:
-
-| Dirección | Para qué |
+| Para qué | Dirección |
 |---|---|
-| `…/?pantalla` | Lo que se proyecta. Ábrela en el ordenador conectado a la tele o al proyector. |
-| `…/?s=CÓDIGO` | El móvil de cada invitado. Llegan aquí con el QR de la pantalla. |
-| `…/?editor` | Para dejar preparados premios, nominados, fotos, vídeos y juegos. |
-| Mando | QR que sale en el panel de la pantalla (tecla `M`). Pasa los pasos desde tu móvil. |
+| Preparar la gala (editor) | https://sergy14th-create.github.io/Club-de-Campo-TCG/premios/?editor |
+| Proyectar la gala (pantalla grande) | https://sergy14th-create.github.io/Club-de-Campo-TCG/premios/?pantalla |
+| Invitados | Escanean el QR de la pantalla (o entran en https://sergy14th-create.github.io/Club-de-Campo-TCG/premios/ y escriben el código) |
 
-## Subirla a GitHub Pages
+## Cómo se usa
 
-1. En GitHub, crea un repositorio **público** (por ejemplo `premios`). Con la cuenta gratuita, Pages solo funciona en repositorios públicos.
-2. **Add file → Upload files** y arrastra todo el contenido de esta carpeta (con sus subcarpetas `css`, `js`, `lib`, `fuentes` y `media`). **Commit changes**.
-3. **Settings → Pages → Branch: `main`, carpeta `/ (root)` → Save**.
-4. En un par de minutos la web está en `https://TU-USUARIO.github.io/premios/`.
+1. **Prepara la gala** en el ordenador con el que vas a proyectar, con Chrome o Edge, en el enlace del editor: personas, premios, nominados, juegos, logo y música. Las fotos y los vídeos se eligen con «Elegir archivo…»; para vídeos largos, pega un enlace de YouTube.
+2. Todo se guarda solo **en ese navegador de ese ordenador**. No hay que subir nada a ningún sitio. Si vas a proyectar con otro ordenador, pulsa «Guardar copia» y en el otro «Cargar copia».
+3. **El día de la gala**, abre el enlace de la pantalla en ese mismo ordenador y navegador, y pulsa `F` (pantalla completa y sonido).
+4. Pulsa `M` y escanea con tu móvil el QR del mando. Cierra el panel.
+5. Los invitados escanean el QR de la pantalla, eligen su nombre y se hacen un selfi.
+6. Avanza con `→` o con el mando.
 
-Ojo: al ser un repositorio público, las fotos y vídeos que subas a `media` los puede ver cualquiera que tenga la dirección.
-
-## Preparar la gala
-
-1. Abre `https://TU-USUARIO.github.io/premios/?editor`.
-2. **Personas**: la gente del grupo. **General**: textos y segundos de votación. En la lista de la izquierda, cada premio y cada juego; con «Añadir a la gala…» creas más y con las flechas cambias el orden.
-3. En cada nominado, escribe la ruta de su foto o vídeo (`media/nombre.jpg`, `media/nombre.mp4`) o pega un enlace de YouTube.
-4. Arriba verás la duración aproximada. Para acortar, desmarca «Incluir en la gala» en los juegos.
-5. Pulsa **Descargar gala.js** y sube ese archivo a la carpeta `js` del repositorio (sustituye al que hay). Sube las fotos y vídeos a `media`.
-
-El editor guarda los cambios en el navegador donde lo usas. Lo que queda para siempre, y para cualquier ordenador, es el `gala.js` que subes al repositorio.
-
-Tipos de bloque:
-
-- **Premio con nominados**: se presenta cada nominado con su foto o vídeo, se vota y sale el ganador con su medalla.
-- **Premio entre toda la gente**: sin nominados, se vota a cualquiera del grupo (el más borracho, el más gracioso…).
-- **Premio directo**: sin votación (bar del año, mención especial).
-- **Quiz**: preguntas con cuatro respuestas; puntúa acertar y hacerlo rápido.
-- **¿Quién es más probable que…?**: sale una frase y cada uno vota a una persona.
-- **Carrera de toques**: todos machacan un botón; se ve la carrera en la pantalla.
-- **Ruleta de la suerte**: elige a alguien al azar entre los conectados (quién entrega la medalla, quién paga la ronda).
-- **Encuesta** y **nube de palabras**.
-
-Los juegos dan puntos y al final hay una medalla al mejor jugador. La gala termina con «La gala en números» (datos curiosos de la noche) y el medallero.
-
-## Lo que la hace gala
-
-- **Caras**: al entrar, cada uno puede hacerse un selfi. Sale en la sala de espera, en las carreras, en los podios y, si gana, dentro de su medalla.
-- **El sobre**: cada premio se anuncia abriendo un sobre lacrado, con redoble.
-- **Aplausómetro**: al salir el ganador, los móviles tienen un botón de aplaudir que llena una barra en la pantalla.
-- **Diplomas**: el ganador puede guardar o compartir su diploma desde el móvil. En el panel hay un botón que descarga todos.
-- **Mando de regidor**: escaleta con los pasos siguientes, cronómetro de la gala, chuleta de cada premio, pantalla en negro y mesa de efectos (aplausos, redoble, ba dum tss, bocina, trombón triste).
-- **Música propia**: en Editor → General puedes poner un audio para la sala de espera, otro para las votaciones y una sintonía de ganador (archivos mp3 en `media`). Sin ellos suenan los efectos incluidos.
-
-## El día de la gala
-
-1. Abre `…/?pantalla` en el ordenador del proyector y pulsa `F` (pantalla completa; ese toque también activa el sonido).
-2. Pulsa `M`, escanea el QR del mando con tu móvil y cierra el panel.
-3. Deja la sala de espera proyectada hasta que entre todo el mundo.
-4. Avanza con `→` o con el mando.
+## Teclas de la pantalla
 
 | Tecla | Hace |
 |---|---|
@@ -71,32 +31,39 @@ Los juegos dan puntos y al final hay una medalla al mejor jugador. La gala termi
 | `D` | Desempate: se vuelve a votar solo entre los empatados |
 | `P` | Play o pausa del vídeo |
 | `B` | Pantalla en negro |
-| `1` a `5` | Efectos: aplausos, redoble, ba dum tss, bocina, trombón triste |
 | `S` | Sonido sí o no |
+| `1` a `5` | Efectos: aplausos, redoble, ba dum tss, bocina, trombón triste |
 | `M` | Panel: mando, ir a cualquier paso, personas de prueba, diplomas, resultados |
 
-Si recargas la pantalla sin querer, te ofrece continuar donde estaba: los votos y los conectados se conservan.
+Si recargas la pantalla sin querer, te ofrece continuar donde estaba.
 
-## Ensayar antes
+## Qué hay en la gala
 
-- En el panel (`M`) hay un botón que añade personas de prueba que votan y juegan solas.
-- Haz al menos un ensayo real con dos móviles desde la dirección de GitHub, uno con wifi y otro con datos.
-- `…/?pantalla&local` funciona sin internet, con los «móviles» en otras pestañas del mismo navegador.
+- **Premios** con nominados (foto o vídeo y votación), entre toda la gente, o de entrega directa. Cada uno se anuncia abriendo un sobre, y el ganador recibe su medalla, sus aplausos (aplausómetro) y un diploma que puede guardar desde el móvil.
+- **Juegos**: quiz con puntos y rachas, «¿quién es más probable que…?», carrera de toques, ruleta de la suerte, encuesta y nube de palabras.
+- **Cierre**: mejor jugador, la gala en números y medallero.
+- **Mando** del presentador: escaleta, cronómetro, chuleta, pantalla en negro y mesa de efectos.
+
+En el editor verás la duración aproximada; para acortar, desmarca «Incluir en la gala» en los bloques que sobren.
+
+## Ensayar
+
+En el panel (`M`) hay un botón que añade personas de prueba que votan y juegan solas. Haz también un ensayo con un par de móviles de verdad.
 
 ## Si algo falla
 
-- **Los móviles no entran**: comprueba que el QR lleva a la dirección de GitHub. Si proyectas desde un archivo del ordenador, escribe la dirección pública en Editor → General.
-- **«Sin conexión»**: la pantalla y los móviles se comunican por un servidor público de mensajes (MQTT). La pantalla prueba tres (EMQX, HiveMQ, Mosquitto) y se queda con el primero que responde. Si se cae a mitad, reconecta sola.
-- **No suena**: el navegador necesita una pulsación en el ordenador de la pantalla antes de dejar sonar. Pulsa `F`.
-- **Un vídeo no se ve**: usa `.mp4` (H.264). GitHub no acepta archivos de más de 100 MB; para vídeos largos, enlace de YouTube.
-- **No aparece lo que cambié en GitHub**: en el editor, «Restaurar original» descarta la copia guardada en ese navegador.
+- **«Sin conexión»**: la pantalla y los móviles se comunican por un servidor público de mensajes (MQTT). La pantalla prueba tres y se queda con el primero que responde; si se cae, reconecta sola.
+- **No suena**: el navegador necesita una pulsación en el ordenador de la pantalla. Pulsa `F`.
+- **Una foto o un vídeo no aparece**: se eligió en otro navegador u ordenador. Vuelve a elegirlo en el editor, o trae la copia.
+- **Un vídeo no se reproduce**: usa `.mp4` (H.264) o un enlace de YouTube.
 
-## Qué hay en cada carpeta
+## Privacidad
 
-- `js/gala.js`: el contenido (lo único que cambia cada año).
+Las fotos, los vídeos y el logo se quedan en el ordenador que proyecta; a los móviles solo viaja una miniatura para votar. Los mensajes (y los selfis, en miniatura) pasan por servidores públicos, separados de otras salas solo por el código: vale para una fiesta, no para nada serio.
+
+## Archivos
+
+- `js/gala.js`: la gala de ejemplo con la que se empieza.
 - `js/pantalla.js`, `js/movil.js`, `js/editor.js`, `js/comun.js`: el programa.
 - `css/gala.css`: el aspecto. Los colores están arriba, en `:root`.
-- `lib/` y `fuentes/`: librerías (MQTT y QR) y tipografía, incluidas para no depender de terceros.
-- `media/`: fotos y vídeos.
-
-Los mensajes (también los selfis, reducidos a miniatura) viajan por servidores públicos y el código de sala es lo único que los separa de otras salas: vale para una fiesta, no para nada serio. Los selfis solo se guardan en el navegador de la pantalla y se borran al empezar una gala de cero.
+- `lib/` y `fuentes/`: librerías (MQTT y QR) y tipografía.
