@@ -1,6 +1,6 @@
 /* Contenido de la gala. Puedes editarlo a mano o desde index.html?editor (botón «Descargar gala.js»). */
 window.GALA = {
-  "actualizado": "2026-12-25T00:00:00.000Z",
+  "actualizado": "2026-12-30T16:30:00.000Z",
   "presenta": "Ferlaner Munchen presenta:",
   "titulo": "Premios Club de Campo 2026",
   "subtitulo": "Los mejores highlights del año",
@@ -96,38 +96,61 @@ window.GALA = {
   ],
   "bloques": [
     {
-      "id": "creativo",
+      "id": "foto",
       "tipo": "premio",
-      "titulo": "Momento creativo",
-      "emoji": "🎨",
+      "titulo": "Foto del año",
+      "emoji": "📸",
       "descripcion": "",
       "modo": "nominados",
       "notas": "",
       "nominados": [
         {
-          "personas": [
-            "vir",
-            "lau"
-          ],
-          "nombre": "",
-          "por": "Título del momento 1",
+          "personas": [],
+          "nombre": "Foto 1",
+          "por": "",
           "media": ""
         },
         {
-          "personas": [
-            "luca"
-          ],
-          "nombre": "",
-          "por": "Título del momento 2",
+          "personas": [],
+          "nombre": "Foto 2",
+          "por": "",
           "media": ""
         },
         {
-          "personas": [
-            "fer",
-            "beto"
-          ],
-          "nombre": "",
-          "por": "Título del momento 3",
+          "personas": [],
+          "nombre": "Foto 3",
+          "por": "",
+          "media": ""
+        }
+      ],
+      "candidatos": [],
+      "ganador": {}
+    },
+    {
+      "id": "gif",
+      "tipo": "premio",
+      "titulo": "GIF o sticker del año",
+      "emoji": "🤪",
+      "descripcion": "",
+      "modo": "nominados",
+      "notas": "",
+      "nominados": [
+        {
+          "personas": [],
+          "nombre": "Sticker 1",
+          "por": "",
+          "media": ""
+        },
+        {
+          "personas": [],
+          "nombre": "Sticker 2",
+          "por": "",
+          "media": ""
+        },
+        {
+          "personas": [],
+          "nombre": "Sticker 3",
+          "por": "",
           "media": ""
         }
       ],
@@ -144,28 +167,21 @@ window.GALA = {
       "notas": "",
       "nominados": [
         {
-          "personas": [
-            "celes"
-          ],
-          "nombre": "",
-          "por": "Título del baile 1",
+          "personas": [],
+          "nombre": "Nominado 1",
+          "por": "Título del baile",
           "media": ""
         },
         {
-          "personas": [
-            "fer",
-            "mario"
-          ],
-          "nombre": "",
-          "por": "Título del baile 2",
+          "personas": [],
+          "nombre": "Nominado 2",
+          "por": "Título del baile",
           "media": ""
         },
         {
-          "personas": [
-            "more"
-          ],
-          "nombre": "",
-          "por": "Título del baile 3",
+          "personas": [],
+          "nombre": "Nominado 3",
+          "por": "Título del baile",
           "media": ""
         }
       ],
@@ -184,6 +200,68 @@ window.GALA = {
       ]
     },
     {
+      "id": "liada",
+      "tipo": "premio",
+      "titulo": "La liada del año",
+      "emoji": "🙈",
+      "descripcion": "",
+      "modo": "nominados",
+      "notas": "",
+      "nominados": [
+        {
+          "personas": [],
+          "nombre": "Nominado 1",
+          "por": "Título de la liada",
+          "media": ""
+        },
+        {
+          "personas": [],
+          "nombre": "Nominado 2",
+          "por": "Título de la liada",
+          "media": ""
+        },
+        {
+          "personas": [],
+          "nombre": "Nominado 3",
+          "por": "Título de la liada",
+          "media": ""
+        }
+      ],
+      "candidatos": [],
+      "ganador": {}
+    },
+    {
+      "id": "dueto",
+      "tipo": "premio",
+      "titulo": "Dueto del año",
+      "emoji": "👯",
+      "descripcion": "La pareja que más juego ha dado.",
+      "modo": "nominados",
+      "notas": "",
+      "nominados": [
+        {
+          "personas": [],
+          "nombre": "Pareja 1",
+          "por": "",
+          "media": ""
+        },
+        {
+          "personas": [],
+          "nombre": "Pareja 2",
+          "por": "",
+          "media": ""
+        },
+        {
+          "personas": [],
+          "nombre": "Pareja 3",
+          "por": "",
+          "media": ""
+        }
+      ],
+      "candidatos": [],
+      "ganador": {}
+    },
+    {
       "id": "borrachera",
       "tipo": "premio",
       "titulo": "La borrachera del año",
@@ -192,6 +270,45 @@ window.GALA = {
       "modo": "personas",
       "notas": "",
       "nominados": [],
+      "candidatos": [],
+      "ganador": {}
+    },
+    {
+      "id": "carrera",
+      "tipo": "carrera",
+      "titulo": "Carrera de cañas",
+      "emoji": "🍺",
+      "meta": 60,
+      "segundos": 20
+    },
+    {
+      "id": "frase",
+      "tipo": "premio",
+      "titulo": "Frase del año",
+      "emoji": "💬",
+      "descripcion": "",
+      "modo": "nominados",
+      "notas": "",
+      "nominados": [
+        {
+          "personas": [],
+          "nombre": "Quién la dijo",
+          "por": "Escribe aquí la frase",
+          "media": ""
+        },
+        {
+          "personas": [],
+          "nombre": "Quién la dijo",
+          "por": "Escribe aquí la frase",
+          "media": ""
+        },
+        {
+          "personas": [],
+          "nombre": "Quién la dijo",
+          "por": "Escribe aquí la frase",
+          "media": ""
+        }
+      ],
       "candidatos": [],
       "ganador": {}
     },
@@ -205,27 +322,21 @@ window.GALA = {
       "notas": "",
       "nominados": [
         {
-          "personas": [
-            "alex"
-          ],
-          "nombre": "",
-          "por": "Título de la sobrada 1",
+          "personas": [],
+          "nombre": "Nominado 1",
+          "por": "Título de la sobrada",
           "media": ""
         },
         {
-          "personas": [
-            "nacho"
-          ],
-          "nombre": "",
-          "por": "Título de la sobrada 2",
+          "personas": [],
+          "nombre": "Nominado 2",
+          "por": "Título de la sobrada",
           "media": ""
         },
         {
-          "personas": [
-            "lele"
-          ],
-          "nombre": "",
-          "por": "Título de la sobrada 3",
+          "personas": [],
+          "nombre": "Nominado 3",
+          "por": "Título de la sobrada",
           "media": ""
         }
       ],
@@ -233,56 +344,11 @@ window.GALA = {
       "ganador": {}
     },
     {
-      "id": "video",
+      "id": "revelacion",
       "tipo": "premio",
-      "titulo": "Vídeo más divertido",
-      "emoji": "🎬",
-      "descripcion": "",
-      "modo": "nominados",
-      "notas": "",
-      "nominados": [
-        {
-          "personas": [
-            "roman"
-          ],
-          "nombre": "",
-          "por": "Título del vídeo 1",
-          "media": ""
-        },
-        {
-          "personas": [
-            "sergy"
-          ],
-          "nombre": "",
-          "por": "Título del vídeo 2",
-          "media": ""
-        },
-        {
-          "personas": [
-            "joseangel"
-          ],
-          "nombre": "",
-          "por": "Título del vídeo 3",
-          "media": ""
-        }
-      ],
-      "candidatos": [],
-      "ganador": {}
-    },
-    {
-      "id": "carrera",
-      "tipo": "carrera",
-      "titulo": "Carrera de cañas",
-      "emoji": "🍺",
-      "meta": 60,
-      "segundos": 20
-    },
-    {
-      "id": "gracioso",
-      "tipo": "premio",
-      "titulo": "El + gracioso",
-      "emoji": "🤣",
-      "descripcion": "",
+      "titulo": "Revelación del año",
+      "emoji": "🌟",
+      "descripcion": "Quien más ha subido de nivel este año.",
       "modo": "personas",
       "notas": "",
       "nominados": [],
@@ -290,77 +356,9 @@ window.GALA = {
       "ganador": {}
     },
     {
-      "id": "meme",
-      "tipo": "premio",
-      "titulo": "Meme del año",
-      "emoji": "🐸",
-      "descripcion": "",
-      "modo": "nominados",
-      "notas": "",
-      "nominados": [
-        {
-          "personas": [],
-          "nombre": "Meme 1",
-          "por": "",
-          "media": ""
-        },
-        {
-          "personas": [],
-          "nombre": "Meme 2",
-          "por": "",
-          "media": ""
-        },
-        {
-          "personas": [],
-          "nombre": "Meme 3",
-          "por": "",
-          "media": ""
-        }
-      ],
-      "candidatos": [],
-      "ganador": {}
-    },
-    {
-      "id": "foto",
-      "tipo": "premio",
-      "titulo": "Foto del año",
-      "emoji": "📸",
-      "descripcion": "",
-      "modo": "nominados",
-      "notas": "",
-      "nominados": [
-        {
-          "personas": [
-            "vir",
-            "lau"
-          ],
-          "nombre": "",
-          "por": "",
-          "media": ""
-        },
-        {
-          "personas": [
-            "roman"
-          ],
-          "nombre": "",
-          "por": "",
-          "media": ""
-        },
-        {
-          "personas": [
-            "sergy"
-          ],
-          "nombre": "",
-          "por": "",
-          "media": ""
-        }
-      ],
-      "candidatos": [],
-      "ganador": {}
-    },
-    {
       "id": "quiz",
       "tipo": "quiz",
+      "activo": false,
       "titulo": "¿Cuánto sabes del Club?",
       "emoji": "🧠",
       "segundos": 20,
@@ -408,49 +406,42 @@ window.GALA = {
       ]
     },
     {
-      "id": "dia",
+      "id": "fiesta",
       "tipo": "premio",
-      "titulo": "Mejor día 2026",
-      "emoji": "☀️",
+      "titulo": "Fiesta o evento del año",
+      "emoji": "🎉",
       "descripcion": "",
       "modo": "nominados",
       "notas": "",
       "nominados": [
         {
           "personas": [],
-          "nombre": "Día 1",
+          "nombre": "Plan 1",
           "por": "",
           "media": ""
         },
         {
           "personas": [],
-          "nombre": "Día 2",
+          "nombre": "Plan 2",
           "por": "",
           "media": ""
         },
         {
           "personas": [],
-          "nombre": "Día 3",
-          "por": "",
-          "media": ""
-        },
-        {
-          "personas": [],
-          "nombre": "Día 4",
+          "nombre": "Plan 3",
           "por": "",
           "media": ""
         }
       ],
       "candidatos": [],
-      "ganador": {},
-      "activo": false
+      "ganador": {}
     },
     {
-      "id": "crecido",
+      "id": "fantasma",
       "tipo": "premio",
-      "titulo": "El que más ha crecido este año",
-      "emoji": "🌱",
-      "descripcion": "",
+      "titulo": "El fantasma del grupo",
+      "emoji": "👻",
+      "descripcion": "Experto en desaparecer del chat y de los planes.",
       "modo": "personas",
       "notas": "",
       "nominados": [],
@@ -460,7 +451,46 @@ window.GALA = {
     {
       "id": "nube",
       "tipo": "nube",
+      "activo": false,
       "pregunta": "Define 2026 en una palabra"
+    },
+    {
+      "id": "persona",
+      "tipo": "premio",
+      "titulo": "Persona del año",
+      "emoji": "👑",
+      "descripcion": "El premio gordo de la noche.",
+      "modo": "nominados",
+      "notas": "",
+      "nominados": [
+        {
+          "personas": [],
+          "nombre": "Candidato 1",
+          "por": "Su mejor momento",
+          "media": ""
+        },
+        {
+          "personas": [],
+          "nombre": "Candidato 2",
+          "por": "Su mejor momento",
+          "media": ""
+        },
+        {
+          "personas": [],
+          "nombre": "Candidato 3",
+          "por": "Su mejor momento",
+          "media": ""
+        }
+      ],
+      "candidatos": [],
+      "ganador": {}
+    },
+    {
+      "id": "ruleta",
+      "tipo": "ruleta",
+      "activo": false,
+      "titulo": "¿Quién paga la primera ronda de 2027?",
+      "emoji": "🎰"
     },
     {
       "id": "encuesta",
@@ -472,12 +502,6 @@ window.GALA = {
         "Casa rural",
         "En el bar del año"
       ]
-    },
-    {
-      "id": "ruleta",
-      "tipo": "ruleta",
-      "titulo": "¿Quién paga la primera ronda de 2027?",
-      "emoji": "🎰"
     },
     {
       "id": "bar",

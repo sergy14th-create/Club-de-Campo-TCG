@@ -6,7 +6,7 @@ function iniciarPortada() {
   const G = Gala.cargar();
   ponerBokeh(14);
   document.body.insertAdjacentHTML('beforeend', `<div id="m"><main id="mv"><div class="portada">
-    <div class="sello-gr">${emblema(G)}</div><p>${esc(G.presenta)}</p><h1 class="titular">${esc(G.titulo)}</h1>
+    <div class="sello-gr">${emblema(G)}</div><p>${esc(G.presenta)}</p><h1 class="titular rotulo">${esc(G.titulo)}</h1>
     <p>¿Vienes a votar? Escribe el código que sale en la pantalla grande.</p>
     <form id="fc"><input class="campo" id="cod" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Código" aria-label="Código de la gala" style="text-align:center;letter-spacing:.2em;text-transform:uppercase">
     <button class="gordo">Entrar a la gala</button></form>

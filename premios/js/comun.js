@@ -19,7 +19,13 @@ const Gala = {
     const base = window.GALA || {}, loc = leer(this.CLAVE);
     const usaLocal = !!loc && (loc.actualizado || '') >= (base.actualizado || '');
     this.origen = usaLocal ? 'navegador' : 'repositorio';
-    return this.normalizar(JSON.parse(JSON.stringify(usaLocal ? loc : base)));
+    const g = JSON.parse(JSON.stringify(usaLocal ? loc : base));
+    if (loc && !usaLocal) {          // llega una gala nueva del repositorio: se conservan el logo, la música y la gente de este navegador
+      g.ajustes = Object.assign({}, g.ajustes, loc.ajustes || {});
+      if ((loc.personas || []).length) g.personas = loc.personas;
+      guardar(this.CLAVE, g);
+    }
+    return this.normalizar(g);
   },
   normalizar(g) {
     g.presenta ??= 'Ferlaner Munchen presenta:';
@@ -114,7 +120,8 @@ function medalla(emoji = '★', foto = '') {
 <circle cx="100" cy="200" r="80" fill="url(#mOro)" stroke="#8a5f0e" stroke-width="3"/>${centro}</svg>`;
 }
 function emblema(g) {
-  if (Medios.url(g.ajustes.logo)) return `<img class="emblema" src="${esc(Medios.url(g.ajustes.logo))}" alt="">`;
+  const lg = Medios.url(g.ajustes.logo);
+  if (lg) return logoListo[lg] ? `<img class="emblema ${logoListo[lg].redondo ? 'redondo' : ''}" data-ok="1" src="${logoListo[lg].url}" alt="">` : `<img class="emblema" src="${esc(lg)}" alt="">`;
   const p = (g.presenta || '').replace(/presenta.*$/i, '').trim().toUpperCase().split(/\s+/);
   const arriba = p[0] || 'FERLANER', abajo = p.slice(1).join(' ') || 'MUNCHEN';
   return `<svg class="emblema" viewBox="0 0 300 300" role="img" aria-label="${esc(arriba + ' ' + abajo)}">
@@ -127,6 +134,35 @@ function emblema(g) {
 <text x="26" y="160" font-size="20" fill="#f6c445" text-anchor="middle">★</text><text x="274" y="160" font-size="20" fill="#f6c445" text-anchor="middle">★</text>
 <text x="150" y="186" font-size="100" text-anchor="middle">🍺</text></svg>`;
 }
+/* El logo se recorta solo: se quitan los márgenes que traiga la imagen y se centra en un cuadrado,
+   para que un logo redondo quede clavado en su círculo aunque el archivo no sea cuadrado. */
+const logoListo = {};
+function cuadrarLogo(img) {
+  const orig = img.getAttribute('src'); img.dataset.ok = '1';
+  try {
+    const k = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight)), W = Math.round(img.naturalWidth * k), H = Math.round(img.naturalHeight * k);
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0, W, H);
+    const d = x.getImageData(0, 0, W, H).data, px = (X, Y) => (Y * W + X) * 4;
+    const esq = [px(0, 0), px(W - 1, 0), px(0, H - 1), px(W - 1, H - 1)], f = esq[0];
+    const dif = (i, j) => Math.abs(d[i] - d[j]) + Math.abs(d[i + 1] - d[j + 1]) + Math.abs(d[i + 2] - d[j + 2]);
+    const fondo = i => (d[f + 3] < 24 ? d[i + 3] < 24 : d[i + 3] < 24 || dif(i, f) < 60);
+    let x0 = 0, y0 = 0, x1 = W - 1, y1 = H - 1;
+    if (esq.every(fondo)) {          // hay margen alrededor: se busca dónde empieza el dibujo
+      x0 = W; y0 = H; x1 = y1 = -1;
+      for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) if (!fondo(px(X, Y))) { if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; }
+      if (x1 < 0 || (x1 - x0) * (y1 - y0) < W * H * .1) { x0 = 0; y0 = 0; x1 = W - 1; y1 = H - 1; }
+    }
+    const lado = Math.max(x1 - x0, y1 - y0) + 1, o = document.createElement('canvas'); o.width = o.height = lado;
+    o.getContext('2d').drawImage(c, (x0 + x1 + 1 - lado) / 2, (y0 + y1 + 1 - lado) / 2, lado, lado, 0, 0, lado, lado);
+    const e = o.getContext('2d').getImageData(0, 0, lado, lado).data, q = (X, Y) => (Y * lado + X) * 4, m = Math.round(lado * .04);
+    const vacio = i => e[i + 3] < 24 || (d[f + 3] >= 24 && Math.abs(e[i] - d[f]) + Math.abs(e[i + 1] - d[f + 1]) + Math.abs(e[i + 2] - d[f + 2]) < 60);
+    const redondo = [q(m, m), q(lado - 1 - m, m), q(m, lado - 1 - m), q(lado - 1 - m, lado - 1 - m)].every(vacio);
+    logoListo[orig] = { url: o.toDataURL('image/png'), redondo };
+    img.src = logoListo[orig].url; img.classList.toggle('redondo', redondo);
+  } catch (err) { }
+}
+document.addEventListener('load', e => { const el = e.target; if (el.tagName === 'IMG' && el.classList.contains('emblema') && !el.dataset.ok) cuadrarLogo(el); }, true);
 function ponerBokeh(n = 26) {
   const b = document.createElement('div'); b.className = 'bokeh';
   let h = '';

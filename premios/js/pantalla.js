@@ -167,7 +167,7 @@ function iniciarPantalla() {
   /* ---------- Vistas de cada paso ---------- */
   const V = {
     lobby() {
-      return `<div class="lob-izq"><p class="presenta">${esc(G.presenta)}</p><h1 class="titular">${esc(G.titulo)}</h1>
+      return `<div class="lob-izq"><p class="presenta">${esc(G.presenta)}</p><h1 class="titular rotulo">${esc(G.titulo)}</h1>
         <p class="lob-txt">Escanea el código, di quién eres y hazte una foto: tu cara sale aquí.</p><div class="muro" id="jug"></div>
         <p class="lob-pres">Presentador: pulsa <b>F</b> para pantalla completa (así se activa también el sonido) y <b>M</b> para el panel y el mando.</p></div>
         <div class="lob-der">${red && red.indice != null ? `<div class="qr">${qrSvg(urlUnirse())}</div><p class="url">${esc(urlBase().replace(/^https?:\/\//, ''))}</p>
@@ -176,7 +176,7 @@ function iniciarPantalla() {
     },
     intro() {
       return `<div class="sello-gr">${emblema(G)}</div><div><p class="presenta entra" style="--d:.7s">${esc(G.presenta)}</p>
-        <h1 class="titular entra" style="--d:1.1s">${esc(G.titulo)}</h1><p class="subt entra" style="--d:1.7s">${esc(G.subtitulo)}</p></div>`;
+        <h1 class="titular rotulo entra" style="--d:1.1s">${esc(G.titulo)}</h1><p class="subt entra" style="--d:1.7s">${esc(G.subtitulo)}</p></div>`;
     },
     cat(p) {
       const n = premios.indexOf(p.b) + 1;
