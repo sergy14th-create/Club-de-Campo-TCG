@@ -458,7 +458,7 @@ img.av{object-fit:cover;border:.08em solid var(--lavanda)}
 .escaleta{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--lavanda)}
 
 /* ============================ GALA: FOCOS, VÍDEO Y CIERRE ============================ */
-.focos{position:absolute;inset:-2.2rem;overflow:hidden;pointer-events:none;z-index:0}
+.focos{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .focos i{position:absolute;top:-12%;width:26rem;height:125%;margin-left:-13rem;transform-origin:50% 0;mix-blend-mode:screen;filter:blur(1.1rem);
   background:linear-gradient(180deg,rgba(255,242,205,.34),rgba(255,242,205,.09) 50%,transparent 88%);clip-path:polygon(46% 0,54% 0,92% 100%,8% 100%);animation:foco 5.4s ease-in-out infinite alternate}
 .focos i:nth-child(1){left:10%;--a:-30deg;--b:16deg}
