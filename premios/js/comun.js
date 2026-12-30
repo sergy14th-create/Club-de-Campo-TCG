@@ -95,6 +95,64 @@ function htmlMedia(s, { auto = true, mudo = false, bucle = false } = {}) {
   }
   return '';
 }
+/* ---------- Vídeos con bandas negras grabadas ----------
+   Muchos vídeos exportados del móvil llevan el vídeo vertical dentro de un marco negro. Aquí se detecta
+   dónde está la imagen de verdad y se amplía para que ocupe todo el hueco. */
+const bandas = {};        // dirección del vídeo → { x, y, w, h } del contenido real, en fracción del fotograma
+const limpiaPor = t => String(t || '').trim().replace(/^["“”«»'‘’]+|["“”«»'‘’]+$/g, '').trim();
+function detectarBandas(v, clave) {
+  const W = v.videoWidth, H = v.videoHeight; if (!W || !H) return false;
+  const cw = 120, ch = Math.max(8, Math.round(120 * H / W)), c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  let d; try { const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(v, 0, 0, cw, ch); d = x.getImageData(0, 0, cw, ch).data; } catch (e) { return false; }
+  const luz = (X, Y) => { const i = (Y * cw + X) * 4; return Math.max(d[i], d[i + 1], d[i + 2]) > 22; };
+  const fila = Y => { let n = 0; for (let X = 0; X < cw; X++) if (luz(X, Y)) n++; return n > cw * .04; };
+  const col = X => { let n = 0; for (let Y = 0; Y < ch; Y++) if (luz(X, Y)) n++; return n > ch * .04; };
+  let y0 = 0, y1 = ch - 1, x0 = 0, x1 = cw - 1;
+  while (y0 < y1 && !fila(y0)) y0++; while (y1 > y0 && !fila(y1)) y1--; while (x0 < x1 && !col(x0)) x0++; while (x1 > x0 && !col(x1)) x1--;
+  if (y1 - y0 < ch * .2 || x1 - x0 < cw * .12) return false;          // fotograma casi negro: no sirve para medir
+  const a = bandas[clave], n = { x: x0 / cw, y: y0 / ch, x2: (x1 + 1) / cw, y2: (y1 + 1) / ch };
+  const u = a ? { x: Math.min(a.x, n.x), y: Math.min(a.y, n.y), x2: Math.max(a.x + a.w, n.x2), y2: Math.max(a.y + a.h, n.y2) } : n;   // nunca se recorta más que el fotograma más claro
+  const r = { x: u.x, y: u.y, w: u.x2 - u.x, h: u.y2 - u.y }, cambia = !a || Math.abs(a.x - r.x) + Math.abs(a.y - r.y) + Math.abs(a.w - r.w) + Math.abs(a.h - r.h) > .01;
+  bandas[clave] = r; return cambia;
+}
+function escanearVideo(src) {          // mira cinco momentos del vídeo sin enseñarlo, para saberlo antes de proyectarlo
+  return new Promise(ok => {
+    if (!src || bandas[src]) return ok();
+    const v = document.createElement('video'), ts = [.06, .28, .5, .72, .92]; let i = 0;
+    const fin = () => { clearTimeout(t); try { v.removeAttribute('src'); v.load(); } catch (e) { } ok(); }, t = setTimeout(fin, 7000);
+    v.muted = true; v.preload = 'auto'; v.playsInline = true;
+    v.addEventListener('loadedmetadata', () => { if (isFinite(v.duration) && v.duration > 0) v.currentTime = v.duration * ts[0]; else fin(); });
+    v.addEventListener('seeked', () => { detectarBandas(v, src); if (++i < ts.length) v.currentTime = v.duration * ts[i]; else fin(); });
+    v.addEventListener('error', fin);
+    v.src = src;
+  });
+}
+function ajustarVideo(v) {             // coloca y amplía el vídeo para que su contenido real llene el hueco
+  const caja = v.parentNode, W = v.videoWidth, H = v.videoHeight;
+  if (!caja || !W || !H || !caja.classList) return;
+  const nom = caja.classList.contains('nom-media'), gan = caja.classList.contains('gan-media');
+  if (!nom && !gan) return;
+  const r = bandas[v.currentSrc || v.src] || { x: 0, y: 0, w: 1, h: 1 }, cw = W * r.w, ch = H * r.h;
+  if (nom && caja.closest('.paso')) caja.closest('.paso').classList.toggle('apais', cw / ch > 1.15);
+  const pw = caja.clientWidth, ph = caja.clientHeight; if (!pw || !ph) return;
+  const k = gan ? Math.max(pw / cw, ph / ch) : Math.min(pw / cw, ph / ch);
+  v.style.cssText = `position:absolute;inset:auto;max-width:none;width:${W * k}px;height:${H * k}px;left:${(pw - cw * k) / 2 - r.x * W * k}px;top:${(ph - ch * k) / 2 - r.y * H * k}px;object-fit:fill`;
+  if (r.w * r.h < .95) v.removeAttribute('controls');        // los mandos propios quedarían fuera de la vista: se usa clic o la tecla P
+  if (!v.dataset.listo) {
+    v.dataset.listo = '1';
+    if (nom) v.addEventListener('click', () => (v.paused ? v.play() : v.pause()));
+    if (window.ResizeObserver) new ResizeObserver(() => { if (v.isConnected) ajustarVideo(v); }).observe(caja);
+  }
+}
+function vigilarVideo(e) {
+  const v = e.target; if (v.tagName !== 'VIDEO' || !v.classList.contains('media') || v.id === 'vidintro') return;
+  const clave = v.currentSrc || v.src;
+  if (e.type === 'timeupdate') { if (v.currentTime < 6 && detectarBandas(v, clave)) ajustarVideo(v); return; }
+  if (e.type === 'loadeddata') detectarBandas(v, clave);
+  ajustarVideo(v);
+}
+['loadedmetadata', 'loadeddata', 'timeupdate'].forEach(t => document.addEventListener(t, vigilarVideo, true));
+
 /* Si falta un archivo, se avisa en su sitio en vez de dejar un hueco. */
 document.addEventListener('error', e => {
   const el = e.target;

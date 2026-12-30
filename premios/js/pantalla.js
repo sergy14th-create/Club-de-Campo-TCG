@@ -93,7 +93,7 @@ function iniciarPantalla() {
   function opcionesBase(p) {
     const b = p.b;
     if (b.tipo === 'premio' && b.modo === 'nominados')
-      return b.nominados.map((n, i) => ({ id: 'n' + i, label: Gala.nomNombre(G, n), sub: n.por || '', img: soloImagen(n.media), media: n.media || '', per: n.personas || [] }));
+      return b.nominados.map((n, i) => ({ id: 'n' + i, label: Gala.nomNombre(G, n), sub: limpiaPor(n.por), img: soloImagen(n.media), media: n.media || '', per: n.personas || [] }));
     if (b.tipo === 'encuesta') return b.opciones.map((o, i) => ({ id: 'o' + i, label: o, sub: '', img: '', media: '', per: [] }));
     let ps = G.personas;
     if (b.tipo === 'premio' && b.candidatos.length) ps = ps.filter(x => b.candidatos.includes(x.id));
@@ -108,7 +108,7 @@ function iniciarPantalla() {
     return { orden, total: orden.reduce((s, x) => s + x.n, 0), gan: max > 0 ? orden.filter(x => x.n === max).map(x => x.id) : [] };
   }
   function ganadores(b) {
-    if (b.modo === 'directo') { const g = b.ganador || {}; return [{ label: Gala.nomNombre(G, g), sub: g.por || '', media: g.media || '', per: g.personas || [] }]; }
+    if (b.modo === 'directo') { const g = b.ganador || {}; return [{ label: Gala.nomNombre(G, g), sub: limpiaPor(g.por), media: g.media || '', per: g.personas || [] }]; }
     const r = S.res[b.id]; if (!r) return null;
     const os = opcionesBase({ b });
     return r.gan.map(id => os.find(o => o.id === id)).filter(Boolean);
@@ -193,10 +193,10 @@ function iniciarPantalla() {
         <div><h1 class="titular entra" style="--d:.7s">${esc(p.b.titulo)}</h1>${p.b.descripcion ? `<p class="desc entra" style="--d:1.1s">${esc(p.b.descripcion)}</p>` : ''}</div></div>${progresoHtml(p.b)}`;
     },
     nom(p) {
-      const n = p.b.nominados[p.ni];
+      const n = p.b.nominados[p.ni], por = limpiaPor(n.por), larga = Math.max(0, ...por.split(/\s+/).map(w => w.length));
       return `${n.media ? `<div class="nom-media">${htmlMedia(n.media)}</div>` : ''}
-        <div class="nom-txt"><p class="nom-quien entra">${esc(Gala.nomNombre(G, n))}${n.por ? ' por:' : ''}</p>
-        ${n.por ? `<h1 class="titular nom-por entra" style="--d:.35s">“${esc(n.por)}”</h1>` : ''}</div>
+        <div class="nom-txt"><p class="nom-quien entra">${esc(Gala.nomNombre(G, n))}${por ? ' por:' : ''}</p>
+        ${por ? `<h1 class="titular nom-por entra ${larga > 13 ? 'pal3' : larga > 10 ? 'pal2' : ''}" style="--d:.35s">“${esc(por)}”</h1>` : ''}</div>
         <span class="nom-n">${esc(p.b.titulo)}, nominado ${p.ni + 1} de ${p.b.nominados.length}</span>`;
     },
     voto(p) {
@@ -314,7 +314,7 @@ function iniciarPantalla() {
     const html = V[p.k](p);
     marco.innerHTML = `<div class="paso p-${p.k} f${S.f} ${p.k === 'nom' && !p.b.nominados[p.ni].media ? 'sin' : ''}">${html}</div>`;
     if (p.k === 'nom') {         // las fotos y vídeos apaisados piden más ancho
-      const m = $('.nom-media .media'), mira = () => { const w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight; if (w && h && m.isConnected) m.closest('.paso').classList.toggle('apais', w / h > 1.15); };
+      const m = $('.nom-media img.media, .nom-media iframe.media'), mira = () => { const w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight; if (w && h && m.isConnected) m.closest('.paso').classList.toggle('apais', w / h > 1.15); };
       if (m && m.tagName !== 'IFRAME') { m.addEventListener('load', mira); m.addEventListener('loadedmetadata', mira); mira(); }
       if (m && m.tagName === 'IFRAME') m.closest('.paso').classList.add('apais');
     }
@@ -712,6 +712,11 @@ function iniciarPantalla() {
       alCambio(ok) { if (ok && typeof red.indice === 'number' && S.indice !== red.indice) { S.indice = red.indice; guardarS(); } if (pasos[S.i].k === 'lobby' && (ok || red.indice == null)) render(); vivo(); if (ok) pub(); },
     });
     if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => { });
+    (async () => {             // se miden por adelantado las bandas negras de todos los vídeos de la gala
+      const vs = new Set();
+      for (const b of Gala.activos(G)) if (b.tipo === 'premio') for (const n of [...(b.nominados || []), b.ganador || {}]) if (tipoMedia(n.media) === 'video') vs.add(Medios.url(n.media));
+      for (const u of vs) await escanearVideo(u);
+    })();
     addEventListener('pointerdown', musica, { once: true }); addEventListener('keydown', () => setTimeout(musica, 50), { once: true });
   }
   if (previa) {
