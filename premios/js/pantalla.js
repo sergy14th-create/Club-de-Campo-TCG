@@ -444,9 +444,17 @@ function iniciarPantalla() {
         tGan = [setTimeout(() => { Son.parar(); Son.platillo(); }, 650), setTimeout(() => { if (mg) Musica.pon(mg, false); else Son.fanfarria(); Confeti.lanzar(240); }, 1750)];
       }
     }
-    if (p.k === 'quiz') { if (S.ptsK[p.key]) S.f = 1; else S.t0[p.key] = now + PRE_QUIZ; }
-    if (p.k === 'poll') { if (S.res[p.key]) S.f = 1; }
-    if (p.k === 'carrera') { if (S.ptsK[p.key]) S.f = 2; }
+    /* Al entrar en un juego siempre se puede jugar. Solo se enseña directamente el resultado si de verdad se jugó
+       (hay respuestas o podio); así, haber pasado antes por el paso sin que nadie participara no lo deja «gastado». */
+    if (p.k === 'quiz') {
+      if (S.ptsK[p.key] && Object.keys(S.resp[p.key] || {}).length) S.f = 1;
+      else { delete S.ptsK[p.key]; delete S.rachas[p.key]; S.resp[p.key] = {}; S.t0[p.key] = now + PRE_QUIZ; }
+    }
+    if (p.k === 'poll') delete S.res[p.key];          // la votación se abre siempre; los votos ya emitidos se conservan
+    if (p.k === 'carrera') {
+      if (S.ptsK[p.key] && ((S.res[p.key] || {}).podio || []).length) S.f = 2;
+      else { delete S.ptsK[p.key]; delete S.res[p.key]; }
+    }
     if (p.k === 'ruleta') { if (S.res[p.key] && S.res[p.key].listo) S.f = 1; else delete S.res[p.key]; }
     if (p.k === 'intro' || p.k === 'gintro') Son.fanfarria();
     if (p.k === 'cat' || p.k === 'gintro') { cortina(); Son.pop(); }
@@ -656,7 +664,7 @@ function iniciarPantalla() {
       <h3>Teclas</h3><p><kbd>→</kbd> <kbd>Espacio</kbd> siguiente, <kbd>←</kbd> atrás, <kbd>F</kbd> pantalla completa, <kbd>Q</kbd> QR, <kbd>R</kbd> repetir paso, <kbd>D</kbd> desempate, <kbd>B</kbd> pantalla en negro, <kbd>S</kbd> sonido, <kbd>P</kbd> vídeo, <kbd>M</kbd> este panel. Efectos: <kbd>1</kbd> aplausos, <kbd>2</kbd> redoble, <kbd>3</kbd> ba dum tss, <kbd>4</kbd> bocina, <kbd>5</kbd> trombón triste.</p>
       <h3>Ensayo</h3><div class="bts"><button class="bt" data-p="bots">Añadir 6 personas de prueba</button><button class="bt" data-p="quitabots">Quitar las de prueba</button><button class="bt" data-p="son">Sonido: ${S.sonido ? 'sí' : 'no'}</button></div></div></div>
       <h3>Ir a un paso</h3><div class="indice">${pasos.map((p, i) => `<button data-ir="${i}" class="${i === S.i ? 'aqui' : ''}">${i + 1}. ${esc(etiqueta(p))}</button>`).join('')}</div>
-      <h3>Gala</h3><div class="bts"><button class="bt pr" data-p="cerrar">Volver a la gala</button><a class="bt" href="?editor">Editar premios</a><button class="bt" data-p="dip">Descargar diplomas</button><button class="bt" data-p="res">Descargar resultados</button><button class="bt pe" data-p="reset">Empezar la gala de cero</button></div></div>`;
+      <h3>Gala</h3><div class="bts"><button class="bt pr" data-p="cerrar">Volver a la gala</button><a class="bt" href="?editor">Editar premios</a><button class="bt" data-p="dip">Descargar diplomas</button><button class="bt" data-p="res">Descargar resultados</button><button class="bt pe" data-p="limpiar">Borrar votos y puntos (sin echar a nadie)</button><button class="bt pe" data-p="reset">Empezar la gala de cero</button></div></div>`;
     el.hidden = false;
   }
   const bajar = (blob, nombre) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
@@ -668,6 +676,10 @@ function iniciarPantalla() {
     if (a === 'bots') { bots(6); abrirPanel(); }
     if (a === 'quitabots') { for (const pid in S.jug) if (S.jug[pid].bot) delete S.jug[pid]; vivo(); pub(); guardarS(); }
     if (a === 'son') { comando('son'); abrirPanel(); }
+    if (a === 'limpiar' && confirm('¿Borrar todos los votos, respuestas y puntos, y volver a la sala de espera? Los que ya han entrado siguen dentro.')) {
+      for (const k of ['votos', 'resp', 'taps', 'lleg', 'pal', 't0', 'cerr', 'res', 'ptsK', 'rachas', 'des', 'claps', 'reac']) S[k] = {};
+      S.ini = 0; $('#panel').hidden = true; ir(0);
+    }
     if (a === 'reset' && confirm('¿Borrar votos, puntos y conectados y empezar de cero?')) { localStorage.removeItem(KS); clearTimeout(gT); location.reload(); }
     if (a === 'dip') {
       const ms = medallas().filter(m => m.gs.length); if (!ms.length) return alert('Todavía no hay ganadores.');
@@ -722,7 +734,7 @@ function iniciarPantalla() {
   if (previa) {
     const el = $('#inicio');
     el.innerHTML = `<div class="caja" style="width:min(520px,100%)"><h2>Hay una gala a medias</h2><p>Paso ${S.i + 1} de ${pasos.length} (${esc(etiqueta(pasos[S.i]))}), con ${Object.keys(S.jug).length} personas conectadas.</p>
-      <div class="bts"><button class="bt pr" id="seguir">Continuar donde estaba</button><button class="bt pe" id="cero">Empezar de cero</button></div></div>`;
+      <div class="bts"><button class="bt pr" id="seguir">Continuar donde estaba (conserva votos y puntos)</button><button class="bt pe" id="cero">Empezar de cero (borra todo)</button></div></div>`;
     el.hidden = false;
     $('#seguir').onclick = () => { el.hidden = true; arrancar(); };
     $('#cero').onclick = () => { S = nueva(); guardar(KS, S); el.hidden = true; arrancar(); };
