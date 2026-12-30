@@ -37,8 +37,8 @@ const Gala = {
     g.ajustes = Object.assign({ segundosVoto: 40, autovoto: false, urlPublica: '', logo: '' }, g.ajustes || {});
     g.ajustes.musica = Object.assign({ lobby: '', votacion: '', ganador: '' }, g.ajustes.musica || {});
     g.ajustes.logoAjuste = Object.assign({ z: 100, x: 0, y: 0 }, g.ajustes.logoAjuste || {});
-    g.ajustes.logoAro ??= true; g.ajustes.videoIntro ??= '';
-    g.personas = (g.personas || []).filter(p => p && p.nombre).map(p => ({ id: p.id || 'p' + uid(5), nombre: p.nombre, foto: p.foto || '' }));
+    g.ajustes.logoAro ??= true; g.ajustes.videoIntro ??= ''; g.ajustes.invitados ??= true;
+    g.personas = (g.personas || []).filter(p => p && p.nombre).map(p => ({ id: p.id || 'p' + uid(5), nombre: p.nombre, foto: p.foto || '', fotoOrig: p.fotoOrig || '', fotoAj: p.fotoAj || null }));
     g.bloques = (g.bloques || []).filter(b => b && b.tipo);
     for (const b of g.bloques) {
       b.id ||= 'b' + uid(6);
@@ -437,6 +437,24 @@ const Medios = (() => {
       await op('readwrite', s => { s.put(blob, k); if (mini) s.put(mini, 'mini:' + k); });
       urls[k] = URL.createObjectURL(blob); if (mini) minis[k] = mini;
       return 'idb:' + k;
+    },
+    /* Recorta una foto en cuadrado con el zoom y la posición elegidos en el editor: así queda igual en todas partes */
+    async recortar(ref, aj = {}, lado = 640) {
+      const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = this.url(ref); });
+      const c = document.createElement('canvas'); c.width = c.height = lado; const x = c.getContext('2d');
+      const k = lado / Math.min(img.width, img.height) * (Number(aj.z) || 100) / 100;
+      x.fillStyle = '#17132f'; x.fillRect(0, 0, lado, lado);
+      x.translate(lado / 2 + (Number(aj.x) || 0) / 100 * lado, lado / 2 + (Number(aj.y) || 0) / 100 * lado); x.scale(k, k); x.drawImage(img, -img.width / 2, -img.height / 2);
+      const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .88));
+      const m = document.createElement('canvas'); m.width = m.height = 88; m.getContext('2d').drawImage(c, 0, 0, 88, 88);
+      const key = uid(8) + '.jpg', mini = m.toDataURL('image/jpeg', .7);
+      await op('readwrite', s => { s.put(blob, key); s.put(mini, 'mini:' + key); });
+      urls[key] = URL.createObjectURL(blob); minis[key] = mini;
+      return 'idb:' + key;
+    },
+    async borrar(ref) {
+      if (!this.es(ref)) return; const k = ref.slice(4); delete urls[k]; delete minis[k];
+      try { await op('readwrite', s => { s.delete(k); s.delete('mini:' + k); }); } catch (e) { }
     },
     async exportar() { const o = {}, [ks, vs] = await todo(); for (let i = 0; i < ks.length; i++) o[ks[i]] = typeof vs[i] === 'string' ? vs[i] : await aDataUrl(vs[i]); return o; },
     async importar(o) { for (const k in o) { const v = k.startsWith('mini:') ? o[k] : await (await fetch(o[k])).blob(); await op('readwrite', s => s.put(v, k)); } await this.cargar(); },

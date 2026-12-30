@@ -66,9 +66,9 @@ function iniciarMovil() {
   /* ---------- Vistas ---------- */
   const VM = {
     unirse() {
-      return `<h1 class="titular">¿Quién eres?</h1><p>Elige tu nombre para poder votar (y para recoger tu medalla si te toca).</p>
+      return `<h1 class="titular">¿Quién eres?</h1><p>Toca tu nombre. Con él votas, juegas y recoges tu medalla si te toca.</p>
         <div class="rej" id="quien">${E.per.map(p => `<button data-per="${esc(p.id)}">${esc(p.n)}</button>`).join('')}</div>
-        <h2>¿No estás en la lista?</h2><input class="campo" id="inv" maxlength="18" placeholder="Escribe tu nombre" autocomplete="off">
+        ${E.inv === false ? '' : '<h2>¿No estás en la lista?</h2><input class="campo" id="inv" maxlength="18" placeholder="Escribe tu nombre" autocomplete="off">'}
         <h2>Tu cara en la pantalla</h2>
         <div class="selfi"><div class="selfi-v" id="selfv"></div><div><label class="bt">📸 Hacerme una foto<input type="file" accept="image/*" capture="user" id="foto" hidden></label>
         <button type="button" class="bt" id="sinfoto">Quitar foto</button></div></div>
@@ -156,7 +156,7 @@ function iniciarMovil() {
     if (p.k === 'unirse') {
       const tom = new Set(Object.values(E.jug).map(j => j.per).filter(Boolean));
       $$('#quien button').forEach(b => { b.classList.toggle('tomada', tom.has(b.dataset.per)); b.classList.toggle('sel', sel.per === b.dataset.per); });
-      $('#entrar').disabled = !(sel.per || $('#inv').value.trim());
+      $('#entrar').disabled = !(sel.per || ($('#inv') && $('#inv').value.trim()));
       const h = sel.f ? `<img src="${sel.f}" alt="Tu foto">` : sel.e; if ($('#selfv').innerHTML !== h) $('#selfv').innerHTML = h;
       $('#sinfoto').hidden = !sel.f; $('#fichas').hidden = !!sel.f;
     }
@@ -180,12 +180,17 @@ function iniciarMovil() {
     if (!b) return;
     if (b.dataset.dip != null) return guardarDiploma(mis.premios[Number(b.dataset.dip)]);
     if (p.k === 'unirse') {
-      if (b.dataset.per) { sel.per = b.dataset.per; $('#inv').value = ''; }
+      if (b.dataset.per) {
+        const otro = Object.entries(E.jug).some(([pid, j]) => j.per === b.dataset.per && pid !== yo.pid);
+        if (otro && !confirm(`${b.textContent.trim()} ya ha entrado desde otro móvil. Si eres tú de verdad, acepta y entras en su lugar.`)) return;
+        sel.per = b.dataset.per; if ($('#inv')) $('#inv').value = '';
+      }
       else if (b.parentNode.id === 'fichas') { sel.e = b.textContent; $$('#fichas button').forEach(x => x.classList.toggle('sel', x === b)); }
       else if (b.id === 'sinfoto') sel.f = '';
       else if (b.id === 'entrar') {
         const per = E.per.find(x => x.id === sel.per);
-        yo = { pid: yo.pid, sala: cod, per: per ? per.id : null, n: per ? per.n : $('#inv').value.trim().slice(0, 18), e: sel.e, f: sel.f };
+        yo = { pid: yo.pid, sala: cod, per: per ? per.id : null, n: per ? per.n : ($('#inv') ? $('#inv').value.trim().slice(0, 18) : ''), e: sel.e, f: sel.f };
+        if (!yo.n) return;
         guardar(KY, yo); unir(); firmaV = ''; pinta(); return;
       }
       vivoM(p);

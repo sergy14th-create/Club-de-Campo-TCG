@@ -85,9 +85,11 @@ function iniciarPantalla() {
   const segVoto = p => Number(p.b.segundos ?? G.ajustes.segundosVoto) || 0;
   const segQuiz = p => Number(p.b.preguntas[p.qi].segundos || p.b.segundos) || 20;
   const metaCarrera = p => Math.max(10, Number(p.b.meta) || 60);
-  const av = pid => S.fotos[pid] ? `<img class="av" src="${S.fotos[pid]}" alt="">` : `<span class="av">${S.jug[pid] ? S.jug[pid].e : ''}</span>`;
+  const perFoto = id => { const x = id && G.personas.find(p => p.id === id); return x ? Medios.url(x.foto) : ''; };
+  const cara = pid => S.fotos[pid] || (S.jug[pid] ? perFoto(S.jug[pid].per) : '');      // su selfi o, si no se lo hizo, la foto del editor
+  const av = pid => cara(pid) ? `<img class="av" src="${esc(cara(pid))}" alt="">` : `<span class="av">${S.jug[pid] ? S.jug[pid].e : ''}</span>`;
   const jugN = pid => S.jug[pid] ? av(pid) + ' ' + esc(S.jug[pid].n) : '';
-  const fotoDe = per => { const pid = Object.keys(S.jug).find(x => S.jug[x].per === per); return pid ? S.fotos[pid] || '' : ''; };
+  const fotoDe = per => { const pid = Object.keys(S.jug).find(x => S.jug[x].per === per); return (pid && S.fotos[pid]) || perFoto(per); };
   function opcionesBase(p) {
     const b = p.b;
     if (b.tipo === 'premio' && b.modo === 'nominados')
@@ -169,7 +171,7 @@ function iniciarPantalla() {
   const V = {
     lobby() {
       return `<div class="lob-izq"><p class="presenta">${esc(G.presenta)}</p><h1 class="titular rotulo">${esc(G.titulo)}</h1>
-        <p class="lob-txt">Escanea el código, di quién eres y hazte una foto: tu cara sale aquí.</p><div class="muro" id="jug"></div>
+        <p class="lob-txt">Escanea el código, di quién eres y hazte una foto: tu cara sale aquí.</p><div class="muro" id="jug"></div><p class="faltan" id="faltan"></p>
         <p class="lob-pres">Presentador: pulsa <b>F</b> para pantalla completa (así se activa también el sonido) y <b>M</b> para el panel y el mando.</p></div>
         <div class="lob-der">${red && red.indice != null ? `<div class="qr">${qrSvg(urlUnirse())}</div><p class="url">${esc(urlBase().replace(/^https?:\/\//, ''))}</p>
         <p class="cod">Código <b>${codigo()}</b></p>` : `<p class="cod">Conectando…${red && red.intento > 1 ? `<br><small style="font-size:1.3rem">Probando otro servidor (intento ${red.intento})</small>` : ''}</p>`}
@@ -199,10 +201,11 @@ function iniciarPantalla() {
     },
     voto(p) {
       const os = opciones(p), n = os.length, img = os.some(o => o.img);
+      const caras = img && p.b.modo === 'personas';      // premios entre la gente: cada uno con su cara en un círculo
       const [c, mh, fs] = n <= 4 ? [n, 17, 3] : n <= 6 ? [3, 11, 2.6] : n <= 8 ? [4, 11, 2.4] : n <= 10 ? [5, 11, 2.2] : n <= 18 ? [6, 7, 2] : n <= 24 ? [8, 5.2, 1.6] : [10, 4.6, 1.4];
       return `<div class="vot-cab"><h1 class="titular">${esc(p.b.titulo)}</h1><span class="vivo" id="pill"></span></div>
         <p class="vot-preg">${S.des[p.key] ? 'Desempate: se vota solo entre los empatados.' : 'Elige a tu favorito. Puedes cambiar el voto hasta que se cierre.'}</p>
-        <div class="ops ${n > 10 ? 'muchas' : ''} ${img ? 'conimg' : ''}" style="--c:${c};--mh:${img ? 6 : mh}rem;--fs:${img ? Math.min(fs, 2.2) : fs}rem">${os.map(o => `<div class="op">${o.img ? `<img src="${esc(Medios.url(o.img))}" alt="">` : img ? `<div class="op-ph">${tipoMedia(o.media) ? '🎬' : esc(p.b.emoji || '🏅')}</div>` : ''}<div class="op-t"><b>${esc(o.label)}</b>${o.sub ? `<em>“${esc(o.sub)}”</em>` : ''}</div></div>`).join('')}</div>
+        <div class="ops ${n > 10 ? 'muchas' : ''} ${img ? 'conimg' : ''} ${caras ? 'caras' : ''}" style="--c:${c};--mh:${img ? 6 : mh}rem;--fs:${img ? Math.min(fs, 2.2) : fs}rem;--cara:${n <= 4 ? 12 : n <= 6 ? 8 : n <= 10 ? 6.5 : n <= 18 ? 3.8 : n <= 24 ? 3.4 : 2.6}rem">${os.map(o => `<div class="op">${o.img ? `<img src="${esc(Medios.url(o.img))}" alt="">` : img ? `<div class="op-ph">${caras ? esc(o.label.slice(0, 1)) : tipoMedia(o.media) ? '🎬' : esc(p.b.emoji || '🏅')}</div>` : ''}<div class="op-t"><b>${esc(o.label)}</b>${o.sub ? `<em>“${esc(o.sub)}”</em>` : ''}</div></div>`).join('')}</div>
         <div class="vot-pie"><div class="fichas" id="jug"></div><div class="cuenta" id="cuenta"></div>${segVoto(p) ? '<div class="reloj" id="reloj"></div>' : ''}</div>`;
     },
     suspense(p) {
@@ -215,7 +218,7 @@ function iniciarPantalla() {
       const nombre = gs.map(g => esc(g.label)).join('<br>'), por = gs.map(g => g.sub).filter(Boolean).join(' / ');
       const r = b.modo !== 'directo' && S.res[p.key], os = opcionesBase(p);
       const filas = r ? r.orden.map(x => ({ label: (os.find(o => o.id === x.id) || {}).label || '', n: x.n })) : [];
-      const media = gs.length === 1 ? gs[0].media : '';
+      const media = gs.length === 1 && b.modo !== 'personas' ? gs[0].media : '';     // en los premios entre la gente la cara ya va en la medalla
       const foto = gs.length === 1 && gs[0].per.length === 1 ? fotoDe(gs[0].per[0]) : '';
       const largo = gs.length > 1 || gs[0].label.length > 13;
       return `<div class="gan-izq">${medalla(b.emoji || '🏅', foto)}</div><div class="gan-der">
@@ -254,7 +257,7 @@ function iniciarPantalla() {
     mvp() {
       const c = clasif(), f = c.slice(0, 5).map(([pid, n]) => ({ html: jugN(pid), n }));
       if (!c.length) return `<h1 class="titular" style="font-size:5rem">Jugador de la gala</h1><p class="q-preg">Nadie ha puntuado en los juegos.</p>`;
-      return `<div class="mvp-fila"><div class="cat-med">${medalla('🎮', S.fotos[c[0][0]] || '')}</div>
+      return `<div class="mvp-fila"><div class="cat-med">${medalla('🎮', cara(c[0][0]))}</div>
         <div class="mvp-txt"><span class="etq">La medalla al mejor jugador de la gala es para</span><h1 class="titular">${esc(S.jug[c[0][0]].n)}</h1>${rankHtml(f, ' pts')}</div></div>`;
     },
     poll(p) {
@@ -335,6 +338,8 @@ function iniciarPantalla() {
     const p = pasos[S.i], ids = Object.keys(S.jug), n = ids.length;
     $('#sello').innerHTML = `Entra con el código <b>${codigo()}</b>, ${n} conectado${n === 1 ? '' : 's'}`;
     $('#sinred').hidden = !red || red.conectado;
+    const fl = $('#faltan');
+    if (fl) { const dentro = new Set(Object.values(S.jug).map(j => j.per)), f = G.personas.filter(x => !dentro.has(x.id)).map(x => x.nombre); fl.textContent = !n || !G.personas.length ? '' : f.length ? 'Faltan por entrar: ' + f.join(', ') : 'Ya estáis todos. Cuando quieras, empezamos.'; }
     const cj = $('#jug');
     if (cj) {
       const vot = p.key ? (S.votos[p.key] || {}) : {}, muro = p.k === 'lobby';
@@ -342,7 +347,7 @@ function iniciarPantalla() {
       for (const pid of ids) {
         let el = cj.querySelector(`[data-pid="${CSS.escape(pid)}"]`);
         if (!el) { el = document.createElement(muro ? 'div' : 'span'); el.className = muro ? 'burbuja nueva' : 'ficha nueva'; el.dataset.pid = pid; if (muro) el.style.setProperty('--r', (Math.random() * 4).toFixed(1) + 's'); cj.append(el); }
-        const h = S.jug[pid].e + S.jug[pid].n + (S.fotos[pid] ? S.fotos[pid].length : 0);
+        const h = S.jug[pid].e + S.jug[pid].n + cara(pid).length;
         if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = muro ? `${av(pid)}<span>${esc(S.jug[pid].n)}</span>` : jugN(pid); }
         el.classList.toggle('si', !muro && pid in vot);
       }
@@ -547,7 +552,7 @@ function iniciarPantalla() {
     for (const pid in S.jug) jug[pid] = { n: S.jug[pid].n, e: S.jug[pid].e, per: S.jug[pid].per, f: S.fotos[pid] ? 1 : 0 };
     const nv = p.key ? Object.keys(S.votos[p.key] || S.resp[p.key] || {}).length : 0;
     return {
-      v: 1, ts: Date.now(), i: S.i, gala: G.titulo, pres: G.presenta, per: G.personas.map(x => ({ id: x.id, n: x.nombre })), jug, pts: totales(), paso: pasoPublico(p),
+      v: 1, ts: Date.now(), i: S.i, gala: G.titulo, pres: G.presenta, inv: G.ajustes.invitados !== false, per: G.personas.map(x => ({ id: x.id, n: x.nombre })), jug, pts: totales(), paso: pasoPublico(p),
       m: { t: etiqueta(p), nx: S.f < (NFASES[p.k] || 1) - 1 ? 'Siguiente fase' : etiqueta(pasos[S.i + 1]), lista: pasos.slice(S.i + 2, S.i + 5).map(etiqueta), i: S.i + 1, n: pasos.length, nv, emp: !!hayEmpate(), son: S.sonido, negro: !$('#negro').hidden, ini: S.ini, notas: (p.b && p.b.notas) || '' },
     };
   }
@@ -565,6 +570,7 @@ function iniciarPantalla() {
     if (m.t === 'join') {
       if (!pid || (!j && Object.keys(S.jug).length >= 80)) return;
       const per = G.personas.find(x => x.id === m.per);
+      if (!per && G.ajustes.invitados === false && !m.bot) return;
       const n = String(per ? per.nombre : m.n || '').trim().slice(0, 18) || 'Invitado';
       if (per) for (const o in S.jug) if (o !== pid && S.jug[o].per === per.id) { delete S.jug[o]; delete S.fotos[o]; }
       S.jug[pid] = { n, e: FICHAS.includes(m.e) ? m.e : '🙂', per: per ? per.id : null, bot: !!m.bot };

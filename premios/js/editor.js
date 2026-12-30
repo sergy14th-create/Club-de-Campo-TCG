@@ -53,6 +53,7 @@ function iniciarEditor() {
     },
     chips: (et, ruta) => `<div class="f"><span>${et}</span><div class="chips" data-chips="${ruta}">${G.personas.map(p => `<button type="button" data-id="${esc(p.id)}" class="${(en(ruta) || []).includes(p.id) ? 'sel' : ''}">${esc(p.nombre)}</button>`).join('') || '<em>Añade primero a la gente en «Personas».</em>'}</div></div>`,
   };
+  const tr = aj => `transform:translate(${Number(aj.x) || 0}%,${Number(aj.y) || 0}%) scale(${(Number(aj.z) || 100) / 100})`;
   const miniatura = s => (tipoMedia(s) === 'img' && Medios.url(s) ? `<img class="mini" src="${esc(Medios.url(s))}" alt="">` : `<span class="mini">${{ video: '🎬', audio: '🎵', yt: '▶️' }[tipoMedia(s)] || ''}</span>`);
 
   /* ---------- Lista lateral ---------- */
@@ -81,13 +82,23 @@ function iniciarEditor() {
         ${F.media('Vídeo introductorio (se pone después de la cabecera y, al acabar, empiezan los premios)', 'ajustes.videoIntro')}
         <div class="fila">${F.num('Segundos para votar cada premio (0 = sin límite)', 'ajustes.segundosVoto')}${F.txt('Dirección pública de la web (solo si proyectas desde un archivo local)', 'ajustes.urlPublica', 'https://usuario.github.io/premios/')}</div>
         ${F.chk('Dejar que cada uno se vote a sí mismo', 'ajustes.autovoto')}
+        ${F.chk('Dejar entrar a invitados que no están en la lista de personas', 'ajustes.invitados')}
         <h2 style="margin-top:18px">Música</h2><p class="ay">Opcional. Elige archivos de audio (mp3, m4a). Sin ellos, la gala usa sus propios efectos.</p>
         ${F.media('Sala de espera (en bucle mientras entra la gente)', 'ajustes.musica.lobby', '')}
         ${F.media('Votaciones y juegos (en bucle mientras se vota)', 'ajustes.musica.votacion', '')}
         ${F.media('Sintonía del ganador (suena al abrirse el sobre)', 'ajustes.musica.ganador', '')}`;
     } else if (sel === 'personas') {
-      el.innerHTML = `<h2>Personas</h2><p class="ay">La gente del grupo. Cada invitado elige aquí su nombre al entrar con el móvil, y son los candidatos de los premios «entre todos». La foto es opcional.</p>
-        ${G.personas.map((p, i) => `<div class="subf"><button class="quita" data-quita="personas.${i}">Quitar</button><div class="fila">${F.txt('Nombre', `personas.${i}.nombre`)}${F.media('Foto', `personas.${i}.foto`)}</div></div>`).join('')}
+      el.innerHTML = `<h2>Personas</h2><p class="ay">La gente del grupo. Al entrar con el QR, cada uno toca su nombre de esta lista: así se sabe quién vota y a quién va cada medalla. La foto es opcional; encuádrala con los controles y la verás en el círculo tal como saldrá.</p>
+        ${G.personas.map((p, i) => {
+        const aj = Object.assign({ z: 100, x: 0, y: 0 }, p.fotoAj || {}), u = Medios.url(p.fotoOrig || p.foto);
+        return `<div class="subf"><button class="quita" data-quita="personas.${i}">Quitar</button><div class="per-fila">${F.txt('Nombre', `personas.${i}.nombre`)}
+          <div class="f"><span>Foto (así se verá en la gala)</span><div class="per-foto">
+            <div class="cara-prev" data-prev="${i}">${p.foto && u ? `<img src="${esc(u)}" style="${tr(aj)}" alt="">` : esc((p.nombre || '?').slice(0, 1))}</div>
+            <div class="per-ctl"><div class="bts"><button type="button" class="bt ${p.foto ? '' : 'pr'}" data-elige="personas.${i}.foto">${p.foto ? 'Cambiar foto…' : 'Elegir foto…'}</button>${p.foto ? `<button type="button" class="bt" data-quitam="personas.${i}.foto">Quitar foto</button>` : ''}</div>
+            ${p.foto && u ? `<label class="f rg"><span>Zoom</span><input type="range" min="60" max="300" data-pa="${i}" data-k="z" value="${aj.z}"></label>
+              <label class="f rg"><span>Izquierda / derecha</span><input type="range" min="-60" max="60" data-pa="${i}" data-k="x" value="${aj.x}"></label>
+              <label class="f rg"><span>Arriba / abajo</span><input type="range" min="-60" max="60" data-pa="${i}" data-k="y" value="${aj.y}"></label>` : p.foto ? '<p class="ay">Esta foto se eligió en otro navegador: vuelve a elegirla.</p>' : ''}</div></div></div></div></div>`;
+      }).join('')}
         <button class="bt" data-mas="persona">＋ Añadir persona</button>`;
     } else {
       const i = G.bloques.findIndex(b => b.id === sel), b = G.bloques[i], r = 'bloques.' + i;
@@ -125,8 +136,23 @@ function iniciarEditor() {
   const pinta = () => { lista(); form(); };
 
   /* ---------- Eventos ---------- */
+  const personaDe = el => G.personas[Number(el.dataset.pa)];
+  async function fijarFoto(p) {        // guarda el recorte definitivo a partir de la foto original
+    const orig = p.fotoOrig || p.foto, viejo = p.fotoOrig && p.foto !== p.fotoOrig ? p.foto : '';
+    $('#ed-ok').textContent = 'Guardando foto…';
+    p.fotoOrig = orig; p.foto = await Medios.recortar(orig, p.fotoAj || {});
+    if (viejo) Medios.borrar(viejo);
+    guardarG();
+  }
+  $('#ed-form').addEventListener('change', e => { if (e.target.dataset.pa != null) fijarFoto(personaDe(e.target)); });
   $('#ed-form').addEventListener('input', e => {
-    const t = e.target, r = t.dataset.r; if (!r) return;
+    const t = e.target, r = t.dataset.r;
+    if (t.dataset.pa != null) {        // encuadre en vivo de la foto de una persona
+      const p = personaDe(t); p.fotoAj = Object.assign({ z: 100, x: 0, y: 0 }, p.fotoAj || {}); p.fotoAj[t.dataset.k] = Number(t.value);
+      const im = $(`[data-prev="${t.dataset.pa}"] img`); if (im) im.style.cssText = tr(p.fotoAj);
+      return;
+    }
+    if (!r) return;
     if (t.type === 'checkbox') pon(r, t.dataset.inv ? (t.checked ? true : false) : t.checked);
     else if (t.dataset.radio != null) pon(r, Number(t.dataset.radio));
     else if (t.dataset.l) pon(r, t.value.split('\n').map(s => s.trim()).filter(Boolean));
@@ -146,7 +172,7 @@ function iniciarEditor() {
       const l = (o[u] ||= []), i = l.indexOf(b.dataset.id);
       i < 0 ? l.push(b.dataset.id) : l.splice(i, 1); b.classList.toggle('sel'); guardarG();
     } else if (b.dataset.elige) { eligeRuta = b.dataset.elige; $('#ed-file').click(); }
-    else if (b.dataset.quitam) { pon(b.dataset.quitam, ''); form(); }
+    else if (b.dataset.quitam) { const mp = b.dataset.quitam.match(/^personas\.(\d+)\.foto$/); if (mp) { const p = G.personas[mp[1]]; p.fotoOrig = ''; p.fotoAj = null; } pon(b.dataset.quitam, ''); form(); }
     else if (b.dataset.quita) { const ks = b.dataset.quita.split('.'), i = Number(ks.pop()); en(ks.join('.')).splice(i, 1); guardarG(); pinta(); }
     else if (b.dataset.mas === 'persona') { G.personas.push({ id: 'p' + uid(5), nombre: '', foto: '' }); guardarG(); pinta(); $$('#ed-form input[type=text]').at(-2)?.focus(); }
     else if (b.dataset.mas === 'nominado') { bl.nominados.push({ personas: [], nombre: '', por: '', media: '' }); guardarG(); form(); }
@@ -157,7 +183,11 @@ function iniciarEditor() {
   $('#ed-file').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;
     $('#ed-ok').textContent = 'Guardando archivo…';
-    try { pon(eligeRuta, await Medios.guardar(f)); } catch (err) { alert('No he podido guardar ese archivo. Si es un vídeo muy grande, súbelo a YouTube y pega el enlace.'); }
+    try {
+      const mp = eligeRuta.match(/^personas\.(\d+)\.foto$/);
+      if (mp) { const p = G.personas[mp[1]]; p.fotoOrig = await Medios.guardar(f); p.fotoAj = { z: 100, x: 0, y: 0 }; p.foto = p.fotoOrig; await fijarFoto(p); }
+      else pon(eligeRuta, await Medios.guardar(f));
+    } catch (err) { alert('No he podido guardar ese archivo. Si es un vídeo muy grande, súbelo a YouTube y pega el enlace.'); }
     e.target.value = ''; form();
   });
   $('#ed-lista').addEventListener('click', e => {
