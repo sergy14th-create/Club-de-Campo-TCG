@@ -20,6 +20,7 @@ const Gala = {
     const usaLocal = !!loc && (loc.actualizado || '') >= (base.actualizado || '');
     this.origen = usaLocal ? 'navegador' : 'repositorio';
     const g = JSON.parse(JSON.stringify(usaLocal ? loc : base));
+    if (usaLocal) g.ajustes = Object.assign({}, base.ajustes || {}, g.ajustes || {});   // ajustes nuevos que aún no tenía este navegador
     if (loc && !usaLocal) {          // llega una gala nueva del repositorio: se conservan el logo, la música y la gente de este navegador
       g.ajustes = Object.assign({}, g.ajustes, loc.ajustes || {});
       if ((loc.personas || []).length) g.personas = loc.personas;
@@ -35,6 +36,8 @@ const Gala = {
     g.felicitacion ??= '';
     g.ajustes = Object.assign({ segundosVoto: 40, autovoto: false, urlPublica: '', logo: '' }, g.ajustes || {});
     g.ajustes.musica = Object.assign({ lobby: '', votacion: '', ganador: '' }, g.ajustes.musica || {});
+    g.ajustes.logoAjuste = Object.assign({ z: 100, x: 0, y: 0 }, g.ajustes.logoAjuste || {});
+    g.ajustes.logoAro ??= true; g.ajustes.videoIntro ??= '';
     g.personas = (g.personas || []).filter(p => p && p.nombre).map(p => ({ id: p.id || 'p' + uid(5), nombre: p.nombre, foto: p.foto || '' }));
     g.bloques = (g.bloques || []).filter(b => b && b.tipo);
     for (const b of g.bloques) {
@@ -121,7 +124,10 @@ function medalla(emoji = '★', foto = '') {
 }
 function emblema(g) {
   const lg = Medios.url(g.ajustes.logo);
-  if (lg) return logoListo[lg] ? `<img class="emblema ${logoListo[lg].redondo ? 'redondo' : ''}" data-ok="1" src="${logoListo[lg].url}" alt="">` : `<img class="emblema" src="${esc(lg)}" alt="">`;
+  if (lg) {      // el logo va siempre dentro de un círculo, con su aro claro; zoom y posición se ajustan en el editor
+    const a = g.ajustes.logoAjuste || {}, t = `transform:translate(${Number(a.x) || 0}%,${Number(a.y) || 0}%) scale(${(Number(a.z) || 100) / 100})`;
+    return `<span class="emblema logo ${g.ajustes.logoAro === false ? 'sinaro' : ''}"><img ${logoListo[lg] ? 'data-ok="1"' : ''} src="${logoListo[lg] ? logoListo[lg].url : esc(lg)}" style="${t}" alt=""></span>`;
+  }
   const p = (g.presenta || '').replace(/presenta.*$/i, '').trim().toUpperCase().split(/\s+/);
   const arriba = p[0] || 'FERLANER', abajo = p.slice(1).join(' ') || 'MUNCHEN';
   return `<svg class="emblema" viewBox="0 0 300 300" role="img" aria-label="${esc(arriba + ' ' + abajo)}">
@@ -159,10 +165,16 @@ function cuadrarLogo(img) {
     const vacio = i => e[i + 3] < 24 || (d[f + 3] >= 24 && Math.abs(e[i] - d[f]) + Math.abs(e[i + 1] - d[f + 1]) + Math.abs(e[i + 2] - d[f + 2]) < 60);
     const redondo = [q(m, m), q(lado - 1 - m, m), q(m, lado - 1 - m), q(lado - 1 - m, lado - 1 - m)].every(vacio);
     logoListo[orig] = { url: o.toDataURL('image/png'), redondo };
-    img.src = logoListo[orig].url; img.classList.toggle('redondo', redondo);
+    img.src = logoListo[orig].url;
   } catch (err) { }
 }
-document.addEventListener('load', e => { const el = e.target; if (el.tagName === 'IMG' && el.classList.contains('emblema') && !el.dataset.ok) cuadrarLogo(el); }, true);
+document.addEventListener('load', e => { const el = e.target; if (el.tagName === 'IMG' && el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('logo') && !el.dataset.ok) cuadrarLogo(el); }, true);
+/* Focos de gala: haces de luz que barren la pantalla y destellos de flash */
+function focosHtml(n = 12) {
+  let h = '<div class="focos" aria-hidden="true"><i></i><i></i><i></i><i></i>';
+  for (let i = 0; i < n; i++) h += `<b style="left:${(Math.random() * 96 + 2).toFixed(1)}%;top:${(Math.random() * 90 + 4).toFixed(1)}%;animation-delay:${(Math.random() * 4).toFixed(2)}s;animation-duration:${(2.4 + Math.random() * 2.6).toFixed(2)}s"></b>`;
+  return h + '</div>';
+}
 function ponerBokeh(n = 26) {
   const b = document.createElement('div'); b.className = 'bokeh';
   let h = '';
@@ -268,10 +280,15 @@ const Son = (() => {
   };
 })();
 
-/* ---------- Confeti ---------- */
+/* ---------- Confeti y serpentinas ---------- */
 const Confeti = (() => {
-  let cv, cx, ps = [], raf = 0;
+  let cv, cx, ps = [], st = [], raf = 0;
   const cols = ['#f6c445', '#cfc6ff', '#e0334a', '#fff7e3', '#8f7fd6'];
+  function prepara() {
+    cv ||= $('#confeti'); if (!cv) return false;
+    if (cv.width !== innerWidth || cv.height !== innerHeight) { cv.width = innerWidth; cv.height = innerHeight; }
+    cx = cv.getContext('2d'); return true;
+  }
   function bucle() {
     raf = 0; cx.clearRect(0, 0, cv.width, cv.height);
     ps = ps.filter(p => p.y < cv.height + 40 && p.v > 0);
@@ -280,17 +297,36 @@ const Confeti = (() => {
       cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c;
       cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 1.7)) + 1); cx.restore();
     }
-    if (ps.length) raf = requestAnimationFrame(bucle);
+    st = st.filter(t => t.v > 0 && t.pts[0].y < cv.height + 60);
+    cx.lineCap = 'round'; cx.lineJoin = 'round';
+    for (const t of st) {          // cada serpentina es una cinta que se va desenrollando y cae haciendo eses
+      t.vy += .11 * t.g; t.vx *= .988; t.x += t.vx; t.y += t.vy; t.f += .33; t.v--;
+      t.pts.push({ x: t.x + Math.sin(t.f) * t.a, y: t.y + Math.cos(t.f * .7) * t.a * .4 });
+      if (t.pts.length > t.n) t.pts.shift();
+      cx.strokeStyle = t.c; cx.lineWidth = t.w; cx.beginPath(); cx.moveTo(t.pts[0].x, t.pts[0].y);
+      for (let i = 1; i < t.pts.length; i++) cx.lineTo(t.pts[i].x, t.pts[i].y);
+      cx.stroke();
+    }
+    if (ps.length || st.length) raf = requestAnimationFrame(bucle);
   }
   return {
     lanzar(n = 180) {
-      cv ||= $('#confeti'); if (!cv) return;
+      if (!prepara()) return;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) n = Math.min(n, 24);
-      cv.width = innerWidth; cv.height = innerHeight; cx = cv.getContext('2d');
       const W = cv.width, H = cv.height, s = Math.max(.5, W / 1400);
       for (let i = 0; i < n; i++) {
         const der = i % 2;
         ps.push({ x: der ? W + 10 : -10, y: H * (.3 + Math.random() * .45), vx: (der ? -1 : 1) * (5 + Math.random() * 14) * s, vy: -(5 + Math.random() * 11) * s, g: s, w: (6 + Math.random() * 8) * s, h: (10 + Math.random() * 10) * s, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[i % cols.length], v: 300 });
+      }
+      if (!raf) raf = requestAnimationFrame(bucle);
+    },
+    serpentinas(n = 16) {
+      if (!prepara()) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) n = Math.min(n, 4);
+      const W = cv.width, H = cv.height, s = Math.max(.5, W / 1400);
+      for (let i = 0; i < n; i++) {
+        const der = i % 2;
+        st.push({ x: der ? W + 10 : -10, y: H * (.45 + Math.random() * .4), vx: (der ? -1 : 1) * (7 + Math.random() * 13) * s, vy: -(9 + Math.random() * 11) * s, g: s, a: (10 + Math.random() * 16) * s, f: Math.random() * 6, w: (4 + Math.random() * 4) * s, n: 34 + Math.floor(Math.random() * 26), c: cols[(i + 1) % cols.length], v: 420, pts: [{ x: der ? W + 10 : -10, y: H * .6 }] });
       }
       if (!raf) raf = requestAnimationFrame(bucle);
     },

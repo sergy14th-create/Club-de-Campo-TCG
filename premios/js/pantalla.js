@@ -10,6 +10,7 @@ function iniciarPantalla() {
   const tramos = [];            // un tramo por bloque, para la barra de progreso
   const pasos = (() => {
     const P = [{ k: 'lobby' }, { k: 'intro' }];
+    if (G.ajustes.videoIntro) P.push({ k: 'video' });
     let juegos = false;
     const tramo = b => tramos.push({ b, desde: P.length });
     for (const b of Gala.activos(G)) {
@@ -45,7 +46,7 @@ function iniciarPantalla() {
     if (!p) return 'Fin';
     const t = p.b ? (p.b.titulo || p.b.pregunta || '') : '';
     return ({
-      lobby: 'Sala de espera', intro: 'Cabecera', cat: 'Premio: ' + t, nom: t + ' · nominado ' + ((p.ni ?? 0) + 1),
+      lobby: 'Sala de espera', intro: 'Cabecera', video: 'Vídeo introductorio', cat: 'Premio: ' + t, nom: t + ' · nominado ' + ((p.ni ?? 0) + 1),
       voto: t + ' · votación', suspense: t + ' · el sobre', ganador: t + ' · ganador', gintro: 'Juego: ' + t,
       quiz: t + ' · pregunta ' + ((p.qi ?? 0) + 1), poll: p.b && p.b.tipo === 'probable' ? 'Más probable · ' + p.b.frases[p.fi] : 'Encuesta: ' + t,
       nube: 'Nube: ' + t, carrera: t + ' · carrera', ruleta: 'Ruleta: ' + t, rank: t + ' · podio', mvp: 'Jugador de la gala',
@@ -175,8 +176,14 @@ function iniciarPantalla() {
         ${sinWeb() ? '<p class="aviso">Estás abriendo la pantalla desde tu ordenador: los móviles no pueden entrar a esta dirección. Súbela a GitHub Pages, o escribe su dirección en el editor (General → Dirección pública).</p>' : ''}</div>`;
     },
     intro() {
-      return `<div class="sello-gr">${emblema(G)}</div><div><p class="presenta entra" style="--d:.7s">${esc(G.presenta)}</p>
-        <h1 class="titular rotulo entra" style="--d:1.1s">${esc(G.titulo)}</h1><p class="subt entra" style="--d:1.7s">${esc(G.subtitulo)}</p></div>`;
+      return `${focosHtml()}<div class="sello-gr">${emblema(G)}</div><div><p class="presenta entra" style="--d:.7s">${esc(G.presenta)}</p>
+        <h1 class="titular rotulo">${esc(G.titulo)}</h1><p class="subt entra" style="--d:1.7s">${esc(G.subtitulo)}</p></div>`;
+    },
+    video() {
+      const u = G.ajustes.videoIntro, src = esc(Medios.url(u));
+      if (tipoMedia(u) !== 'video') return htmlMedia(u);
+      return `<video class="vid-fondo" src="${src}" muted playsinline aria-hidden="true"></video><video class="vid-intro media" id="vidintro" src="${src}" playsinline></video>
+        <p class="vid-pista" id="vidpista" hidden>El navegador lo ha puesto sin sonido: pulsa P (o haz clic en el vídeo) para activarlo</p>`;
     },
     cat(p) {
       const n = premios.indexOf(p.b) + 1;
@@ -294,7 +301,7 @@ function iniciarPantalla() {
         ${rk.length ? `<div class="med-rank"><h2>Quién se lleva más</h2><ol>${rk.map(([id, n]) => { const ft = fotoDe(id); return `<li><span>${ft ? `<img class="av" src="${ft}" alt=""> ` : ''}${esc(Gala.nombres(G, [id]))}</span><span>${'🥇'.repeat(Math.min(n, 5))}</span></li>`; }).join('')}</ol></div>` : ''}</div>`;
     },
     fin() {
-      return `<div class="sello-gr">${emblema(G)}</div><h1 class="titular">${esc(G.despedida)}</h1><p class="feliz">${esc(G.felicitacion)}</p>`;
+      return `${focosHtml(16)}<div class="sello-gr">${emblema(G)}</div><h1 class="titular rotulo">${esc(G.despedida)}</h1><p class="feliz">${esc(G.felicitacion)}</p>`;
     },
   };
 
@@ -308,7 +315,17 @@ function iniciarPantalla() {
       if (m && m.tagName !== 'IFRAME') { m.addEventListener('load', mira); m.addEventListener('loadedmetadata', mira); mira(); }
       if (m && m.tagName === 'IFRAME') m.closest('.paso').classList.add('apais');
     }
-    $('#sello').hidden = p.k === 'lobby';
+    if (p.k === 'video') {       // el vídeo arranca solo y, al acabar, la gala sigue
+      const v = $('#vidintro'), f = $('.vid-fondo'), pista = $('#vidpista');
+      if (v) {
+        v.addEventListener('play', () => { if (f) { f.currentTime = v.currentTime; f.play().catch(() => { }); } });
+        v.addEventListener('pause', () => f && f.pause());
+        v.addEventListener('ended', () => { if (pasos[S.i].k === 'video') sig(); });
+        v.addEventListener('click', () => { v.muted = false; pista.hidden = true; v.paused ? v.play() : v.pause(); });
+        v.play().catch(() => { v.muted = true; pista.hidden = false; v.play().catch(() => { }); });
+      }
+    }
+    $('#sello').hidden = p.k === 'lobby' || p.k === 'video';
     $('#donde').textContent = `${S.i + 1}/${pasos.length} · ${etiqueta(p)}`;
     vivo(); reloj();
   }
@@ -430,7 +447,7 @@ function iniciarPantalla() {
     if (p.k === 'cat' || p.k === 'gintro') { cortina(); Son.pop(); }
     if (p.k === 'numeros') Son.pop();
     if (p.k === 'mvp' && clasif().length) { Son.fanfarria(); setTimeout(() => Confeti.lanzar(200), 400); }
-    if (p.k === 'fin') { Son.fanfarria(); const id = setInterval(() => Confeti.lanzar(120), 2600); Confeti.lanzar(260); setTimeout(() => clearInterval(id), 30000); }
+    if (p.k === 'fin') { Son.fanfarria(); Confeti.lanzar(220); Confeti.serpentinas(22); const id = setInterval(() => { if (pasos[S.i].k !== 'fin') return clearInterval(id); Confeti.serpentinas(10); Confeti.lanzar(70); }, 2400); setTimeout(() => clearInterval(id), 60000); }
     render(); musica(); pub(); guardarS();
   }
   function fase(f) {
@@ -489,7 +506,7 @@ function iniciarPantalla() {
     else if (c === 'des') desempate();
     else if (c === 'qr') { const q = $('#qrflot'); q.hidden = !q.hidden; if (!q.hidden) q.innerHTML = `<div class="qr">${qrSvg(urlUnirse())}</div><p>Código ${codigo()}</p>`; }
     else if (c === 'son') { S.sonido = !S.sonido; Son.activar(S.sonido); musica(); guardarS(); pub(); }
-    else if (c === 'vid') { const v = $('video.media'); if (v) v.paused ? v.play() : v.pause(); }
+    else if (c === 'vid') { const v = $('video.media'), pi = $('#vidpista'); if (v) { if (v.muted && v.id === 'vidintro') { v.muted = false; if (pi) pi.hidden = true; } else v.paused ? v.play() : v.pause(); } }
     else if (c === 'negro') { $('#negro').hidden = !$('#negro').hidden; pub(); }
     else if (c === 'fx') { if (['aplausos', 'bocina', 'badum', 'trombon', 'redoble'].includes(a)) { if (a === 'redoble') { Son.redoble(); setTimeout(() => { Son.parar(); Son.platillo(); }, 2200); } else Son[a](); } }
     else if (c === 'pc') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }); }
@@ -516,6 +533,7 @@ function iniciarPantalla() {
       case 'rank': return { k: 'rank', t: 'Clasificación' };
       case 'mvp': { const c = clasif(); return { k: 'rank', t: 'Jugador de la gala', mvp: c.length ? c[0][0] : null }; }
       case 'fin': return { k: 'end', t: G.despedida, s: G.felicitacion };
+      case 'video': return { k: 'show', t: 'Vídeo de presentación', s: 'Mira la pantalla, que empieza la gala.', e: '🎬' };
       case 'suspense': return { k: 'show', t: b.titulo, s: 'Se abre el sobre…', e: '✉️' };
       case 'nom': return { k: 'show', t: b.titulo, s: 'Nominados: atento a la pantalla, que luego se vota', e: b.emoji || '👀' };
       case 'cat': case 'gintro': return { k: 'show', t: b.titulo, s: b.descripcion || '', e: b.emoji || '👀' };

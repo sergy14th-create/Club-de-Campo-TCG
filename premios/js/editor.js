@@ -43,6 +43,7 @@ function iniciarEditor() {
     num: (et, ruta, ph = '') => `<label class="f"><span>${et}</span><input type="number" min="0" data-r="${ruta}" data-n="1" value="${esc(en(ruta) ?? '')}" placeholder="${esc(ph)}"></label>`,
     area: (et, ruta, ph = '') => `<label class="f"><span>${et}</span><textarea data-r="${ruta}" placeholder="${esc(ph)}">${esc(en(ruta) ?? '')}</textarea></label>`,
     lineas: (et, ruta, ph = '') => `<label class="f"><span>${et}</span><textarea data-r="${ruta}" data-l="1" placeholder="${esc(ph)}">${esc((en(ruta) || []).join('\n'))}</textarea></label>`,
+    rango: (et, ruta, min, max) => `<label class="f rg"><span>${et}</span><input type="range" min="${min}" max="${max}" data-r="${ruta}" data-n="1" value="${Number(en(ruta)) || 0}"></label>`,
     chk: (et, ruta, inv) => `<label class="f chk"><input type="checkbox" data-r="${ruta}" ${inv ? 'data-inv="1"' : ''} ${(inv ? en(ruta) !== false : en(ruta)) ? 'checked' : ''}><span>${et}</span></label>`,
     media: (et, ruta, ph = 'o pega aquí un enlace de YouTube') => {
       const v = en(ruta) ?? '', loc = Medios.es(v);
@@ -73,6 +74,11 @@ function iniciarEditor() {
         <div class="fila">${F.txt('Quién presenta', 'presenta')}${F.txt('Título de la gala', 'titulo')}</div>${F.txt('Subtítulo', 'subtitulo')}
         <div class="fila">${F.txt('Despedida', 'despedida')}${F.txt('Felicitación final', 'felicitacion')}</div>
         ${F.media('Logo redondo de la cabecera (si lo dejas vacío sale el emblema dibujado)', 'ajustes.logo', '')}
+        ${G.ajustes.logo ? `<div class="logo-aj"><div class="logo-prev" id="logoprev">${emblema(G)}</div><div style="flex:1">
+          <p class="ay" style="margin-bottom:8px">Cuadra el logo en el círculo: acércalo o muévelo hasta que encaje.</p>
+          ${F.rango('Zoom', 'ajustes.logoAjuste.z', 60, 180)}${F.rango('Izquierda / derecha', 'ajustes.logoAjuste.x', -30, 30)}${F.rango('Arriba / abajo', 'ajustes.logoAjuste.y', -30, 30)}
+          ${F.chk('Aro claro alrededor', 'ajustes.logoAro')}</div></div>` : ''}
+        ${F.media('Vídeo introductorio (se pone después de la cabecera y, al acabar, empiezan los premios)', 'ajustes.videoIntro')}
         <div class="fila">${F.num('Segundos para votar cada premio (0 = sin límite)', 'ajustes.segundosVoto')}${F.txt('Dirección pública de la web (solo si proyectas desde un archivo local)', 'ajustes.urlPublica', 'https://usuario.github.io/premios/')}</div>
         ${F.chk('Dejar que cada uno se vote a sí mismo', 'ajustes.autovoto')}
         <h2 style="margin-top:18px">Música</h2><p class="ay">Opcional. Elige archivos de audio (mp3, m4a). Sin ellos, la gala usa sus propios efectos.</p>
@@ -127,6 +133,7 @@ function iniciarEditor() {
     else if (t.dataset.n) { if (t.value === '') { const ks = r.split('.'), u = ks.pop(); delete ks.reduce((o, k) => o[k], G)[u]; guardarG(); } else pon(r, Number(t.value)); }
     else pon(r, t.value);
     if (t.dataset.m) t.parentNode.querySelector('.mini').outerHTML = miniatura(t.value);
+    if (r.startsWith('ajustes.logo') && $('#logoprev')) $('#logoprev').innerHTML = emblema(G);
     if (t.dataset.re) form();
     if (/\.(titulo|pregunta|emoji|activo|nombre)$/.test(r)) lista();
   });

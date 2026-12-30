@@ -11,6 +11,7 @@ window.GALA = {
     "autovoto": false,
     "urlPublica": "",
     "logo": "",
+    "videoIntro": "media/intro.mp4",
     "musica": {
       "lobby": "",
       "votacion": "",
