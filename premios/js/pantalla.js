@@ -150,6 +150,39 @@ function iniciarPantalla() {
     return N.slice(0, 6);
   }
 
+  /* ---------- Imagen de cada nominado para los móviles ----------
+     La foto (o un fotograma, si es vídeo) viaja reducida para que quien esté lejos la vea en su móvil a la vez que en la pantalla. */
+  const fotoMovil = {};
+  let fotoPend = 2;      // envíos que aún deben llevar la imagen (pesa unos 15 KB; el resto de avisos van sin ella)
+  async function prepararFotoMovil(ref) {
+    if (!ref || ref in fotoMovil) return;
+    fotoMovil[ref] = '';
+    const t = tipoMedia(ref), u = Medios.url(ref);
+    if (!u || (t !== 'img' && t !== 'video')) return;
+    if (t === 'img' && !Medios.es(ref)) { fotoMovil[ref] = ref; return; }        // archivo de la web: el móvil lo carga solo
+    try {
+      let el, W, H, r = { x: 0, y: 0, w: 1, h: 1 };
+      if (t === 'img') { el = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; }); W = el.naturalWidth; H = el.naturalHeight; }
+      else {
+        await escanearVideo(u);
+        el = await new Promise((ok, no) => {
+          const v = document.createElement('video'), tm = setTimeout(no, 6000); v.muted = true; v.preload = 'auto'; v.playsInline = true;
+          v.addEventListener('loadedmetadata', () => { v.currentTime = Math.min(1.2, (v.duration || 1) * .25); });
+          v.addEventListener('seeked', () => { clearTimeout(tm); ok(v); }); v.addEventListener('error', () => { clearTimeout(tm); no(); }); v.src = u;
+        });
+        W = el.videoWidth; H = el.videoHeight; r = bandas[u] || r;
+      }
+      const cw = W * r.w, ch = H * r.h; if (!cw || !ch) return;
+      for (const [lado, q] of [[420, .62], [340, .55], [260, .5]]) {             // se achica hasta que pese poco: es un mensaje, no una descarga
+        const k = Math.min(1, lado / Math.max(cw, ch)), c = document.createElement('canvas'); c.width = Math.round(cw * k); c.height = Math.round(ch * k);
+        c.getContext('2d').drawImage(el, r.x * W, r.y * H, cw, ch, 0, 0, c.width, c.height);
+        const d = c.toDataURL('image/jpeg', q);
+        if (d.length < 42000) { fotoMovil[ref] = d; break; }
+      }
+      const p = pasos[S.i]; if (fotoMovil[ref] && p.k === 'nom' && p.b.nominados[p.ni].media === ref) { fotoPend = 2; pub(); }
+    } catch (e) { }
+  }
+
   /* ---------- Piezas ---------- */
   const barrasHtml = (filas, n = 5) => {
     const max = Math.max(1, ...filas.map(x => x.n));
@@ -430,7 +463,7 @@ function iniciarPantalla() {
   /* ---------- Moverse por la gala ---------- */
   function ir(i, f = 0) {
     Son.parar(); tGan.forEach(clearTimeout); tGan = []; girando = false;
-    S.i = Math.max(0, Math.min(pasos.length - 1, i)); S.f = f;
+    S.i = Math.max(0, Math.min(pasos.length - 1, i)); S.f = f; fotoPend = 2;
     const p = pasos[S.i], now = Date.now();
     if (S.i > 0 && !S.ini) S.ini = now;
     if (p.k === 'voto') { S.t0[p.key] = now; S.cerr[p.key] = false; }
@@ -548,7 +581,11 @@ function iniciarPantalla() {
       case 'fin': return { k: 'end', t: G.despedida, s: G.felicitacion };
       case 'video': return { k: 'show', t: 'Vídeo de presentación', s: 'Mira la pantalla, que empieza la gala.', e: '🎬' };
       case 'suspense': return { k: 'show', t: b.titulo, s: 'Se abre el sobre…', e: '✉️' };
-      case 'nom': return { k: 'show', t: b.titulo, s: 'Nominados: atento a la pantalla, que luego se vota', e: b.emoji || '👀' };
+      case 'nom': {
+        const n = b.nominados[p.ni], por = limpiaPor(n.por); prepararFotoMovil(n.media);
+        const ft = fotoMovil[n.media] || '', manda = ft && fotoPend > 0; if (manda) fotoPend--;
+        return { k: 'show', t: Gala.nomNombre(G, n), s: (por ? '“' + por + '”. ' : '') + `${b.titulo}, nominado ${p.ni + 1} de ${b.nominados.length}`, e: b.emoji || '👀', fk: ft ? 'n' + S.i + '.' + ft.length : '', foto: manda ? ft : '', vid: tipoMedia(n.media) === 'video' || tipoMedia(n.media) === 'yt' };
+      }
       case 'cat': case 'gintro': return { k: 'show', t: b.titulo, s: b.descripcion || '', e: b.emoji || '👀' };
       case 'numeros': return { k: 'show', t: 'La gala en números', e: '📈' };
       case 'medallero': return { k: 'show', t: 'Medallero', e: '🥇' };
@@ -573,7 +610,7 @@ function iniciarPantalla() {
     if (!m || typeof m !== 'object') return;
     const p = pasos[S.i], now = Date.now(), pid = typeof m.pid === 'string' ? m.pid.slice(0, 24) : '';
     const j = S.jug[pid];
-    if (m.t === 'hola') return pub();
+    if (m.t === 'hola') { fotoPend = Math.max(fotoPend, 1); return pub(); }
     if (m.t === 'ctl') { if (m.k === S.clave) comando(String(m.c), m.a); return; }
     if (m.t === 'join') {
       if (!pid || (!j && Object.keys(S.jug).length >= 80)) return;
@@ -728,6 +765,7 @@ function iniciarPantalla() {
       const vs = new Set();
       for (const b of Gala.activos(G)) if (b.tipo === 'premio') for (const n of [...(b.nominados || []), b.ganador || {}]) if (tipoMedia(n.media) === 'video') vs.add(Medios.url(n.media));
       for (const u of vs) await escanearVideo(u);
+      for (const b of Gala.activos(G)) if (b.tipo === 'premio') for (const n of b.nominados || []) await prepararFotoMovil(n.media);
     })();
     addEventListener('pointerdown', musica, { once: true }); addEventListener('keydown', () => setTimeout(musica, 50), { once: true });
   }

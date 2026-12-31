@@ -30,7 +30,14 @@ function iniciarMovil() {
   let yo = leer(KY) || {}; yo.pid ||= uid(12); if (!fotoValida(yo.f)) yo.f = '';
   let E = null, off = -Infinity, ult = 0, firmaV = '', conectado = false, sel = { per: null, e: azar(FICHAS), f: yo.f || '' };
   let ultReac = 0, tapsN = 0, tapsEnv = 0, celebrado = '', palmas = 0, reenvios = 0;
+  const fotosNom = {}; let pideFoto = 0;
   const { red, cod } = conectarSala(m => {
+    /* La imagen del nominado llega solo de vez en cuando: se guarda por su clave y, si falta, se pide (como mucho cada 3 s). */
+    const pp = m.paso;
+    if (pp.k === 'show' && pp.fk) {
+      if (pp.foto) fotosNom[pp.fk] = pp.foto; else if (fotosNom[pp.fk]) pp.foto = fotosNom[pp.fk];
+      else if (Date.now() - pideFoto > 3000) { pideFoto = Date.now(); red.enviar({ t: 'hola' }); }
+    }
     E = m; off = Math.max(off, m.ts - Date.now()); ult = Date.now();
     const j = E.jug[yo.pid];
     if (dentro() && (!j || (yo.f && !j.f && reenvios++ < 3))) unir();       // la pantalla se reinició o le falta mi foto
@@ -76,7 +83,8 @@ function iniciarMovil() {
         <button class="gordo" id="entrar" disabled>Entrar a la gala</button>`;
     },
     lobby: () => `<div class="mira"><div class="ojo">${cara()}</div><h1 class="titular">¡Ya estás dentro!</h1><p>Búscate en la pantalla. Cuando empiece la gala, aquí te saldrán las votaciones y los juegos.</p><p>Mientras tanto, manda reacciones con los botones de abajo.</p></div>`,
-    show: p => `<div class="mira"><div class="ojo">${esc(p.e || '👀')}</div><h1 class="titular">${esc(p.t || '')}</h1><p>${esc(p.s || 'Atento a la pantalla.')}</p></div>`,
+    show: p => `<div class="mira">${p.foto && /^(data:image\/jpeg;base64,[A-Za-z0-9+/=]+|[\w./-]+\.(jpe?g|png|gif|webp))$/i.test(p.foto) ? `<img class="nomfoto" src="${esc(p.foto)}" alt="">` : `<div class="ojo">${esc(p.e || '👀')}</div>`}
+      <h1 class="titular">${esc(p.t || '')}</h1><p>${esc(p.s || 'Atento a la pantalla.')}</p>${p.vid ? '<p class="nota">▶ El vídeo se ve y se oye en la pantalla.</p>' : ''}</div>`,
     vote(p) {
       return `<p>${esc(p.t)}</p><h1 class="titular">${esc(p.q)}</h1>
         <div class="vops ${p.dos ? 'dos' : ''}">${p.opts.map(o => {
@@ -128,7 +136,7 @@ function iniciarMovil() {
   };
   const firmaDe = p => p.k + '|' + ({
     vote: () => p.key + p.open + p.opts.map(o => o.id).join(), quiz: () => p.key + p.open, cloud: () => p.key + (mis.pal[p.key] || []).length,
-    race: () => p.key + p.f, winner: () => p.t + p.nom, pick: () => p.t + p.nom, show: () => E.i + p.t + p.s, rank: () => E.i, end: () => mis.premios.length,
+    race: () => p.key + p.f, winner: () => p.t + p.nom, pick: () => p.t + p.nom, show: () => E.i + p.t + p.s + (p.foto ? p.foto.length : 0), rank: () => E.i, end: () => mis.premios.length,
   }[p.k] || (() => ''))();
 
   function pinta() {
