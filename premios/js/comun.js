@@ -514,6 +514,8 @@ const Medios = (() => {
       if (!this.es(ref)) return; const k = ref.slice(4); delete urls[k]; delete minis[k];
       try { await op('readwrite', s => { s.delete(k); s.delete('mini:' + k); }); } catch (e) { }
     },
+    /* Recorre todo lo guardado de uno en uno (clave, texto), sin tener todos los archivos en memoria a la vez */
+    async cadaUno(f) { const [ks, vs] = await todo(); for (let i = 0; i < ks.length; i++) await f(ks[i], typeof vs[i] === 'string' ? vs[i] : await aDataUrl(vs[i]), i, ks.length); },
     async exportar() { const o = {}, [ks, vs] = await todo(); for (let i = 0; i < ks.length; i++) o[ks[i]] = typeof vs[i] === 'string' ? vs[i] : await aDataUrl(vs[i]); return o; },
     async importar(o) { for (const k in o) { const v = k.startsWith('mini:') ? o[k] : await (await fetch(o[k])).blob(); await op('readwrite', s => s.put(v, k)); } await this.cargar(); },
   };

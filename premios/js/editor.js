@@ -201,10 +201,30 @@ function iniciarEditor() {
   });
   $('#ed-desc').onclick = async () => {
     G.actualizado = new Date().toISOString(); guardar(Gala.CLAVE, G);
-    $('#ed-ok').textContent = 'Preparando copia…';
-    const copia = JSON.stringify({ ferlanerCopia: 1, gala: G, medios: await Medios.exportar() });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([copia], { type: 'application/json' })); a.download = 'copia-gala.json'; a.click();
-    $('#ed-ok').textContent = 'Copia descargada ✓';
+    /* La copia lleva la gala, sus fotos y vídeos y, si ya se celebró en este navegador, sus resultados (sin los selfis).
+       Se escribe por trozos para que quepan muchos vídeos; si pesa mucho, sale repartida en varios archivos. */
+    const ok = $('#ed-ok'), LIM = window.__limCopia || 240e6;
+    try {
+      ok.textContent = 'Preparando copia…';
+      const ses = leer('ferlaner.sesion.v2'); if (ses) { delete ses.fotos; delete ses.clave; }
+      const archivos = []; let trozos = [], tam = 0, n = 0, total = 0;
+      const abre = () => { trozos = [archivos.length ? `{"ferlanerCopia":1,"parte":${archivos.length + 1},"medios":{` : `{"ferlanerCopia":1,"gala":${JSON.stringify(G)},"sesion":${JSON.stringify(ses || null)},"medios":{`]; tam = 0; n = 0; };
+      const cierra = () => { trozos.push('}}'); archivos.push(new Blob(trozos, { type: 'application/json' })); };
+      abre();
+      await Medios.cadaUno(async (k, v, i, de) => {
+        const s = JSON.stringify(k) + ':' + JSON.stringify(v);
+        if (n && tam + s.length > LIM) { cierra(); abre(); }
+        trozos.push(new Blob([(n ? ',' : '') + s])); tam += s.length; total += s.length; n++;
+        ok.textContent = `Preparando copia… ${i + 1} de ${de}`;
+      });
+      cierra();
+      for (let i = 0; i < archivos.length; i++) {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(archivos[i]);
+        a.download = archivos.length > 1 ? `copia-gala-${i + 1}de${archivos.length}.json` : 'copia-gala.json'; a.click();
+        await new Promise(r => setTimeout(r, 900));
+      }
+      ok.textContent = `Copia descargada ✓ (${archivos.length > 1 ? archivos.length + ' archivos, ' : ''}${Math.max(1, Math.round(total * .75 / 1e6))} MB)`;
+    } catch (err) { ok.textContent = ''; alert('No he podido preparar la copia: ' + (err && err.message || err)); }
   };
   $('#ed-imp').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;
@@ -212,7 +232,8 @@ function iniciarEditor() {
       const t = await f.text(), a = t.indexOf('{', Math.max(0, t.indexOf('window.GALA'))), z = t.lastIndexOf('}');
       const o = JSON.parse(t.slice(a, z + 1));
       if (o.ferlanerCopia) await Medios.importar(o.medios || {});
-      G = Gala.normalizar(o.ferlanerCopia ? o.gala : o); sel = 'general'; guardarG(); pinta();
+      if (o.ferlanerCopia && !o.gala) { pinta(); $('#ed-ok').textContent = 'Archivos de esa parte cargados ✓'; }      // parte 2, 3… de una copia grande: solo trae fotos y vídeos
+      else { G = Gala.normalizar(o.ferlanerCopia ? o.gala : o); sel = 'general'; guardarG(); pinta(); }
     } catch (err) { alert('No he podido leer ese archivo. Tiene que ser una copia guardada desde este editor.'); }
     e.target.value = '';
   });
