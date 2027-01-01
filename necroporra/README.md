@@ -24,6 +24,8 @@ Es lo que permite a la web guardar en el repositorio. Solo lo tienes tú.
 4. **Publicar cambios**. El enlace público se actualiza en un minuto aproximadamente.
 5. Durante el año: marca **Acertado** en la elección que toque, ajusta la fecha y **Publicar cambios**. Aparece el tic verde, se suman los puntos y queda anotado en el registro. Si varios jugadores eligieron a la misma persona, se marcan todos a la vez.
 
+6. **Acertantes de 2026**: al final de la página, pulsa **Añadir acertante de 2026**, escribe su nombre y los personajes que acertó (con foto si quieres; **Añadir otro personaje** si acertó más de uno) y **Publicar cambios**. El apartado solo se muestra al público cuando hay alguien apuntado.
+
 Mientras no pulses **Publicar cambios**, lo que edites se guarda solo en tu dispositivo.
 
 ## Sin token
