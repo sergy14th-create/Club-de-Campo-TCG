@@ -212,6 +212,12 @@ html.pantalla body{overflow:hidden;cursor:default}
 .med .emo{font-size:3.4rem;flex:none}
 .med small{display:block;font-size:1.25rem;color:var(--lavanda);font-weight:600;text-transform:uppercase}
 .med b{display:block;font-size:2.1rem;font-weight:800;line-height:1.1}
+.med-lista{align-self:start}
+.med-lista.muchos{gap:.7rem}
+.med-lista.muchos .med{padding:.7rem .9rem;gap:.8rem}
+.med-lista.muchos .emo{font-size:2.5rem}
+.med-lista.muchos small{font-size:1rem}
+.med-lista.muchos b{font-size:1.55rem}
 .med-rank{width:24rem;flex:none}
 .med-rank h2{font-size:1.9rem;font-weight:800;margin-bottom:1rem}
 .med-rank li{display:flex;justify-content:space-between;font-size:1.8rem;font-weight:600;padding:.45rem 0;border-bottom:.1rem solid rgba(207,198,255,.25);list-style:none}
@@ -249,6 +255,14 @@ html.pantalla body{overflow:hidden;cursor:default}
 #barra .pr:hover{background:#ffd76a}
 #barra span{padding:0 8px;max-width:34vw;overflow:hidden;text-overflow:ellipsis}
 #panel,#inicio{position:fixed;inset:0;z-index:60;background:rgba(12,10,29,.93);display:grid;place-items:center;font-size:15px;overflow:auto;padding:20px}
+.ver-caja{width:min(520px,100%);text-align:center}
+.ver-caja .sello-gr{width:120px;height:120px;margin:0 auto 12px;font-size:120px}
+.ver-caja h2{font-size:30px;margin:6px 0 14px}
+.ver-caja p{margin:8px 0}
+.ver-caja .bts{justify-content:center;margin-top:16px}
+.ver-caja .gira{display:none;color:var(--lavanda)}
+@media (orientation:portrait) and (max-width:700px){.ver-caja .gira{display:block}}
+html.ver #barra{bottom:max(8px,env(safe-area-inset-bottom))}
 .caja{background:var(--tinta);border:1px solid rgba(207,198,255,.35);border-radius:16px;padding:22px 24px;width:min(880px,100%);max-height:100%;overflow:auto}
 .caja h2{font-size:22px;font-weight:800;margin-bottom:6px}
 .caja h3{font-size:15px;font-weight:800;margin:18px 0 8px;color:var(--oro)}

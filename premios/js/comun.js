@@ -15,6 +15,7 @@ const azar = a => a[Math.floor(Math.random() * a.length)];
 const Gala = {
   CLAVE: 'ferlaner.gala.v1',
   origen: 'repositorio',
+  deRepo() { this.origen = 'repositorio'; return this.normalizar(JSON.parse(JSON.stringify(window.GALA || {}))); },     // la gala publicada, tal cual
   cargar() {
     const base = window.GALA || {}, loc = leer(this.CLAVE);
     const usaLocal = !!loc && (loc.actualizado || '') >= (base.actualizado || '');

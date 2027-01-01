@@ -1,20 +1,32 @@
 /* PANTALLA: lo que se proyecta. Es la que manda: guarda votos, puntos y el paso actual. */
 'use strict';
 function iniciarPantalla() {
-  document.documentElement.className = 'pantalla';
-  const G = Gala.cargar();
+  /* Con ?ver la gala se repasa sola: sin móviles ni votación, con los nominados y los ganadores que salieron (js/resultados.js). */
+  const VER = QS.has('ver'), RES = VER ? (window.RESULTADOS || {}) : {};
+  document.documentElement.className = 'pantalla' + (VER ? ' ver' : '');
+  const G = VER ? Gala.deRepo() : Gala.cargar();
   const KS = 'ferlaner.sesion.v2';
   const PTS_CARRERA = [300, 200, 100], PRE_QUIZ = 3500;
 
   /* ---------- Guion: la gala convertida en una lista de pasos ---------- */
   const tramos = [];            // un tramo por bloque, para la barra de progreso
   const pasos = (() => {
-    const P = [{ k: 'lobby' }, { k: 'intro' }];
+    const P = VER ? [{ k: 'intro' }] : [{ k: 'lobby' }, { k: 'intro' }];
     if (G.ajustes.videoIntro) P.push({ k: 'video' });
     let juegos = false;
     const tramo = b => tramos.push({ b, desde: P.length });
     for (const b of Gala.activos(G)) {
       const key = b.id;
+      if (VER) {                     // repaso: categoría, nominados y, si hay resultado, sobre y ganador
+        if (b.tipo !== 'premio') continue;
+        const hay = !!((RES.res || {})[key] && (RES.res[key].gan || []).length);
+        if (b.modo === 'directo') { tramo(b); P.push({ k: 'cat', b }, { k: 'ganador', b, key }); continue; }
+        if (b.modo === 'nominados' ? !b.nominados.length : !hay) continue;
+        tramo(b); P.push({ k: 'cat', b });
+        if (b.modo === 'nominados') b.nominados.forEach((n, ni) => P.push({ k: 'nom', b, ni }));
+        if (hay) P.push({ k: 'suspense', b, key }, { k: 'ganador', b, key });
+        continue;
+      }
       if (b.tipo === 'premio') {
         if (b.modo === 'directo') { tramo(b); P.push({ k: 'cat', b }, { k: 'ganador', b, key }); continue; }
         if (b.modo === 'nominados' && !b.nominados.length) continue;
@@ -35,6 +47,7 @@ function iniciarPantalla() {
       else if (b.tipo === 'ruleta') { tramo(b); P.push({ k: 'ruleta', b, key }); }
     }
     if (juegos) P.push({ k: 'mvp' });
+    if (VER) { if ((RES.numeros || []).length) P.push({ k: 'numeros' }); if (Object.keys(RES.res || {}).length) P.push({ k: 'medallero' }); P.push({ k: 'fin' }); return P; }
     P.push({ k: 'numeros' }, { k: 'medallero' }, { k: 'fin' });
     return P;
   })();
@@ -56,11 +69,12 @@ function iniciarPantalla() {
 
   /* ---------- Sesión (se guarda sola: si recargas, la gala sigue donde estaba) ---------- */
   const nueva = () => ({ firma, sala: uid(4, 'ABCDEFGHJKLMNPQRSTUVWXYZ'), indice: null, clave: uid(12), i: 0, f: 0, sonido: true, ini: 0, jug: {}, fotos: {}, votos: {}, resp: {}, taps: {}, lleg: {}, pal: {}, t0: {}, cerr: {}, res: {}, ptsK: {}, rachas: {}, des: {}, claps: {}, reac: {} });
-  let S = leer(KS);
+  let S = VER ? null : leer(KS);
   const previa = S && S.firma === firma && (S.i > 0 || Object.keys(S.jug).length > 0);
   if (!S || S.firma !== firma) S = nueva();
+  if (VER) { S.res = JSON.parse(JSON.stringify(RES.res || {})); S.des = JSON.parse(JSON.stringify(RES.des || {})); }
   let gT = 0;
-  const guardarS = () => { clearTimeout(gT); gT = setTimeout(() => guardar(KS, S), 150); };
+  const guardarS = () => { if (VER) return; clearTimeout(gT); gT = setTimeout(() => guardar(KS, S), 150); };
 
   document.body.insertAdjacentHTML('beforeend', `
     <div id="escena"><div id="lienzo"><div id="marco"></div><div id="reacciones"></div><div id="cortina"></div>
@@ -126,6 +140,7 @@ function iniciarPantalla() {
   }
   /* Datos curiosos para «La gala en números» */
   function numeros() {
+    if (VER) return (RES.numeros || []).map(([n, t]) => [esc(n), esc(t)]);
     const N = [], suma = o => Object.values(o).reduce((s, x) => s + x, 0);
     const votos = Object.values(S.votos).reduce((s, v) => s + Object.keys(v).length, 0) + Object.values(S.resp).reduce((s, v) => s + Object.keys(v).length, 0);
     if (votos) N.push([votos, 'votos y respuestas han salido de vuestros móviles']);
@@ -146,7 +161,8 @@ function iniciarPantalla() {
     for (const p of pasos) if (p.k === 'quiz') for (const [pid, r] of Object.entries(S.resp[p.key] || {}))
       if (S.jug[pid] && !S.jug[pid].bot && r.o === Number(p.b.preguntas[p.qi].correcta) && (!rap || r.ms < rap.ms)) rap = { ms: r.ms, pid };
     if (rap) N.push([(rap.ms / 1000).toFixed(1).replace('.', ',') + ' s', `tardó ${esc(S.jug[rap.pid].n)} en acertar una pregunta: el gatillo más rápido`]);
-    if (S.ini) N.push([Math.max(1, Math.round((Date.now() - S.ini) / 60000)) + ' min', 'de gala, y nadie se ha ido al baño']);
+    const min = S.ini ? Math.round((Date.now() - S.ini) / 60000) : 0;      // si la sesión viene de un ensayo de otro día, el dato no vale
+    if (min >= 1 && min <= 240) N.push([min + ' min', 'de gala, y nadie se ha ido al baño']);
     return N.slice(0, 6);
   }
 
@@ -259,7 +275,7 @@ function iniciarPantalla() {
         <span class="etq">${b.modo === 'directo' ? `<b>${esc(b.titulo)}</b>` : `El premio a <b>${esc(b.titulo)}</b> es para`}</span>
         <h1 class="titular gan-nombre ${largo ? 'largo' : ''}">${nombre}</h1>
         ${por ? `<p class="gan-por">“${esc(por)}”</p>` : ''}${filas.length > 1 ? barrasHtml(filas, 4) : ''}
-        <div class="aplauso"><span>Aplausómetro: dale al 👏 en el móvil</span><div class="tira"><i id="apl"></i></div><b id="apln">0</b></div></div>
+        <div class="aplauso" ${VER ? 'hidden' : ''}><span>Aplausómetro: dale al 👏 en el móvil</span><div class="tira"><i id="apl"></i></div><b id="apln">0</b></div></div>
         ${media ? `<div class="gan-media">${htmlMedia(media, { mudo: true, bucle: true })}</div>` : ''}
         <div class="sobre-capa"><div class="sobre abre">${sobreHtml(b.emoji, `<span style="font-size:${largo ? 2.8 : 4.8}rem">${nombre}</span>`)}</div></div>`;
     },
@@ -333,7 +349,7 @@ function iniciarPantalla() {
       ms.forEach(m => m.gs.forEach(g => g.per.forEach(id => cuenta[id] = (cuenta[id] || 0) + 1)));
       const rk = Object.entries(cuenta).sort((a, b) => b[1] - a[1]).slice(0, 7);
       return `<h1 class="titular">Medallero ${esc(G.titulo.match(/\d{4}/)?.[0] || '')}</h1><div class="med-cuerpo">
-        <div class="med-lista" style="--c:${ms.length > 8 ? 3 : 2}">${ms.map((m, i) => `<div class="med" style="--d:${i * .12}s"><span class="emo">${esc(m.b.emoji || '🏅')}</span><div style="min-width:0"><small>${esc(m.b.titulo)}</small><b>${esc(m.gs.map(g => g.label).join(' / ') || '—')}</b></div></div>`).join('')}</div>
+        <div class="med-lista ${ms.length > 12 ? 'muchos' : ''}" style="--c:${ms.length > 12 ? 4 : ms.length > 8 ? 3 : 2}">${ms.map((m, i) => `<div class="med" style="--d:${i * .12}s"><span class="emo">${esc(m.b.emoji || '🏅')}</span><div style="min-width:0"><small>${esc(m.b.titulo)}</small><b>${esc(m.gs.map(g => g.label).join(' / ') || '—')}</b></div></div>`).join('')}</div>
         ${rk.length ? `<div class="med-rank"><h2>Quién se lleva más</h2><ol>${rk.map(([id, n]) => { const ft = fotoDe(id); return `<li><span>${ft ? `<img class="av" src="${ft}" alt=""> ` : ''}${esc(Gala.nombres(G, [id]))}</span><span>${'🥇'.repeat(Math.min(n, 5))}</span></li>`; }).join('')}</ol></div>` : ''}</div>`;
     },
     fin() {
@@ -351,6 +367,10 @@ function iniciarPantalla() {
       if (m && m.tagName !== 'IFRAME') { m.addEventListener('load', mira); m.addEventListener('loadedmetadata', mira); mira(); }
       if (m && m.tagName === 'IFRAME') m.closest('.paso').classList.add('apais');
     }
+    if (p.k === 'medallero') {   // con muchos premios o nombres largos, la lista se encoge hasta caber entera
+      const l = $('.med-lista'), c = $('.med-cuerpo');
+      for (let k = 1; l && k > .45 && l.getBoundingClientRect().bottom > c.getBoundingClientRect().bottom + 1; k -= .05) l.style.zoom = k;
+    }
     if (p.k === 'video') {       // el vídeo arranca solo y, al acabar, la gala sigue
       const v = $('#vidintro'), f = $('.vid-fondo'), pista = $('#vidpista');
       if (v) {
@@ -361,7 +381,8 @@ function iniciarPantalla() {
         v.play().catch(() => { v.muted = true; pista.hidden = false; v.play().catch(() => { }); });
       }
     }
-    $('#sello').hidden = p.k === 'lobby' || p.k === 'video';
+    if (VER && p.k === 'nom') { const v = $('.nom-media video.media'); if (v) v.play().catch(() => { v.muted = true; v.play().catch(() => { }); }); }   // si el móvil no deja arrancar con sonido, arranca en silencio y se activa tocando
+    $('#sello').hidden = VER || p.k === 'lobby' || p.k === 'video';
     $('#donde').textContent = `${S.i + 1}/${pasos.length} · ${etiqueta(p)}`;
     vivo(); reloj();
   }
@@ -465,9 +486,9 @@ function iniciarPantalla() {
     Son.parar(); tGan.forEach(clearTimeout); tGan = []; girando = false;
     S.i = Math.max(0, Math.min(pasos.length - 1, i)); S.f = f; fotoPend = 2;
     const p = pasos[S.i], now = Date.now();
-    if (S.i > 0 && !S.ini) S.ini = now;
+    if (p.k === 'lobby') S.ini = 0; else if (!S.ini) S.ini = now;          // el cronómetro de la gala empieza al salir de la sala de espera
     if (p.k === 'voto') { S.t0[p.key] = now; S.cerr[p.key] = false; }
-    if (p.k === 'suspense') { S.cerr[p.key] = true; S.res[p.key] = contar(p); Son.redoble(); }
+    if (p.k === 'suspense') { S.cerr[p.key] = true; if (!VER) S.res[p.key] = contar(p); Son.redoble(); }
     if (p.k === 'ganador') {
       if (p.b.modo !== 'directo' && !S.res[p.key]) S.res[p.key] = contar(p);
       energia = 0;
@@ -740,9 +761,11 @@ function iniciarPantalla() {
   /* ---------- Controles ---------- */
   $('#barra').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { comando(b.dataset.c); b.blur(); } });
   let bT = 0;
-  addEventListener('mousemove', () => { $('#barra').classList.remove('oculta'); clearTimeout(bT); bT = setTimeout(() => $('#barra').classList.add('oculta'), 2500); });
+  if (VER) { $('#barra').classList.remove('oculta'); $$('#barra [data-c="qr"], #barra [data-c="panel"]').forEach(b => b.remove()); }
+  else addEventListener('mousemove', () => { $('#barra').classList.remove('oculta'); clearTimeout(bT); bT = setTimeout(() => $('#barra').classList.add('oculta'), 2500); });
   addEventListener('keydown', e => {
     if (!$('#inicio').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (VER && !['arrowright', ' ', 'enter', 'pagedown', 'arrowleft', 'pageup', 'f', 'p', 's'].includes(e.key.toLowerCase())) return;
     if (!$('#panel').hidden) { if (e.key === 'Escape' || e.key.toLowerCase() === 'm') $('#panel').hidden = true; return; }
     const k = e.key.toLowerCase();
     const fx = { 1: 'aplausos', 2: 'redoble', 3: 'badum', 4: 'bocina', 5: 'trombon' }[k];
@@ -754,6 +777,7 @@ function iniciarPantalla() {
   /* ---------- Arranque ---------- */
   function arrancar() {
     Son.activar(S.sonido);
+    if (VER) { ir(0); return; }
     render(); musica();
     red = Red.conectar({
       sala: S.sala, anfitrion: true, indice: esLocal ? 'L' : brokerPropio ? 'X' : (typeof S.indice === 'number' ? S.indice : null),
@@ -769,7 +793,14 @@ function iniciarPantalla() {
     })();
     addEventListener('pointerdown', musica, { once: true }); addEventListener('keydown', () => setTimeout(musica, 50), { once: true });
   }
-  if (previa) {
+  if (VER) {                    // el toque en «Empezar» es lo que deja al navegador poner sonido
+    const el = $('#inicio'), hay = pasos.some(p => p.k === 'cat');
+    el.innerHTML = `<div class="caja ver-caja"><div class="sello-gr">${emblema(G)}</div><p>${esc(G.presenta)}</p><h2 class="titular rotulo">${esc(G.titulo)}</h2>
+      ${hay ? `<p>Repaso de la gala: los nominados, sus vídeos y quién se llevó cada medalla. Avanza con «Siguiente» o con las flechas del teclado.</p><p class="gira">En el móvil, gíralo en horizontal para verlo grande.</p>
+      <div class="bts"><button class="bt pr" id="seguir">Empezar</button></div>` : '<p>Esta gala todavía no está publicada para verla desde aquí.</p>'}</div>`;
+    el.hidden = false;
+    if (hay) $('#seguir').onclick = () => { el.hidden = true; arrancar(); };
+  } else if (previa) {
     const el = $('#inicio');
     el.innerHTML = `<div class="caja" style="width:min(520px,100%)"><h2>Hay una gala a medias</h2><p>Paso ${S.i + 1} de ${pasos.length} (${esc(etiqueta(pasos[S.i]))}), con ${Object.keys(S.jug).length} personas conectadas.</p>
       <div class="bts"><button class="bt pr" id="seguir">Continuar donde estaba (conserva votos y puntos)</button><button class="bt pe" id="cero">Empezar de cero (borra todo)</button></div></div>`;

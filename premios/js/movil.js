@@ -10,6 +10,7 @@ function iniciarPortada() {
     <p>¿Vienes a votar? Escribe el código que sale en la pantalla grande.</p>
     <form id="fc"><input class="campo" id="cod" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Código" aria-label="Código de la gala" style="text-align:center;letter-spacing:.2em;text-transform:uppercase">
     <button class="gordo">Entrar a la gala</button></form>
+    ${(window.RESULTADOS && Object.keys(window.RESULTADOS.res || {}).length) ? '<div class="enl" style="margin-top:26px"><a class="bt pr" href="?ver">Ver la gala: nominados, vídeos y ganadores</a></div>' : ''}
     <h2 style="margin-top:34px">¿Organizas tú?</h2><div class="enl" style="margin-top:6px"><a class="bt" href="?editor">1. Preparar la gala</a><a class="bt" href="?pantalla">2. Proyectarla</a></div></div></main></div>`);
   $('#fc').onsubmit = e => { e.preventDefault(); const c = $('#cod').value.trim().toUpperCase(); if (c.length >= 5) location.search = '?s=' + encodeURIComponent(c); };
 }
